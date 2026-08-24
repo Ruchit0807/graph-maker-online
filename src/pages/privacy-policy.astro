@@ -1,0 +1,175 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Privacy Policy – Graph Maker Online"
+  description="Read the comprehensive Privacy Policy for Graph Maker Online. Learn how your privacy is protected on our signup-free, client-side graphing tool, including information on Google AdSense, cookies, GDPR, and data protection."
+>
+  <div class="flex flex-col min-h-screen bg-canvas-soft text-ink transition-colors duration-150">
+    <Header isEditor={false} />
+
+    <main class="flex-1 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Title Section -->
+      <div class="max-w-3xl mx-auto mb-12">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+          Privacy Policy
+        </h1>
+        <p class="text-xs text-mute font-mono uppercase tracking-wider">
+          Last Updated: August 7, 2026
+        </p>
+        <div class="h-px bg-hairline w-full mt-6"></div>
+      </div>
+
+      <!-- Main Layout Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        
+        <!-- On-Page Navigation Sidebar -->
+        <div class="md:col-span-4 md:sticky md:top-20 space-y-4 hidden md:block">
+          <div class="rounded-md border border-hairline bg-canvas p-4 shadow-xs">
+            <h3 class="text-[10px] font-semibold uppercase tracking-wider text-mute mb-3">Policy Navigation</h3>
+            <nav class="flex flex-col gap-2">
+              <a href="#introduction" class="text-xs text-mute hover:text-ink transition-colors">1. Overview &amp; Consent</a>
+              <a href="#no-signup" class="text-xs text-mute hover:text-ink transition-colors">2. Zero Account &amp; No Data Collection</a>
+              <a href="#client-side" class="text-xs text-mute hover:text-ink transition-colors">3. Client-Side Browser Storage</a>
+              <a href="#adsense-cookies" class="text-xs text-mute hover:text-ink transition-colors">4. Google AdSense &amp; Third-Party Cookies</a>
+              <a href="#log-files" class="text-xs text-mute hover:text-ink transition-colors">5. Log Files &amp; Analytics</a>
+              <a href="#gdpr-rights" class="text-xs text-mute hover:text-ink transition-colors">6. GDPR &amp; CCPA Data Rights</a>
+              <a href="#children-privacy" class="text-xs text-mute hover:text-ink transition-colors">7. Children's Information</a>
+              <a href="#contact" class="text-xs text-mute hover:text-ink transition-colors">8. Contact Details</a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Policy Content Body -->
+        <div class="md:col-span-8 space-y-8 text-body text-sm leading-relaxed">
+          <section id="introduction">
+            <h2 class="text-base font-bold text-ink mb-3">1. Overview &amp; Consent</h2>
+            <p class="mb-4">
+              At <strong>Graph Maker Online</strong> (accessible from <a href="https://graphmakeronline.com" class="text-link-blue hover:underline">graphmakeronline.com</a>), protecting the privacy and personal data of our visitors is one of our highest priorities. This Privacy Policy outlines the types of information recorded and processed when you utilize our browser-based coordinate plotting, mathematical graphing, and grid generation tools.
+            </p>
+            <p>
+              By accessing and using Graph Maker Online, you hereby consent to our Privacy Policy and agree to its terms. If you do not agree with any portion of this policy, please discontinue use of our site immediately.
+            </p>
+          </section>
+
+          <section id="no-signup" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">2. Zero Account Requirement &amp; No Personal Data Collection</h2>
+            <p class="mb-3">
+              Graph Maker Online is engineered as a privacy-first, zero-signup web application. We do not require users to register accounts, log in, or provide personal identifiable information (PII) such as full names, email addresses, phone numbers, home addresses, passwords, or billing information to generate plots, sketch functions, or print graph paper.
+            </p>
+            <p>
+              Because we do not maintain user profile databases, we do not monetize, sell, lease, or trade personal identity records to third parties.
+            </p>
+          </section>
+
+          <section id="client-side" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">3. Client-Side Processing &amp; Local Storage</h2>
+            <p class="mb-3">
+              All mathematical calculations, coordinate table plotting, function evaluations, curve fitting regressions, and vector drawing operations take place <strong>100% locally inside your web browser engine</strong>. Your uploaded CSV datasets, drawn canvas paths, equation inputs, and custom axis parameters are never transmitted to, uploaded onto, or stored on remote servers.
+            </p>
+            <p class="mb-3">
+              We leverage browser-native mechanisms solely for convenience and user experience:
+            </p>
+            <ul class="list-disc pl-5 mb-3 space-y-2">
+              <li>
+                <strong>Browser HTML5 LocalStorage:</strong> Used to save UI state choices such as dark mode / light mode preference (`gmo-theme`) so your display preference persists across visits.
+              </li>
+              <li>
+                <strong>Local Export &amp; File Generation:</strong> When downloading graphs as high-resolution PNG images or generating PDF printable sheets, all rendering occurs in your client environment. No rendered media files are retained on our servers.
+              </li>
+            </ul>
+            <p>
+              You may clear your stored preferences at any time by clearing your web browser's cache and site data.
+            </p>
+          </section>
+
+          <section id="adsense-cookies" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">4. Google AdSense &amp; Third-Party Advertising Cookies</h2>
+            <p class="mb-3">
+              To support the free operation and ongoing development of Graph Maker Online, we display advertisements provided by Google AdSense and third-party vendor networks.
+            </p>
+            <p class="mb-3">
+              Please note the following regarding third-party advertising cookies:
+            </p>
+            <ul class="list-disc pl-5 mb-3 space-y-2">
+              <li>
+                <strong>Google AdSense Cookies:</strong> Google, as a third-party vendor, uses cookies to serve ads on Graph Maker Online. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to our site and/or other sites on the Internet.
+              </li>
+              <li>
+                <strong>DART Cookie:</strong> Google uses the DoubleClick DART cookie to serve personalized advertisements. Users may opt out of the use of the DART cookie by visiting the <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-link-blue hover:underline">Google Ad and Content Network Privacy Policy</a>.
+              </li>
+              <li>
+                <strong>Third-Party Ad Networks:</strong> Third-party ad servers or ad networks use technology in their respective advertisements and links that appear on Graph Maker Online. They automatically receive your IP address when this occurs. Other technologies (such as cookies, JavaScript, or Web Beacons) may also be used by third-party ad networks to measure the effectiveness of their advertising campaigns and/or to personalize advertising content.
+              </li>
+            </ul>
+            <p>
+              Graph Maker Online has no access to or control over these cookies that are used by third-party advertisers. You can choose to disable cookies through your browser options. Detailed information about cookie management with specific web browsers can be found at the browsers' respective websites.
+            </p>
+          </section>
+
+          <section id="log-files" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">5. Log Files &amp; Web Analytics</h2>
+            <p class="mb-3">
+              Graph Maker Online follows standard hosting procedures for utilizing log files. These files log visitors when they visit web pages. All major hosting networks and analytics platforms gather this data as part of service administration and security monitoring.
+            </p>
+            <p class="mb-3">
+              The information collected in log files includes Internet Protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and number of clicks. This information is anonymous and is not linked to any personally identifiable information. The purpose of the information is for analyzing trends, administering the site, tracking user movements, and gathering broad demographic insight for technical optimization.
+            </p>
+            <p>
+              We may utilize Google Analytics (gtag.js) to aggregate non-personal usage telemetry, helping us optimize rendering speeds, fix user interface bugs, and understand feature popularity.
+            </p>
+          </section>
+
+          <section id="gdpr-rights" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">6. GDPR Data Protection Rights &amp; CCPA Privacy Rights</h2>
+            <p class="mb-3">
+              We want to ensure you are fully aware of all your data protection rights. Every user is entitled to the following under international regulations, including the European Union General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA):
+            </p>
+            <ul class="list-disc pl-5 mb-3 space-y-1.5">
+              <li><strong>Right of Access:</strong> You have the right to request copies of your personal data. (As we collect no personal data, no records exist to export).</li>
+              <li><strong>Right to Rectification:</strong> You have the right to request correction of inaccurate data.</li>
+              <li><strong>Right to Erasure:</strong> You have the right to request deletion of personal data under certain conditions.</li>
+              <li><strong>Right to Restrict or Object to Processing:</strong> You have the right to request that we restrict or refrain from processing your personal data.</li>
+              <li><strong>Right to Data Portability:</strong> You have the right to request transfer of data to another organization.</li>
+              <li><strong>CCPA Non-Discrimination:</strong> We will not discriminate against any user for exercising their California privacy rights.</li>
+            </ul>
+            <p>
+              If you submit a privacy inquiry or request, we have one month to respond to you. Please reach out to us using our contact details below.
+            </p>
+          </section>
+
+          <section id="children-privacy" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">7. Children's Online Privacy Protection</h2>
+            <p class="mb-3">
+              Another core priority is adding protection for children while using the Internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity.
+            </p>
+            <p>
+              Graph Maker Online does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you believe your child provided this kind of information on our site through contact forms or communications, we strongly encourage you to contact us immediately and we will do our best efforts to promptly remove such information from our records.
+            </p>
+          </section>
+
+          <section id="contact" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">8. Contact Information &amp; Data Officer</h2>
+            <p class="mb-3">
+              If you have additional questions, require more information about our Privacy Policy, or wish to submit a privacy-related request, please do not hesitate to contact us by email:
+            </p>
+            <div class="p-4 rounded-md border border-hairline bg-canvas inline-block">
+              <p class="text-xs font-mono font-semibold text-ink">
+                Email: <a href="mailto:graphmakeronline@gmail.com" class="text-link-blue hover:underline">graphmakeronline@gmail.com</a>
+              </p>
+              <p class="text-xs text-mute mt-1">
+                Website: <a href="https://graphmakeronline.com/contact/" class="text-link-blue hover:underline">graphmakeronline.com/contact</a>
+              </p>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

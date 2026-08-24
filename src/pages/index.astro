@@ -8,8 +8,8 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Layout 
-  title="Graph Maker Online – Free Online Graph Paper, Plotter & Editor"
-  description="Graph Maker Online is a free online graph plotter and graph editor. Plot line graphs, xy coordinates, and mathematical functions on green graph paper, Cartesian grids, polar plots, and engineering graph paper. No signup — start graphing instantly."
+  title="Online Graph Plotter & Coordinate Graph Maker – Free, No Signup"
+  description="Plot coordinates and functions instantly with our free online graph plotter. Cartesian, polar & log grids — no signup, works on any device."
 >
   <!-- App Wrapper (full viewport) -->
   <div class="flex flex-col h-screen w-screen overflow-hidden bg-canvas text-ink transition-colors duration-150" id="app-wrapper">
@@ -120,19 +120,19 @@ import Footer from '../components/Footer.astro';
           <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
             <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">Information</h3>
             <nav class="flex flex-col gap-3">
-              <a href="/about" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
+              <a href="/about/" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
                 <span>About Us</span>
               </a>
-              <a href="/contact" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
+              <a href="/contact/" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
                 <span>Contact Us</span>
               </a>
-              <a href="/privacy" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
+              <a href="/privacy/" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
                 <span>Privacy Policy</span>
               </a>
-              <a href="/terms" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
+              <a href="/terms/" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
                 <span>Terms & Conditions</span>
               </a>
@@ -223,14 +223,60 @@ import Footer from '../components/Footer.astro';
               Print Graph Paper — Free Online Graph Paper Generator
             </h2>
             <p class="text-body leading-relaxed text-sm sm:text-base mb-4">
-              Need physical graph paper? Our dedicated <a href="/print-graph-paper" class="text-link-blue font-semibold hover:underline">Print Graph Paper</a> tool is a <strong>free online graph paper generator</strong> that lets you create and <strong>print graph paper free</strong> in any size. Generate <strong>customizable online graph paper</strong> with precise grid spacing — from <strong>print graph paper 1/4 inch</strong> for US math classes to <strong>print graph paper 1cm</strong> for metric curricula, and <strong>large print graph paper</strong> for accessibility. Choose from A4, Letter, A3, Legal, Tabloid, or define custom dimensions.
+              Need physical graph paper? Our dedicated <a href="/print-graph-paper/" class="text-link-blue font-semibold hover:underline">Print Graph Paper</a> tool is a <strong>free online graph paper generator</strong> that lets you create and <strong>print graph paper free</strong> in any size. Generate <strong>customizable online graph paper</strong> with precise grid spacing — from <strong>print graph paper 1/4 inch</strong> for US math classes to <strong>print graph paper 1cm</strong> for metric curricula, and <strong>large print graph paper</strong> for accessibility. Choose from A4, Letter, A3, Legal, Tabloid, or define custom dimensions.
             </p>
             <p class="text-body leading-relaxed text-sm sm:text-base mb-4">
               The <strong>custom grid paper generator</strong> supports 11 template types including square grids, green engineering sheets, Cartesian XY coordinate grids, <strong>polar chart generator</strong> layouts, <strong>logarithmic scale graph paper</strong> (semi-log and log-log), isometric grids for 3D sketching, dot grids, hexagonal tiling, and more. Every template is perfect <strong>graph paper for homework</strong>, technical drafting, or creative projects.
             </p>
             <p class="text-body leading-relaxed text-sm sm:text-base">
-              <strong>Download graph paper PDF</strong>, SVG, or PNG with one click. All exports render at <strong>print graph paper 100 percent scale</strong> — a 5 mm grid prints as exactly 5 mm on paper. Use the built-in <strong>online graph paper drawing</strong> tools to annotate your sheets before printing. The <strong>standard graph paper size 8.5 x 11</strong> is just one preset away. <a href="/print-graph-paper" class="text-link-blue font-semibold hover:underline">Try the free graph paper generator now →</a>
+              <strong>Download graph paper PDF</strong>, SVG, or PNG with one click. All exports render at <strong>print graph paper 100 percent scale</strong> — a 5 mm grid prints as exactly 5 mm on paper. Use the built-in <strong>online graph paper drawing</strong> tools to annotate your sheets before printing. The <strong>standard graph paper size 8.5 x 11</strong> is just one preset away. <a href="/print-graph-paper/" class="text-link-blue font-semibold hover:underline">Try the free graph paper generator now →</a>
             </p>
+          </div>
+
+          <!-- Card 8: Dedicated Online Chart Makers & Educational Knowledge Hub -->
+          <div id="chart-makers-hub" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Specialized Online Chart Makers &amp; Statistical Tools
+            </h2>
+            <p class="text-body leading-relaxed text-sm sm:text-base mb-6">
+              Looking for specialized statistical visualizations? In addition to our freehand coordinate plotter, explore our dedicated chart generators built for categorical data, frequency distributions, and regression analyses:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <a href="/pie-chart-maker/" class="p-4 rounded border border-hairline bg-canvas-soft hover:border-hairline-strong transition-all block group">
+                <h3 class="text-xs font-bold text-ink group-hover:text-violet transition-colors mb-1">Pie &amp; Donut Chart Maker →</h3>
+                <p class="text-[11px] text-mute leading-relaxed">Calculate percentages, customize radial sector angles, and design donut rings.</p>
+              </a>
+              <a href="/bar-graph-maker/" class="p-4 rounded border border-hairline bg-canvas-soft hover:border-hairline-strong transition-all block group">
+                <h3 class="text-xs font-bold text-ink group-hover:text-link-blue transition-colors mb-1">Bar &amp; Column Chart Maker →</h3>
+                <p class="text-[11px] text-mute leading-relaxed">Build vertical column charts, horizontal rankings, and category comparisons.</p>
+              </a>
+              <a href="/scatter-plot-maker/" class="p-4 rounded border border-hairline bg-canvas-soft hover:border-hairline-strong transition-all block group">
+                <h3 class="text-xs font-bold text-ink group-hover:text-highlight-pink transition-colors mb-1">Scatter Plot &amp; Linear Regression →</h3>
+                <p class="text-[11px] text-mute leading-relaxed">Plot bivariate XY coordinates, Pearson r correlations, and best-fit trend lines.</p>
+              </a>
+              <a href="/histogram-maker/" class="p-4 rounded border border-hairline bg-canvas-soft hover:border-hairline-strong transition-all block group">
+                <h3 class="text-xs font-bold text-ink group-hover:text-cyan-deep transition-colors mb-1">Histogram &amp; Frequency Bins →</h3>
+                <p class="text-[11px] text-mute leading-relaxed">Group raw numbers into intervals with Sturges' rule and summary statistics.</p>
+              </a>
+              <a href="/line-graph-maker/" class="p-4 rounded border border-hairline bg-canvas-soft hover:border-hairline-strong transition-all block group">
+                <h3 class="text-xs font-bold text-ink group-hover:text-violet transition-colors mb-1">Line Graph &amp; Trend Plotter →</h3>
+                <p class="text-[11px] text-mute leading-relaxed">Track time series metrics, calculate rates of change, and smooth splines.</p>
+              </a>
+              <a href="/area-chart-maker/" class="p-4 rounded border practical bg-canvas-soft hover:border-hairline-strong transition-all block group">
+                <h3 class="text-xs font-bold text-ink group-hover:text-warning-deep transition-colors mb-1">Area Chart &amp; Volume Plotter →</h3>
+                <p class="text-[11px] text-mute leading-relaxed">Visualize cumulative volumes and calculate definite numerical integrals.</p>
+              </a>
+            </div>
+            <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft flex items-center justify-between gap-4">
+              <div>
+                <h4 class="text-xs font-bold text-ink mb-0.5">Explore our Educational Knowledge Hub</h4>
+                <p class="text-[11px] text-mute">Read in-depth mathematical guides, proofs, and visualization frameworks.</p>
+              </div>
+              <a href="/learn/" class="px-3.5 py-1.5 bg-canvas border border-hairline text-ink hover:bg-canvas-soft-2 text-xs font-semibold rounded shrink-0 transition-colors">
+                View All Guides →
+              </a>
+            </div>
           </div>
 
         </div>

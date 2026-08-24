@@ -163,13 +163,13 @@
 
     <!-- Quick Navigation Links -->
     <div class="hidden md:flex items-center gap-4 text-[11px] font-sans text-mute">
-      <a href="/about" class="hover:text-ink hover:underline transition-colors">About Us</a>
+      <a href="/about/" class="hover:text-ink hover:underline transition-colors">About Us</a>
       <span class="h-2.5 w-px bg-hairline"></span>
-      <a href="/contact" class="hover:text-ink hover:underline transition-colors">Contact Us</a>
+      <a href="/contact/" class="hover:text-ink hover:underline transition-colors">Contact Us</a>
       <span class="h-2.5 w-px bg-hairline"></span>
-      <a href="/privacy" class="hover:text-ink hover:underline transition-colors">Privacy Policy</a>
+      <a href="/privacy/" class="hover:text-ink hover:underline transition-colors">Privacy Policy</a>
       <span class="h-2.5 w-px bg-hairline"></span>
-      <a href="/terms" class="hover:text-ink hover:underline transition-colors">Terms & Conditions</a>
+      <a href="/terms/" class="hover:text-ink hover:underline transition-colors">Terms & Conditions</a>
     </div>
 
     <!-- Active Coordinates Display -->
@@ -2363,6 +2363,9 @@
 
   // PNG Export
   exportPngBtn.addEventListener('click', () => {
+    // GA4: Track graph export
+    if (typeof gtag !== 'undefined') { gtag('event', 'graph_exported', { format: 'png' }); }
+
     // Generate a temporary high-contrast canvas for exporting
     const tempCanvas = document.createElement('canvas');
     tempCanvas.width = canvas.width;
@@ -2381,6 +2384,9 @@
 
   // SVG Export
   exportSvgBtn.addEventListener('click', () => {
+    // GA4: Track graph export
+    if (typeof gtag !== 'undefined') { gtag('event', 'graph_exported', { format: 'svg' }); }
+
     const width = canvas.width / (window.devicePixelRatio || 1);
     const height = canvas.height / (window.devicePixelRatio || 1);
     

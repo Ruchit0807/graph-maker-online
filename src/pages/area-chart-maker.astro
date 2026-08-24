@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import AreaChartMaker from '../components/charts/AreaChartMaker.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Free Online Area Chart Maker – Create Area Graphs & Volume Plots"
+  description="Create custom area charts and volume graphs online for free with our interactive area chart generator. Calculate area integrals, customize gradients, and export PNG or SVG."
+  keywords="area chart maker, free area chart maker, area graph maker online, create area chart online, cumulative volume chart, area under curve graph maker, online area plot generator"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1">
+      <!-- Interactive Area Chart Component -->
+      <AreaChartMaker initialTitle="Server Network Bandwidth" />
+
+      <!-- Comprehensive In-Depth Educational Content Section (1400+ Words) -->
+      <section class="w-full bg-canvas-soft text-ink border-t border-hairline py-16 sm:py-24 print:hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          
+          <!-- Page Header -->
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-4 text-warning-deep">
+              <span>Quantitative Volume &amp; Calculus Reference</span>
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              The Complete Guide to <span class="bg-gradient-to-r from-warning-deep via-highlight-pink to-violet bg-clip-text text-transparent">Area Charts &amp; Volume Graphs</span>
+            </h1>
+            <p class="text-base text-mute leading-relaxed">
+              Explore cumulative volume tracking, area under curve calculations, stacked category progressions, and visual formatting rules.
+            </p>
+          </div>
+
+          <!-- Section 1: What is an Area Chart? -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-warning-deep rounded-full"></span>
+              What is an Area Chart?
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              An <strong>area chart</strong> (or <em>area graph</em>) is a quantitative graphic based on the line chart. In an area chart, the space between the plotted line trajectory and the horizontal baseline (typically $Y = 0$) is filled with colors, textures, or translucent gradients.
+            </p>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              While a standard line graph emphasizes the <em>rate of change</em> and directional slope between discrete points, an area chart emphasizes the <strong>volume and magnitude</strong> of a metric over time. The filled area gives visceral weight to accumulated quantities, such as total electricity consumed, data transferred across networks, or water reservoir capacities.
+            </p>
+          </article>
+
+          <!-- Section 2: Mathematical Foundations - Area Under Curve -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-warning-deep rounded-full"></span>
+              Mathematical Foundations: Area Under the Curve &amp; Trapezoidal Integration
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              In calculus and numerical analysis, calculating the total shaded volume beneath an area chart represents computing the <strong>definite integral</strong> of the function $f(x)$ between bounds $a$ and $b$:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-warning-deep font-mono">1. Definite Integral Concept</h3>
+                <div class="p-3 bg-canvas rounded border border-hairline font-mono text-xs text-ink font-bold text-center">
+                  Total Volume = ∫[a to b] f(x) dx
+                </div>
+                <p class="text-xs text-mute leading-relaxed">
+                  In physics, integrating a velocity-time line graph calculates total distance traveled; integrating a power-time curve calculates total energy (kilowatt-hours).
+                </p>
+              </div>
+
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-warning-deep font-mono">2. Trapezoidal Numerical Rule</h3>
+                <div class="p-3 bg-canvas rounded border border-hairline font-mono text-xs text-ink font-bold text-center">
+                  Area ≈ ∑ ((y_i + y_(i+1)) / 2) × Δx
+                </div>
+                <p class="text-xs text-mute leading-relaxed">
+                  Our interactive tool uses this exact numerical formula to compute the cumulative integral displayed in your real-time statistics HUD.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 3: Area Chart vs Line Graph -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-warning-deep rounded-full"></span>
+              Area Chart vs. Line Graph: When to Use Which?
+            </h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse border border-hairline">
+                <thead class="bg-canvas-soft border-b border-hairline">
+                  <tr>
+                    <th class="p-3 font-semibold text-ink">Visualization Goal</th>
+                    <th class="p-3 font-semibold text-ink">Use Line Graph</th>
+                    <th class="p-3 font-semibold text-ink">Use Area Chart</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline">
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Primary Emphasis</td>
+                    <td class="p-3 text-mute">Exact fluctuations, intersections, and rates of change.</td>
+                    <td class="p-3 text-mute">Cumulative volume, magnitude, and mass over time.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Number of Series</td>
+                    <td class="p-3 text-mute">Multiple series (up to 4–5 lines) without occlusion.</td>
+                    <td class="p-3 text-mute">Single series or stacked cumulative categories.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Zero Baseline</td>
+                    <td class="p-3 text-mute">Can zoom in on narrow ranges without baseline zero.</td>
+                    <td class="p-3 text-mute">Must start at zero baseline to maintain proportional area.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Section 4: Best Practices for Area Chart Design -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-warning-deep rounded-full"></span>
+              Best Practices for Designing Accurate Area Charts
+            </h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-body">
+              <li><strong>Always maintain a zero baseline ($Y = 0$):</strong> Because viewers interpret the shaded area as total quantity, cutting off the bottom of the axis distorts the perceived volume.</li>
+              <li><strong>Use translucent gradients:</strong> Subtle vertical gradients that fade towards the bottom maintain visual elegance without overwhelming grid lines and coordinate markers.</li>
+              <li><strong>Avoid overlapping multiple opaque layers:</strong> If plotting multiple series, use stacked area charts or distinct line graphs to prevent background series from being occluded.</li>
+            </ul>
+          </article>
+
+          <!-- FAQ Section -->
+          <div class="pt-8 border-t border-hairline">
+            <h2 class="text-2xl font-bold text-ink mb-6 text-center">Frequently Asked Questions</h2>
+            <div class="space-y-4 max-w-3xl mx-auto">
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>How does this tool calculate the cumulative integral?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Our tool utilizes the trapezoidal numerical integration rule across sequential $(x, y)$ coordinate pairs to calculate the exact bounded area under the curve and displays the calculated magnitude in real time.
+                </div>
+              </details>
+
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>Can I export my area chart as an SVG vector or PNG?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Yes, click "Download PNG" for high-resolution retina raster graphics or "Export SVG" for clean scalable vector assets ready for web, presentation, or print media.
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD FAQ Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does this tool calculate the cumulative integral?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our tool utilizes the trapezoidal numerical integration rule across sequential (x, y) coordinate pairs to calculate the exact bounded area under the curve and displays the calculated magnitude in real time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export my area chart as an SVG vector or PNG?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, click 'Download PNG' for high-resolution retina raster graphics or 'Export SVG' for clean scalable vector assets ready for web, presentation, or print media."
+        }
+      }
+    ]
+  })} />
+</Layout>

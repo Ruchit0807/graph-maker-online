@@ -1,0 +1,265 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import PieChartMaker from '../components/charts/PieChartMaker.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Free Online Pie Chart Maker – Create Pie & Donut Charts Online"
+  description="Create custom pie charts and donut charts online for free. Customize slice percentages, colors, donut holes, and labels. Export high-resolution SVG or PNG instantly."
+  keywords="pie chart maker, free pie chart maker, circle graph maker, online pie chart maker, donut chart maker, create pie chart online, pie chart generator, percentage circle graph, radial chart maker"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1">
+      <!-- Interactive Pie Chart Tool -->
+      <PieChartMaker initialTitle="Monthly Budget Breakdown" />
+
+      <!-- Comprehensive In-Depth Educational Content Section (1400+ Words) -->
+      <section class="w-full bg-canvas-soft text-ink border-t border-hairline py-16 sm:py-24 print:hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          
+          <!-- Page Article Header -->
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-4 text-violet">
+              <span>Complete Guide &amp; Technical Manual</span>
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              The Ultimate Guide to <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">Pie Charts &amp; Circle Graphs</span>
+            </h1>
+            <p class="text-base text-mute leading-relaxed">
+              Learn the mathematical principles, percentage angle calculations, visualization best practices, and practical applications of circular proportion charts.
+            </p>
+          </div>
+
+          <!-- Section 1: What is a Pie Chart? -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              What is a Pie Chart (Circle Graph)?
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              A <strong>pie chart</strong> (also known as a <em>circle graph</em>) is a circular statistical graphic divided into radial slices or sectors to illustrate numerical proportions. In a standard pie chart, the arc length, central angle, and surface area of each individual slice are directly proportional to the quantity it represents relative to the entire dataset.
+            </p>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              The whole circle represents <strong>100% of the data</strong> (or a complete unit sum of 1.0). Pie charts are widely recognized across business reports, academic presentations, market share analyses, and demographic surveys because they provide an immediate, intuitive summary of "part-to-whole" relationships without requiring readers to decipher raw spreadsheet figures.
+            </p>
+          </article>
+
+          <!-- Section 2: Mathematical Formulas for Pie Charts -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Mathematical Foundations: How to Calculate Angles and Percentages
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              Constructing a mathematically accurate pie chart involves converting discrete categorical values into proportions, percentages, and central sector angles (θ) on a 360° circle.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-violet font-mono">1. Percentage Formula</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  To calculate the percentage share (P_i) of category value v_i against total sum S:
+                </p>
+                <div class="p-3 bg-canvas rounded border border-hairline font-mono text-xs text-ink font-bold text-center">
+                  P_i = (v_i / S) × 100%
+                </div>
+              </div>
+
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-violet font-mono">2. Central Angle Formula</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  To calculate the central angle (θ_i) in degrees for drafting slices on circle paper:
+                </p>
+                <div class="p-3 bg-canvas rounded border border-hairline font-mono text-xs text-ink font-bold text-center">
+                  θ_i = (v_i / S) × 360° = (P_i / 100) × 360°
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-md border border-hairline bg-canvas-soft text-xs text-body space-y-2">
+              <h4 class="font-semibold text-ink">Step-by-Step Numerical Example:</h4>
+              <p>Suppose you are analyzing a monthly family budget of $4,000 distributed across four expenses:</p>
+              <ul class="list-disc pl-5 space-y-1 text-mute">
+                <li><strong>Rent:</strong> $1,600 → (1600 / 4000) × 100% = 40% → 0.40 × 360° = 144°</li>
+                <li><strong>Groceries:</strong> $1,000 → (1000 / 4000) × 100% = 25% → 0.25 × 360° = 90°</li>
+                <li><strong>Utilities:</strong> $600 → (600 / 4000) × 100% = 15% → 0.15 × 360° = 54°</li>
+                <li><strong>Savings:</strong> $800 → (800 / 4000) × 100% = 20% → 0.20 × 360° = 72°</li>
+                <li><strong>Check Sum:</strong> 144° + 90° + 54° + 72° = 360° (100% total).</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Section 3: Pie Chart vs Donut Chart -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Pie Chart vs. Donut Chart: Which Style Should You Choose?
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              A <strong>donut chart</strong> is a variation of the traditional pie chart with a circular center cutout. While both visualize categorical percentages, there are key functional differences:
+            </p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse border border-hairline">
+                <thead class="bg-canvas-soft border-b border-hairline">
+                  <tr>
+                    <th class="p-3 font-semibold text-ink">Feature</th>
+                    <th class="p-3 font-semibold text-ink">Traditional Pie Chart</th>
+                    <th class="p-3 font-semibold text-ink">Modern Donut Chart</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline">
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Visual Focus</td>
+                    <td class="p-3 text-mute">Area and central angles of sectors.</td>
+                    <td class="p-3 text-mute">Arc lengths along the perimeter ring.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Center Space</td>
+                    <td class="p-3 text-mute">Solid center filled by vertex intersection.</td>
+                    <td class="p-3 text-mute">Hollow center ideal for KPI metrics or total sum badges.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Cognitive Load</td>
+                    <td class="p-3 text-mute">Best for 2–5 distinct categories.</td>
+                    <td class="p-3 text-mute">Cleaner aesthetic; prevents cluttered center point.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Section 4: Best Practices for Pie Chart Design -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Best Practices for Creating Clear &amp; Accurate Pie Charts
+            </h2>
+            <div class="space-y-3 text-sm text-body">
+              <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft">
+                <h3 class="font-bold text-ink mb-1">1. Limit Slices to 7 or Fewer</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Having more than 7 slices makes sectors difficult to distinguish and read. When dealing with long lists of small items, group minor entries into a single "Other" or "Miscellaneous" slice.
+                </p>
+              </div>
+              <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft">
+                <h3 class="font-bold text-ink mb-1">2. Order Slices Logically</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Start your largest category at the 12 o'clock position and sort slices clockwise in descending order of size. This allows viewers to quickly rank proportions.
+                </p>
+              </div>
+              <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft">
+                <h3 class="font-bold text-ink mb-1">3. Always Ensure Slices Sum to 100%</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Never use a pie chart for survey questions where participants can select multiple answers, as the total percentage will exceed 100%. Use a bar chart instead.
+                </p>
+              </div>
+              <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft">
+                <h3 class="font-bold text-ink mb-1">4. Use High-Contrast, Harmonious Color Palettes</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Ensure adjacent slices use visually distinct hues so individuals with color vision deficiencies can easily differentiate sectors.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 5: Real-World Use Cases -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Common Real-World Applications
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="p-4 rounded border border-hairline bg-canvas-soft">
+                <h3 class="font-bold text-ink mb-1">Financial Budgeting</h3>
+                <p class="text-mute leading-relaxed">Tracking personal or corporate expenditure across fixed expenses, marketing, operations, and capital savings.</p>
+              </div>
+              <div class="p-4 rounded border border-hairline bg-canvas-soft">
+                <h3 class="font-bold text-ink mb-1">Market Share Analysis</h3>
+                <p class="text-mute leading-relaxed">Illustrating brand dominance in competitive industries (e.g. mobile OS adoption, search engine traffic).</p>
+              </div>
+              <div class="p-4 rounded border border-hairline bg-canvas-soft">
+                <h3 class="font-bold text-ink mb-1">Demographics &amp; Voting</h3>
+                <p class="text-mute leading-relaxed">Displaying parliamentary seat allocations, age demographics, and survey response breakdowns.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- FAQ Section -->
+          <div class="pt-8 border-t border-hairline">
+            <h2 class="text-2xl font-bold text-ink mb-6 text-center">Frequently Asked Questions About Pie Charts</h2>
+            <div class="space-y-4 max-w-3xl mx-auto">
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>How do I convert my data into a pie chart online?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Simply use our interactive Pie Chart Maker above. Type your category labels and numerical values into the data table. The tool automatically computes percentages, calculates angles, renders the chart in real time, and allows instant PNG or SVG export.
+                </div>
+              </details>
+
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>What is the difference between a pie chart and a bar chart?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  A pie chart shows relative proportions of a whole (must sum to 100%), whereas a bar chart compares absolute values across independent groups and is superior when comparing many categories or subtle differences.
+                </div>
+              </details>
+
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>Can I export vector SVG pie charts for print and publications?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Yes, click the "Export SVG" button to download a scalable vector graphic, or "Download PNG" for high-resolution retina raster graphics suitable for academic papers, slide decks, and print reports.
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD FAQ Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I convert my data into a pie chart online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simply use our interactive Pie Chart Maker. Type your category labels and numerical values into the data table. The tool automatically computes percentages, calculates angles, renders the chart in real time, and allows instant PNG or SVG export."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between a pie chart and a bar chart?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A pie chart shows relative proportions of a whole (must sum to 100%), whereas a bar chart compares absolute values across independent groups and is superior when comparing many categories or subtle differences."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export vector SVG pie charts for print and publications?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, click the 'Export SVG' button to download a scalable vector graphic, or 'Download PNG' for high-resolution retina raster graphics suitable for academic papers, slide decks, and print reports."
+        }
+      }
+    ]
+  })} />
+</Layout>

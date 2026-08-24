@@ -1,0 +1,575 @@
+---
+interface Props {
+  initialTitle?: string;
+}
+
+const { initialTitle = "My Line Graph" } = Astro.props;
+---
+
+<div class="w-full bg-canvas text-ink border-b border-hairline transition-colors duration-150" id="line-chart-app">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Top Action Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-hairline">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-sm bg-violet-soft/20 text-violet flex items-center justify-center font-bold">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-ink">Interactive Line Graph &amp; Trend Plotter</h2>
+          <p class="text-xs text-mute">Plot time series, rates of change, continuous functions, and slope trajectories</p>
+        </div>
+      </div>
+
+      <!-- Export Buttons -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="line-export-png" class="h-8 px-3 text-xs font-semibold rounded-sm bg-primary text-on-primary hover:bg-primary/90 transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Download PNG</span>
+        </button>
+        <button id="line-export-svg" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
+          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          <span>Export SVG</span>
+        </button>
+        <button id="line-print" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
+          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print</span>
+        </button>
+        <button id="line-sample-data" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 transition-colors flex items-center gap-1 text-violet cursor-pointer">
+          <span>Load Example</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Panel: Data Table & Settings -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Header & Axes Titles -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Chart Headers &amp; Labels</h3>
+          <div>
+            <label class="block text-[11px] font-medium text-mute mb-1">Chart Title</label>
+            <input type="text" id="line-title-input" value={initialTitle} class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Temperature Over Time" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">X-Axis Label</label>
+              <input type="text" id="line-xaxis-input" value="Time (Months)" class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Month" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Y-Axis Label</label>
+              <input type="text" id="line-yaxis-input" value="Value (°C)" class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Temperature" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Coordinates Data Table -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Data Points (X, Y)</h3>
+            <span id="line-points-badge" class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-sm bg-violet-soft/20 text-violet">6 Points</span>
+          </div>
+
+          <div class="overflow-x-auto max-h-[280px] overflow-y-auto border border-hairline rounded-sm">
+            <table class="w-full text-left text-xs border-collapse" id="line-table">
+              <thead class="bg-canvas-soft border-b border-hairline sticky top-0">
+                <tr>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8">#</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase">X Value / Label</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-28">Y Value</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8"></th>
+                </tr>
+              </thead>
+              <tbody id="line-table-body" class="divide-y divide-hairline">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="line-add-row" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-ink flex items-center gap-1.5 transition-colors cursor-pointer">
+              <svg class="h-3.5 w-3.5 text-violet" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Add Point</span>
+            </button>
+            <button id="line-clear-data" class="text-[11px] text-mute hover:text-error transition-colors cursor-pointer">
+              Reset Points
+            </button>
+          </div>
+        </div>
+
+        <!-- Styling & Line Configuration -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Line Styling &amp; Shading</h3>
+          
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Line Curve Type</label>
+              <select id="line-curve-type" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="smooth">Smooth Spline Curve</option>
+                <option value="straight">Straight Segments</option>
+                <option value="stepped">Stepped Line</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Line Color</label>
+              <select id="line-color-select" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="#7928ca">Violet (#7928ca)</option>
+                <option value="#0070f3">Electric Blue (#0070f3)</option>
+                <option value="#50e3c2">Cyan / Emerald (#50e3c2)</option>
+                <option value="#ff0080">Neon Pink (#ff0080)</option>
+                <option value="#f5a623">Amber (#f5a623)</option>
+                <option value="#171717">Monochrome Ink</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Stroke Width</label>
+              <select id="line-stroke-width" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="2">2px Normal</option>
+                <option value="3" selected>3px Bold</option>
+                <option value="4">4px Extra</option>
+                <option value="1">1px Thin</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Fill Area</label>
+              <select id="line-fill-area" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="gradient" selected>Soft Gradient</option>
+                <option value="none">No Fill (Line Only)</option>
+                <option value="solid">Solid Fill</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Point Markers</label>
+              <select id="line-show-dots" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="dots" selected>Circles</option>
+                <option value="values">Circles + Values</option>
+                <option value="none">No Markers</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Panel: Live SVG Chart Preview & Real-Time Stats -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Live Chart Canvas -->
+        <div class="p-6 rounded-md border border-hairline bg-canvas shadow-xs flex flex-col items-center justify-center min-h-[460px] relative overflow-hidden" id="line-chart-container">
+          <svg id="line-svg" viewBox="0 0 640 430" class="w-full max-w-[600px] h-auto transition-all select-none">
+            <!-- Injected via script -->
+          </svg>
+        </div>
+
+        <!-- Real-Time Mathematical & Statistical Summary HUD -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Total Points</span>
+            <span id="stat-line-count" class="font-mono text-base font-bold text-ink">6</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Average (Mean Y)</span>
+            <span id="stat-line-avg" class="font-mono text-base font-bold text-violet">22.8</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Overall Slope (ΔY/ΔX)</span>
+            <span id="stat-line-slope" class="font-mono text-base font-bold text-ink">+3.60</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Range [Min, Max]</span>
+            <span id="stat-line-range" class="font-mono text-xs font-semibold text-ink truncate block">[12, 30]</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  interface LinePoint {
+    xLabel: string;
+    yVal: number;
+  }
+
+  let linePoints: LinePoint[] = [
+    { xLabel: 'Jan', yVal: 12 },
+    { xLabel: 'Feb', yVal: 15 },
+    { xLabel: 'Mar', yVal: 18 },
+    { xLabel: 'Apr', yVal: 24 },
+    { xLabel: 'May', yVal: 28 },
+    { xLabel: 'Jun', yVal: 30 }
+  ];
+
+  const tableBody = document.getElementById('line-table-body');
+  const titleInput = document.getElementById('line-title-input') as HTMLInputElement;
+  const xaxisInput = document.getElementById('line-xaxis-input') as HTMLInputElement;
+  const yaxisInput = document.getElementById('line-yaxis-input') as HTMLInputElement;
+  const curveTypeSelect = document.getElementById('line-curve-type') as HTMLSelectElement;
+  const colorSelect = document.getElementById('line-color-select') as HTMLSelectElement;
+  const strokeWidthSelect = document.getElementById('line-stroke-width') as HTMLSelectElement;
+  const fillAreaSelect = document.getElementById('line-fill-area') as HTMLSelectElement;
+  const showDotsSelect = document.getElementById('line-show-dots') as HTMLSelectElement;
+  const badgePoints = document.getElementById('line-points-badge');
+  const svgElem = document.getElementById('line-svg');
+
+  const statCount = document.getElementById('stat-line-count');
+  const statAvg = document.getElementById('stat-line-avg');
+  const statSlope = document.getElementById('stat-line-slope');
+  const statRange = document.getElementById('stat-line-range');
+
+  function renderTable() {
+    if (!tableBody) return;
+    tableBody.innerHTML = '';
+
+    linePoints.forEach((point, idx) => {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-canvas-soft/60 transition-colors';
+      tr.innerHTML = `
+        <td class="p-2 font-mono text-[10px] text-mute">${idx + 1}</td>
+        <td class="p-2">
+          <input type="text" value="${point.xLabel}" data-idx="${idx}" class="line-x-input w-full h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs" />
+        </td>
+        <td class="p-2">
+          <input type="number" step="any" value="${point.yVal}" data-idx="${idx}" class="line-y-input w-28 h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs font-mono" />
+        </td>
+        <td class="p-2 text-center">
+          <button data-idx="${idx}" class="line-delete-btn text-mute hover:text-error transition-colors p-1 cursor-pointer" title="Remove point">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </td>
+      `;
+      tableBody.appendChild(tr);
+    });
+
+    if (badgePoints) badgePoints.textContent = `${linePoints.length} Points`;
+    updateStats();
+    bindTableEvents();
+    renderSVG();
+  }
+
+  function updateStats() {
+    const count = linePoints.length;
+    if (count === 0) {
+      if (statCount) statCount.textContent = '0';
+      if (statAvg) statAvg.textContent = '-';
+      if (statSlope) statSlope.textContent = '-';
+      if (statRange) statRange.textContent = '-';
+      return;
+    }
+
+    const yVals = linePoints.map(p => p.yVal);
+    const sum = yVals.reduce((a, b) => a + b, 0);
+    const avg = (sum / count).toFixed(1);
+    const minY = Math.min(...yVals);
+    const maxY = Math.max(...yVals);
+
+    let slopeStr = '0.00';
+    if (count > 1) {
+      const deltaY = linePoints[count - 1].yVal - linePoints[0].yVal;
+      const deltaX = count - 1;
+      const slope = deltaY / deltaX;
+      slopeStr = (slope >= 0 ? '+' : '') + slope.toFixed(2);
+    }
+
+    if (statCount) statCount.textContent = count.toString();
+    if (statAvg) statAvg.textContent = avg;
+    if (statSlope) statSlope.textContent = slopeStr;
+    if (statRange) statRange.textContent = `[${minY}, ${maxY}]`;
+  }
+
+  function bindTableEvents() {
+    document.querySelectorAll('.line-x-input').forEach(el => {
+      el.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const idx = parseInt(target.dataset.idx || '0');
+        linePoints[idx].xLabel = target.value;
+        renderSVG();
+      });
+    });
+
+    document.querySelectorAll('.line-y-input').forEach(el => {
+      el.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const idx = parseInt(target.dataset.idx || '0');
+        linePoints[idx].yVal = parseFloat(target.value) || 0;
+        updateStats();
+        renderSVG();
+      });
+    });
+
+    document.querySelectorAll('.line-delete-btn').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest('.line-delete-btn') as HTMLElement;
+        const idx = parseInt(btn.dataset.idx || '0');
+        if (linePoints.length <= 2) return;
+        linePoints.splice(idx, 1);
+        renderTable();
+      });
+    });
+  }
+
+  function renderSVG() {
+    if (!svgElem) return;
+    const title = titleInput?.value || '';
+    const xaxis = xaxisInput?.value || '';
+    const yaxis = yaxisInput?.value || '';
+    const curveType = curveTypeSelect?.value || 'smooth';
+    const lineColor = colorSelect?.value || '#7928ca';
+    const strokeWidth = strokeWidthSelect?.value || '3';
+    const fillArea = fillAreaSelect?.value || 'gradient';
+    const showDots = showDotsSelect?.value || 'dots';
+
+    const width = 640;
+    const height = 430;
+    const padding = { top: 60, right: 40, bottom: 65, left: 65 };
+    const chartWidth = width - padding.left - padding.right;
+    const chartHeight = height - padding.top - padding.bottom;
+
+    const yVals = linePoints.map(p => p.yVal);
+    const maxY = Math.max(...yVals, 10);
+    const minY = Math.min(...yVals, 0);
+    const niceMin = minY < 0 ? Math.floor(minY * 1.1) : 0;
+    const niceMax = Math.ceil(maxY * 1.15) || 10;
+    const ySpan = niceMax - niceMin || 1;
+
+    let svgContent = `
+      <defs>
+        <linearGradient id="line-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="${lineColor}" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="${lineColor}" stop-opacity="0.0" />
+        </linearGradient>
+      </defs>
+      <style>
+        .line-title { font-family: 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: currentColor; }
+        .line-axis-label { font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #888888; text-anchor: middle; }
+        .line-tick-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #888888; }
+        .line-x-label { font-family: 'Inter', system-ui, sans-serif; font-size: 10.5px; fill: currentColor; }
+        .line-dot-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; fill: currentColor; }
+        .line-grid { stroke: #ebebeb; stroke-dasharray: 2 2; stroke-width: 1; }
+        .dark .line-grid { stroke: #262626; }
+        .line-axis-line { stroke: #a1a1a1; stroke-width: 1.5; }
+      </style>
+      <rect width="${width}" height="${height}" fill="transparent" />
+      ${title ? `<text x="${width / 2}" y="32" text-anchor="middle" class="line-title">${escapeXml(title)}</text>` : ''}
+    `;
+
+    if (linePoints.length === 0) {
+      svgElem.innerHTML = svgContent;
+      return;
+    }
+
+    // Horizontal gridlines & Y ticks
+    const numTicks = 5;
+    for (let i = 0; i <= numTicks; i++) {
+      const val = (niceMin + (ySpan / numTicks) * i).toFixed(0);
+      const y = padding.top + chartHeight - (chartHeight / numTicks) * i;
+      svgContent += `
+        <line x1="${padding.left}" y1="${y}" x2="${padding.left + chartWidth}" y2="${y}" class="line-grid" />
+        <text x="${padding.left - 8}" y="${y + 3}" text-anchor="end" class="line-tick-label">${val}</text>
+      `;
+    }
+
+    // Axes lines
+    svgContent += `
+      <line x1="${padding.left}" y1="${padding.top}" x2="${padding.left}" y2="${padding.top + chartHeight}" class="line-axis-line" />
+      <line x1="${padding.left}" y1="${padding.top + chartHeight}" x2="${padding.left + chartWidth}" y2="${padding.top + chartHeight}" class="line-axis-line" />
+    `;
+
+    // Calculate Point Coordinates
+    const coords = linePoints.map((p, idx) => {
+      const x = linePoints.length === 1
+        ? padding.left + chartWidth / 2
+        : padding.left + (idx / (linePoints.length - 1)) * chartWidth;
+      const y = padding.top + chartHeight - ((p.yVal - niceMin) / ySpan) * chartHeight;
+      return { x, y, point: p };
+    });
+
+    // Build SVG Path
+    let pathD = '';
+    let areaD = '';
+
+    if (coords.length > 0) {
+      if (curveType === 'smooth' && coords.length > 2) {
+        // Catmull-Rom or Monotone Spline
+        pathD = `M ${coords[0].x} ${coords[0].y}`;
+        for (let i = 0; i < coords.length - 1; i++) {
+          const p0 = coords[i === 0 ? i : i - 1];
+          const p1 = coords[i];
+          const p2 = coords[i + 1];
+          const p3 = coords[i + 2 < coords.length ? i + 2 : i + 1];
+
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = p1.y + (p2.y - p0.y) / 6;
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+          pathD += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
+        }
+      } else if (curveType === 'stepped') {
+        pathD = `M ${coords[0].x} ${coords[0].y}`;
+        for (let i = 0; i < coords.length - 1; i++) {
+          const midX = (coords[i].x + coords[i + 1].x) / 2;
+          pathD += ` H ${midX} V ${coords[i + 1].y} H ${coords[i + 1].x}`;
+        }
+      } else {
+        // Straight lines
+        pathD = `M ${coords[0].x} ${coords[0].y}` + coords.slice(1).map(c => ` L ${c.x} ${c.y}`).join('');
+      }
+
+      // Fill Area Path
+      if (fillArea !== 'none') {
+        const bottomY = padding.top + chartHeight;
+        areaD = `${pathD} L ${coords[coords.length - 1].x} ${bottomY} L ${coords[0].x} ${bottomY} Z`;
+        const fillStyle = fillArea === 'gradient' ? 'url(#line-gradient)' : lineColor;
+        const fillOpacity = fillArea === 'solid' ? '0.2' : '1';
+        svgContent += `<path d="${areaD}" fill="${fillStyle}" opacity="${fillOpacity}" />`;
+      }
+
+      // Draw Main Stroke
+      svgContent += `<path d="${pathD}" fill="none" stroke="${lineColor}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" />`;
+
+      // Draw Point Markers & Labels
+      coords.forEach((c) => {
+        // Vertical grid helper
+        svgContent += `<line x1="${c.x}" y1="${padding.top}" x2="${c.x}" y2="${padding.top + chartHeight}" class="line-grid" />`;
+
+        // X label below axis
+        svgContent += `<text x="${c.x}" y="${padding.top + chartHeight + 18}" text-anchor="middle" class="line-x-label">${escapeXml(c.point.xLabel)}</text>`;
+
+        if (showDots === 'dots' || showDots === 'values') {
+          svgContent += `
+            <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="${lineColor}" stroke="#ffffff" stroke-width="2" class="cursor-pointer hover:r-6 transition-all" />
+          `;
+        }
+
+        if (showDots === 'values') {
+          svgContent += `<text x="${c.x}" y="${c.y - 9}" text-anchor="middle" class="line-dot-val">${c.point.yVal}</text>`;
+        }
+      });
+    }
+
+    // Axis Labels
+    if (xaxis) svgContent += `<text x="${padding.left + chartWidth / 2}" y="${height - 12}" class="line-axis-label">${escapeXml(xaxis)}</text>`;
+    if (yaxis) svgContent += `<text x="${20}" y="${padding.top + chartHeight / 2}" transform="rotate(-90 20 ${padding.top + chartHeight / 2})" class="line-axis-label">${escapeXml(yaxis)}</text>`;
+
+    svgElem.innerHTML = svgContent;
+  }
+
+  function escapeXml(str: string) {
+    return str.replace(/[<>&'"]/g, (c) => {
+      switch (c) {
+        case '<': return '&lt;';
+        case '>': return '&gt;';
+        case '&': return '&amp;';
+        case '\'': return '&apos;';
+        case '"': return '&quot;';
+        default: return c;
+      }
+    });
+  }
+
+  titleInput?.addEventListener('input', renderSVG);
+  xaxisInput?.addEventListener('input', renderSVG);
+  yaxisInput?.addEventListener('input', renderSVG);
+  curveTypeSelect?.addEventListener('change', renderSVG);
+  colorSelect?.addEventListener('change', renderSVG);
+  strokeWidthSelect?.addEventListener('change', renderSVG);
+  fillAreaSelect?.addEventListener('change', renderSVG);
+  showDotsSelect?.addEventListener('change', renderSVG);
+
+  document.getElementById('line-add-row')?.addEventListener('click', () => {
+    linePoints.push({ xLabel: `Point ${linePoints.length + 1}`, yVal: 20 });
+    renderTable();
+  });
+
+  document.getElementById('line-clear-data')?.addEventListener('click', () => {
+    linePoints = [
+      { xLabel: 'X1', yVal: 10 },
+      { xLabel: 'X2', yVal: 20 }
+    ];
+    renderTable();
+  });
+
+  document.getElementById('line-sample-data')?.addEventListener('click', () => {
+    linePoints = [
+      { xLabel: '2020', yVal: 120 },
+      { xLabel: '2021', yVal: 145 },
+      { xLabel: '2022', yVal: 130 },
+      { xLabel: '2023', yVal: 190 },
+      { xLabel: '2024', yVal: 220 },
+      { xLabel: '2025', yVal: 280 }
+    ];
+    if (titleInput) titleInput.value = 'Annual Company Revenue Growth';
+    if (xaxisInput) xaxisInput.value = 'Fiscal Year';
+    if (yaxisInput) yaxisInput.value = 'Revenue ($ in Millions)';
+    renderTable();
+  });
+
+  // Export functions
+  document.getElementById('line-export-svg')?.addEventListener('click', () => {
+    if (!svgElem) return;
+    const svgData = new XMLSerializer().serializeToString(svgElem);
+    const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'line-graph'}.svg`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('line-export-png')?.addEventListener('click', () => {
+    if (!svgElem) return;
+    const svgData = new XMLSerializer().serializeToString(svgElem);
+    const canvas = document.createElement('canvas');
+    const scale = 2;
+    canvas.width = 640 * scale;
+    canvas.height = 430 * scale;
+    const ctx = canvas.getContext('2d');
+    const img = new Image();
+    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+
+    img.onload = () => {
+      if (ctx) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const pngUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'line-graph'}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    };
+    img.src = url;
+  });
+
+  document.getElementById('line-print')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  renderTable();
+</script>

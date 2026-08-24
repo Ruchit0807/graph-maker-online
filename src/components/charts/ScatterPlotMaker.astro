@@ -1,0 +1,564 @@
+---
+interface Props {
+  initialTitle?: string;
+}
+
+const { initialTitle = "My Scatter Plot" } = Astro.props;
+---
+
+<div class="w-full bg-canvas text-ink border-b border-hairline transition-colors duration-150" id="scatter-plot-app">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Top Action Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-hairline">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-sm bg-highlight-pink/10 text-highlight-pink flex items-center justify-center font-bold">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="5" cy="19" r="2" />
+            <circle cx="9" cy="14" r="2" />
+            <circle cx="15" cy="11" r="2" />
+            <circle cx="19" cy="5" r="2" />
+            <circle cx="12" cy="16" r="2" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-ink">Interactive Scatter Plot &amp; Linear Regression Maker</h2>
+          <p class="text-xs text-mute">Analyze bivariate correlation, Pearson r coefficients, and best-fit regression lines</p>
+        </div>
+      </div>
+
+      <!-- Export Buttons -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="scatter-export-png" class="h-8 px-3 text-xs font-semibold rounded-sm bg-primary text-on-primary hover:bg-primary/90 transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Download PNG</span>
+        </button>
+        <button id="scatter-export-svg" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
+          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          <span>Export SVG</span>
+        </button>
+        <button id="scatter-print" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
+          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print</span>
+        </button>
+        <button id="scatter-sample-data" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 transition-colors flex items-center gap-1 text-highlight-pink cursor-pointer">
+          <span>Load Example</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Panel: Data Table & Settings -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Header & Axes Titles -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Chart Headers &amp; Labels</h3>
+          <div>
+            <label class="block text-[11px] font-medium text-mute mb-1">Chart Title</label>
+            <input type="text" id="scatter-title-input" value={initialTitle} class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Study Hours vs Exam Score" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">X-Axis Label (Independent)</label>
+              <input type="text" id="scatter-xaxis-input" value="Study Hours" class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Hours" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Y-Axis Label (Dependent)</label>
+              <input type="text" id="scatter-yaxis-input" value="Exam Score (%)" class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Score" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Coordinates Data Table -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">XY Coordinate Pairs</h3>
+            <span id="scatter-points-badge" class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-sm bg-highlight-pink/10 text-highlight-pink">7 Points</span>
+          </div>
+
+          <div class="overflow-x-auto max-h-[280px] overflow-y-auto border border-hairline rounded-sm">
+            <table class="w-full text-left text-xs border-collapse" id="scatter-table">
+              <thead class="bg-canvas-soft border-b border-hairline sticky top-0">
+                <tr>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-10">#</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase">X Coordinate</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase">Y Coordinate</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8"></th>
+                </tr>
+              </thead>
+              <tbody id="scatter-table-body" class="divide-y divide-hairline">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="scatter-add-row" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-ink flex items-center gap-1.5 transition-colors cursor-pointer">
+              <svg class="h-3.5 w-3.5 text-highlight-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Add XY Point</span>
+            </button>
+            <button id="scatter-clear-data" class="text-[11px] text-mute hover:text-error transition-colors cursor-pointer">
+              Reset Points
+            </button>
+          </div>
+        </div>
+
+        <!-- Regression & Visual Options -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Regression &amp; Plot Settings</h3>
+          
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Linear Regression Trendline</label>
+              <select id="scatter-show-trend" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="yes" selected>Show Best-Fit Line (y = mx + b)</option>
+                <option value="no">Hide Trendline</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Point Color</label>
+              <select id="scatter-point-color" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="#ff0080">Neon Pink (#ff0080)</option>
+                <option value="#0070f3">Electric Blue (#0070f3)</option>
+                <option value="#7928ca">Violet (#7928ca)</option>
+                <option value="#50e3c2">Cyan (#50e3c2)</option>
+                <option value="#171717">Monochrome Ink</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Point Size (Radius)</label>
+              <input type="range" id="scatter-dot-size" min="3" max="10" value="5" step="1" class="w-full accent-highlight-pink cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Show Coordinate Labels</label>
+              <select id="scatter-show-labels" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="no">Hide Labels</option>
+                <option value="yes">Show (X, Y) on Points</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Panel: Live SVG Chart Preview & Real-Time Regression HUD -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Live Chart Canvas -->
+        <div class="p-6 rounded-md border border-hairline bg-canvas shadow-xs flex flex-col items-center justify-center min-h-[460px] relative overflow-hidden" id="scatter-chart-container">
+          <svg id="scatter-svg" viewBox="0 0 640 430" class="w-full max-w-[600px] h-auto transition-all select-none">
+            <!-- Injected via script -->
+          </svg>
+        </div>
+
+        <!-- Real-Time Regression & Correlation Statistics HUD -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Pearson Correlation (r)</span>
+            <span id="stat-scatter-r" class="font-mono text-base font-bold text-highlight-pink">+0.96</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">R-Squared (R²)</span>
+            <span id="stat-scatter-r2" class="font-mono text-base font-bold text-ink">0.92</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Regression Equation</span>
+            <span id="stat-scatter-eq" class="font-mono text-xs font-semibold text-ink truncate block">y = 8.24x + 35.1</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Correlation Strength</span>
+            <span id="stat-scatter-desc" class="font-mono text-xs font-semibold text-ink truncate block">Strong Positive</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  interface ScatterPoint {
+    x: number;
+    y: number;
+  }
+
+  let scatterPoints: ScatterPoint[] = [
+    { x: 1, y: 45 },
+    { x: 2, y: 52 },
+    { x: 3, y: 61 },
+    { x: 4, y: 68 },
+    { x: 5, y: 74 },
+    { x: 6, y: 86 },
+    { x: 7, y: 92 }
+  ];
+
+  const tableBody = document.getElementById('scatter-table-body');
+  const titleInput = document.getElementById('scatter-title-input') as HTMLInputElement;
+  const xaxisInput = document.getElementById('scatter-xaxis-input') as HTMLInputElement;
+  const yaxisInput = document.getElementById('scatter-yaxis-input') as HTMLInputElement;
+  const showTrendSelect = document.getElementById('scatter-show-trend') as HTMLSelectElement;
+  const pointColorSelect = document.getElementById('scatter-point-color') as HTMLSelectElement;
+  const dotSizeRange = document.getElementById('scatter-dot-size') as HTMLInputElement;
+  const showLabelsSelect = document.getElementById('scatter-show-labels') as HTMLSelectElement;
+  const badgePoints = document.getElementById('scatter-points-badge');
+  const svgElem = document.getElementById('scatter-svg');
+
+  const statR = document.getElementById('stat-scatter-r');
+  const statR2 = document.getElementById('stat-scatter-r2');
+  const statEq = document.getElementById('stat-scatter-eq');
+  const statDesc = document.getElementById('stat-scatter-desc');
+
+  function renderTable() {
+    if (!tableBody) return;
+    tableBody.innerHTML = '';
+
+    scatterPoints.forEach((point, idx) => {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-canvas-soft/60 transition-colors';
+      tr.innerHTML = `
+        <td class="p-2 font-mono text-[10px] text-mute">${idx + 1}</td>
+        <td class="p-2">
+          <input type="number" step="any" value="${point.x}" data-idx="${idx}" class="scatter-x-input w-full h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs font-mono" />
+        </td>
+        <td class="p-2">
+          <input type="number" step="any" value="${point.y}" data-idx="${idx}" class="scatter-y-input w-full h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs font-mono" />
+        </td>
+        <td class="p-2 text-center">
+          <button data-idx="${idx}" class="scatter-delete-btn text-mute hover:text-error transition-colors p-1 cursor-pointer" title="Remove point">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </td>
+      `;
+      tableBody.appendChild(tr);
+    });
+
+    if (badgePoints) badgePoints.textContent = `${scatterPoints.length} Points`;
+    updateRegressionStats();
+    bindTableEvents();
+    renderSVG();
+  }
+
+  function calculateRegression() {
+    const n = scatterPoints.length;
+    if (n < 2) return null;
+
+    const xs = scatterPoints.map(p => p.x);
+    const ys = scatterPoints.map(p => p.y);
+
+    const sumX = xs.reduce((a, b) => a + b, 0);
+    const sumY = ys.reduce((a, b) => a + b, 0);
+    const meanX = sumX / n;
+    const meanY = sumY / n;
+
+    let num = 0;
+    let denX = 0;
+    let denY = 0;
+
+    for (let i = 0; i < n; i++) {
+      const dx = xs[i] - meanX;
+      const dy = ys[i] - meanY;
+      num += dx * dy;
+      denX += dx * dx;
+      denY += dy * dy;
+    }
+
+    if (denX === 0) return null;
+
+    const slope = num / denX;
+    const intercept = meanY - slope * meanX;
+    const r = (denX > 0 && denY > 0) ? num / Math.sqrt(denX * denY) : 0;
+    const r2 = r * r;
+
+    return { slope, intercept, r, r2, meanX, meanY };
+  }
+
+  function updateRegressionStats() {
+    const reg = calculateRegression();
+    if (!reg) {
+      if (statR) statR.textContent = '-';
+      if (statR2) statR2.textContent = '-';
+      if (statEq) statEq.textContent = '-';
+      if (statDesc) statDesc.textContent = '-';
+      return;
+    }
+
+    const sign = reg.intercept >= 0 ? '+' : '-';
+    const absIntercept = Math.abs(reg.intercept).toFixed(2);
+    const eqStr = `y = ${reg.slope.toFixed(2)}x ${sign} ${absIntercept}`;
+
+    let desc = 'Weak / None';
+    const absR = Math.abs(reg.r);
+    if (absR >= 0.8) desc = reg.r > 0 ? 'Strong Positive' : 'Strong Negative';
+    else if (absR >= 0.5) desc = reg.r > 0 ? 'Moderate Positive' : 'Moderate Negative';
+    else if (absR >= 0.3) desc = reg.r > 0 ? 'Weak Positive' : 'Weak Negative';
+
+    if (statR) statR.textContent = (reg.r >= 0 ? '+' : '') + reg.r.toFixed(3);
+    if (statR2) statR2.textContent = reg.r2.toFixed(3);
+    if (statEq) statEq.textContent = eqStr;
+    if (statDesc) statDesc.textContent = desc;
+  }
+
+  function bindTableEvents() {
+    document.querySelectorAll('.scatter-x-input').forEach(el => {
+      el.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const idx = parseInt(target.dataset.idx || '0');
+        scatterPoints[idx].x = parseFloat(target.value) || 0;
+        updateRegressionStats();
+        renderSVG();
+      });
+    });
+
+    document.querySelectorAll('.scatter-y-input').forEach(el => {
+      el.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const idx = parseInt(target.dataset.idx || '0');
+        scatterPoints[idx].y = parseFloat(target.value) || 0;
+        updateRegressionStats();
+        renderSVG();
+      });
+    });
+
+    document.querySelectorAll('.scatter-delete-btn').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest('.scatter-delete-btn') as HTMLElement;
+        const idx = parseInt(btn.dataset.idx || '0');
+        if (scatterPoints.length <= 2) return;
+        scatterPoints.splice(idx, 1);
+        renderTable();
+      });
+    });
+  }
+
+  function renderSVG() {
+    if (!svgElem) return;
+    const title = titleInput?.value || '';
+    const xaxis = xaxisInput?.value || '';
+    const yaxis = yaxisInput?.value || '';
+    const showTrend = showTrendSelect?.value === 'yes';
+    const pointColor = pointColorSelect?.value || '#ff0080';
+    const dotSize = parseInt(dotSizeRange?.value || '5');
+    const showLabels = showLabelsSelect?.value === 'yes';
+
+    const width = 640;
+    const height = 430;
+    const padding = { top: 60, right: 40, bottom: 65, left: 65 };
+    const chartWidth = width - padding.left - padding.right;
+    const chartHeight = height - padding.top - padding.bottom;
+
+    const xs = scatterPoints.map(p => p.x);
+    const ys = scatterPoints.map(p => p.y);
+
+    const minX = Math.min(...xs, 0);
+    const maxX = Math.max(...xs, 10);
+    const minY = Math.min(...ys, 0);
+    const maxY = Math.max(...ys, 10);
+
+    const niceMinX = minX < 0 ? Math.floor(minX * 1.1) : 0;
+    const niceMaxX = Math.ceil(maxX * 1.15) || 10;
+    const niceMinY = minY < 0 ? Math.floor(minY * 1.1) : 0;
+    const niceMaxY = Math.ceil(maxY * 1.15) || 10;
+
+    const spanX = niceMaxX - niceMinX || 1;
+    const spanY = niceMaxY - niceMinY || 1;
+
+    let svgContent = `
+      <style>
+        .scatter-title { font-family: 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: currentColor; }
+        .scatter-axis-label { font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #888888; text-anchor: middle; }
+        .scatter-tick-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #888888; }
+        .scatter-dot-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: #888888; }
+        .scatter-grid { stroke: #ebebeb; stroke-dasharray: 2 2; stroke-width: 1; }
+        .dark .scatter-grid { stroke: #262626; }
+        .scatter-axis-line { stroke: #a1a1a1; stroke-width: 1.5; }
+        .scatter-trend { stroke: #0070f3; stroke-width: 2; stroke-dasharray: 4 3; }
+      </style>
+      <rect width="${width}" height="${height}" fill="transparent" />
+      ${title ? `<text x="${width / 2}" y="32" text-anchor="middle" class="scatter-title">${escapeXml(title)}</text>` : ''}
+    `;
+
+    if (scatterPoints.length === 0) {
+      svgElem.innerHTML = svgContent;
+      return;
+    }
+
+    // Gridlines
+    const numTicks = 5;
+    for (let i = 0; i <= numTicks; i++) {
+      // Horizontal Y ticks
+      const yVal = (niceMinY + (spanY / numTicks) * i).toFixed(0);
+      const y = padding.top + chartHeight - (chartHeight / numTicks) * i;
+      svgContent += `
+        <line x1="${padding.left}" y1="${y}" x2="${padding.left + chartWidth}" y2="${y}" class="scatter-grid" />
+        <text x="${padding.left - 8}" y="${y + 3}" text-anchor="end" class="scatter-tick-label">${yVal}</text>
+      `;
+
+      // Vertical X ticks
+      const xVal = (niceMinX + (spanX / numTicks) * i).toFixed(0);
+      const x = padding.left + (chartWidth / numTicks) * i;
+      svgContent += `
+        <line x1="${x}" y1="${padding.top}" x2="${x}" y2="${padding.top + chartHeight}" class="scatter-grid" />
+        <text x="${x}" y="${padding.top + chartHeight + 16}" text-anchor="middle" class="scatter-tick-label">${xVal}</text>
+      `;
+    }
+
+    // Axes lines
+    svgContent += `
+      <line x1="${padding.left}" y1="${padding.top}" x2="${padding.left}" y2="${padding.top + chartHeight}" class="scatter-axis-line" />
+      <line x1="${padding.left}" y1="${padding.top + chartHeight}" x2="${padding.left + chartWidth}" y2="${padding.top + chartHeight}" class="scatter-axis-line" />
+    `;
+
+    // Linear Regression Line
+    const reg = calculateRegression();
+    if (showTrend && reg) {
+      const x1Val = niceMinX;
+      const y1Val = reg.slope * x1Val + reg.intercept;
+      const x2Val = niceMaxX;
+      const y2Val = reg.slope * x2Val + reg.intercept;
+
+      const px1 = padding.left + ((x1Val - niceMinX) / spanX) * chartWidth;
+      const py1 = padding.top + chartHeight - ((y1Val - niceMinY) / spanY) * chartHeight;
+      const px2 = padding.left + ((x2Val - niceMinX) / spanX) * chartWidth;
+      const py2 = padding.top + chartHeight - ((y2Val - niceMinY) / spanY) * chartHeight;
+
+      svgContent += `<line x1="${px1}" y1="${py1}" x2="${px2}" y2="${py2}" class="scatter-trend" />`;
+    }
+
+    // Scatter Points
+    scatterPoints.forEach((p) => {
+      const cx = padding.left + ((p.x - niceMinX) / spanX) * chartWidth;
+      const cy = padding.top + chartHeight - ((p.y - niceMinY) / spanY) * chartHeight;
+
+      svgContent += `
+        <circle cx="${cx}" cy="${cy}" r="${dotSize}" fill="${pointColor}" opacity="0.85" stroke="#ffffff" stroke-width="1.5" class="cursor-pointer hover:opacity-100" />
+      `;
+
+      if (showLabels) {
+        svgContent += `<text x="${cx + dotSize + 3}" y="${cy - 3}" class="scatter-dot-label">(${p.x}, ${p.y})</text>`;
+      }
+    });
+
+    // Axis Labels
+    if (xaxis) svgContent += `<text x="${padding.left + chartWidth / 2}" y="${height - 12}" class="scatter-axis-label">${escapeXml(xaxis)}</text>`;
+    if (yaxis) svgContent += `<text x="${20}" y="${padding.top + chartHeight / 2}" transform="rotate(-90 20 ${padding.top + chartHeight / 2})" class="scatter-axis-label">${escapeXml(yaxis)}</text>`;
+
+    svgElem.innerHTML = svgContent;
+  }
+
+  function escapeXml(str: string) {
+    return str.replace(/[<>&'"]/g, (c) => {
+      switch (c) {
+        case '<': return '&lt;';
+        case '>': return '&gt;';
+        case '&': return '&amp;';
+        case '\'': return '&apos;';
+        case '"': return '&quot;';
+        default: return c;
+      }
+    });
+  }
+
+  titleInput?.addEventListener('input', renderSVG);
+  xaxisInput?.addEventListener('input', renderSVG);
+  yaxisInput?.addEventListener('input', renderSVG);
+  showTrendSelect?.addEventListener('change', renderSVG);
+  pointColorSelect?.addEventListener('change', renderSVG);
+  dotSizeRange?.addEventListener('input', renderSVG);
+  showLabelsSelect?.addEventListener('change', renderSVG);
+
+  document.getElementById('scatter-add-row')?.addEventListener('click', () => {
+    const lastX = scatterPoints.length > 0 ? scatterPoints[scatterPoints.length - 1].x : 0;
+    const lastY = scatterPoints.length > 0 ? scatterPoints[scatterPoints.length - 1].y : 0;
+    scatterPoints.push({ x: lastX + 1, y: lastY + 10 });
+    renderTable();
+  });
+
+  document.getElementById('scatter-clear-data')?.addEventListener('click', () => {
+    scatterPoints = [
+      { x: 1, y: 10 },
+      { x: 2, y: 20 }
+    ];
+    renderTable();
+  });
+
+  document.getElementById('scatter-sample-data')?.addEventListener('click', () => {
+    scatterPoints = [
+      { x: 2, y: 55 },
+      { x: 3.5, y: 65 },
+      { x: 5, y: 70 },
+      { x: 6.5, y: 78 },
+      { x: 8, y: 88 },
+      { x: 9.5, y: 92 },
+      { x: 11, y: 98 }
+    ];
+    if (titleInput) titleInput.value = 'Weekly Advertising Budget vs Customer Inquiries';
+    if (xaxisInput) xaxisInput.value = 'Ad Spend ($1,000s)';
+    if (yaxisInput) yaxisInput.value = 'Qualified Inquiries';
+    renderTable();
+  });
+
+  // Export functions
+  document.getElementById('scatter-export-svg')?.addEventListener('click', () => {
+    if (!svgElem) return;
+    const svgData = new XMLSerializer().serializeToString(svgElem);
+    const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'scatter-plot'}.svg`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('scatter-export-png')?.addEventListener('click', () => {
+    if (!svgElem) return;
+    const svgData = new XMLSerializer().serializeToString(svgElem);
+    const canvas = document.createElement('canvas');
+    const scale = 2;
+    canvas.width = 640 * scale;
+    canvas.height = 430 * scale;
+    const ctx = canvas.getContext('2d');
+    const img = new Image();
+    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+
+    img.onload = () => {
+      if (ctx) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const pngUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'scatter-plot'}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    };
+    img.src = url;
+  });
+
+  document.getElementById('scatter-print')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  renderTable();
+</script>

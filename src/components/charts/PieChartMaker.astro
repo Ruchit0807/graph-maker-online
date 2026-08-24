@@ -1,0 +1,563 @@
+---
+interface Props {
+  initialTitle?: string;
+}
+
+const { initialTitle = "My Pie Chart" } = Astro.props;
+---
+
+<div class="w-full bg-canvas text-ink border-b border-hairline transition-colors duration-150" id="pie-chart-app">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Top Action Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-hairline">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-sm bg-violet-soft/20 text-violet flex items-center justify-center font-bold">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-ink">Interactive Pie &amp; Donut Chart Maker</h2>
+          <p class="text-xs text-mute">Design custom percentage breakdowns, radial distributions, and donut diagrams</p>
+        </div>
+      </div>
+
+      <!-- Export Buttons -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="pie-export-png" class="h-8 px-3 text-xs font-semibold rounded-sm bg-primary text-on-primary hover:bg-primary/90 transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Download PNG</span>
+        </button>
+        <button id="pie-export-svg" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
+          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          <span>Export SVG</span>
+        </button>
+        <button id="pie-print" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
+          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print</span>
+        </button>
+        <button id="pie-sample-data" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 transition-colors flex items-center gap-1 text-violet cursor-pointer">
+          <span>Load Example</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Panel: Data Table & Settings -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Chart Title & Subtitle Card -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Chart Header</h3>
+          <div>
+            <label class="block text-[11px] font-medium text-mute mb-1">Chart Title</label>
+            <input type="text" id="pie-title-input" value={initialTitle} class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Monthly Budget Allocation" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-mute mb-1">Subtitle / Source (Optional)</label>
+            <input type="text" id="pie-subtitle-input" value="Data distribution in percentage" class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Source: Q2 Financial Report" />
+          </div>
+        </div>
+
+        <!-- Data Rows Table -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Data Categories &amp; Slices</h3>
+            <span id="pie-total-badge" class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-sm bg-violet-soft/20 text-violet">Total: 100</span>
+          </div>
+
+          <div class="overflow-x-auto max-h-[300px] overflow-y-auto border border-hairline rounded-sm">
+            <table class="w-full text-left text-xs border-collapse" id="pie-table">
+              <thead class="bg-canvas-soft border-b border-hairline sticky top-0">
+                <tr>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8">Color</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase">Category / Label</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-20">Value</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-14 text-right">%</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8"></th>
+                </tr>
+              </thead>
+              <tbody id="pie-table-body" class="divide-y divide-hairline">
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button id="pie-add-row" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-ink flex items-center gap-1.5 transition-colors cursor-pointer">
+              <svg class="h-3.5 w-3.5 text-violet" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Add Slice</span>
+            </button>
+            <button id="pie-clear-data" class="text-[11px] text-mute hover:text-error transition-colors cursor-pointer">
+              Reset Table
+            </button>
+          </div>
+        </div>
+
+        <!-- Chart Appearance Controls -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Design &amp; Appearance</h3>
+          
+          <!-- Donut Hole Slider -->
+          <div>
+            <div class="flex justify-between text-[11px] font-medium mb-1">
+              <span class="text-mute">Donut Hole Radius</span>
+              <span id="donut-hole-val" class="font-mono text-ink">0% (Solid Pie)</span>
+            </div>
+            <input type="range" id="donut-hole-range" min="0" max="75" value="0" step="5" class="w-full accent-violet cursor-pointer" />
+          </div>
+
+          <!-- Explode / Slice Gap -->
+          <div>
+            <div class="flex justify-between text-[11px] font-medium mb-1">
+              <span class="text-mute">Slice Spacing / Gap</span>
+              <span id="slice-gap-val" class="font-mono text-ink">1px</span>
+            </div>
+            <input type="range" id="slice-gap-range" min="0" max="8" value="1" step="1" class="w-full accent-violet cursor-pointer" />
+          </div>
+
+          <!-- Label Display Options -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Slice Labels</label>
+              <select id="pie-label-mode" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="both">Label + %</option>
+                <option value="percent">Percentage Only</option>
+                <option value="value">Value Only</option>
+                <option value="none">Hidden</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Legend Position</label>
+              <select id="pie-legend-pos" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="right">Right Side</option>
+                <option value="bottom">Bottom</option>
+                <option value="hidden">Hide Legend</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Panel: Live SVG Chart Preview & Quick Stats -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Live Chart Container -->
+        <div class="p-6 rounded-md border border-hairline bg-canvas shadow-xs flex flex-col items-center justify-center min-h-[460px] relative overflow-hidden" id="pie-chart-container">
+          <!-- Live SVG Canvas -->
+          <svg id="pie-svg" viewBox="0 0 600 420" class="w-full max-w-[560px] h-auto transition-all select-none">
+            <!-- Dynamic elements generated by script -->
+          </svg>
+        </div>
+
+        <!-- Real-Time Statistical Summary HUD -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Total Categories</span>
+            <span id="stat-pie-count" class="font-mono text-base font-bold text-ink">5</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Sum Total</span>
+            <span id="stat-pie-sum" class="font-mono text-base font-bold text-violet">100.0</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Largest Share</span>
+            <span id="stat-pie-largest" class="font-mono text-xs font-semibold text-ink truncate block">Housing (35%)</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Smallest Share</span>
+            <span id="stat-pie-smallest" class="font-mono text-xs font-semibold text-ink truncate block">Savings (10%)</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Default Data Palette
+  const DEFAULT_COLORS = [
+    '#7928ca', '#0070f3', '#50e3c2', '#f5a623', '#ff0080',
+    '#3291ff', '#79ffe1', '#f81ce5', '#00dfd8', '#ff4d4d'
+  ];
+
+  interface Slice {
+    label: string;
+    value: number;
+    color: string;
+  }
+
+  let slices: Slice[] = [
+    { label: 'Housing & Rent', value: 35, color: '#7928ca' },
+    { label: 'Food & Groceries', value: 25, color: '#0070f3' },
+    { label: 'Transportation', value: 15, color: '#50e3c2' },
+    { label: 'Utilities & Bills', value: 15, color: '#f5a623' },
+    { label: 'Savings & Invest', value: 10, color: '#ff0080' }
+  ];
+
+  const tableBody = document.getElementById('pie-table-body');
+  const titleInput = document.getElementById('pie-title-input') as HTMLInputElement;
+  const subtitleInput = document.getElementById('pie-subtitle-input') as HTMLInputElement;
+  const donutHoleRange = document.getElementById('donut-hole-range') as HTMLInputElement;
+  const donutHoleVal = document.getElementById('donut-hole-val');
+  const sliceGapRange = document.getElementById('slice-gap-range') as HTMLInputElement;
+  const sliceGapVal = document.getElementById('slice-gap-val');
+  const labelModeSelect = document.getElementById('pie-label-mode') as HTMLSelectElement;
+  const legendPosSelect = document.getElementById('pie-legend-pos') as HTMLSelectElement;
+  const totalBadge = document.getElementById('pie-total-badge');
+  const svgElem = document.getElementById('pie-svg');
+
+  // Stats elements
+  const statCount = document.getElementById('stat-pie-count');
+  const statSum = document.getElementById('stat-pie-sum');
+  const statLargest = document.getElementById('stat-pie-largest');
+  const statSmallest = document.getElementById('stat-pie-smallest');
+
+  function renderTable() {
+    if (!tableBody) return;
+    tableBody.innerHTML = '';
+    const total = slices.reduce((acc, s) => acc + (s.value || 0), 0);
+
+    slices.forEach((slice, idx) => {
+      const pct = total > 0 ? ((slice.value / total) * 100).toFixed(1) : '0';
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-canvas-soft/60 transition-colors';
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="color" value="${slice.color}" data-idx="${idx}" class="color-picker h-6 w-6 rounded border border-hairline cursor-pointer bg-transparent" />
+        </td>
+        <td class="p-2">
+          <input type="text" value="${slice.label}" data-idx="${idx}" class="label-input w-full h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs" />
+        </td>
+        <td class="p-2">
+          <input type="number" step="any" min="0" value="${slice.value}" data-idx="${idx}" class="value-input w-20 h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs font-mono" />
+        </td>
+        <td class="p-2 text-right font-mono text-[11px] text-mute">
+          ${pct}%
+        </td>
+        <td class="p-2 text-center">
+          <button data-idx="${idx}" class="delete-btn text-mute hover:text-error transition-colors p-1 cursor-pointer" title="Remove slice">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </td>
+      `;
+      tableBody.appendChild(tr);
+    });
+
+    if (totalBadge) totalBadge.textContent = `Total: ${total.toFixed(1)}`;
+    updateStats(total);
+    bindTableEvents();
+    renderSVG();
+  }
+
+  function updateStats(total: number) {
+    if (statCount) statCount.textContent = slices.length.toString();
+    if (statSum) statSum.textContent = total.toFixed(1);
+
+    if (slices.length > 0 && total > 0) {
+      const sorted = [...slices].sort((a, b) => b.value - a.value);
+      const largest = sorted[0];
+      const smallest = sorted[sorted.length - 1];
+      if (statLargest) statLargest.textContent = `${largest.label} (${((largest.value / total) * 100).toFixed(0)}%)`;
+      if (statSmallest) statSmallest.textContent = `${smallest.label} (${((smallest.value / total) * 100).toFixed(0)}%)`;
+    } else {
+      if (statLargest) statLargest.textContent = '-';
+      if (statSmallest) statSmallest.textContent = '-';
+    }
+  }
+
+  function bindTableEvents() {
+    document.querySelectorAll('.color-picker').forEach(el => {
+      el.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const idx = parseInt(target.dataset.idx || '0');
+        slices[idx].color = target.value;
+        renderSVG();
+      });
+    });
+
+    document.querySelectorAll('.label-input').forEach(el => {
+      el.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const idx = parseInt(target.dataset.idx || '0');
+        slices[idx].label = target.value;
+        renderSVG();
+      });
+    });
+
+    document.querySelectorAll('.value-input').forEach(el => {
+      el.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const idx = parseInt(target.dataset.idx || '0');
+        slices[idx].value = parseFloat(target.value) || 0;
+        const total = slices.reduce((acc, s) => acc + (s.value || 0), 0);
+        if (totalBadge) totalBadge.textContent = `Total: ${total.toFixed(1)}`;
+        updateStats(total);
+        renderSVG();
+      });
+    });
+
+    document.querySelectorAll('.delete-btn').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest('.delete-btn') as HTMLElement;
+        const idx = parseInt(btn.dataset.idx || '0');
+        if (slices.length <= 1) return;
+        slices.splice(idx, 1);
+        renderTable();
+      });
+    });
+  }
+
+  function renderSVG() {
+    if (!svgElem) return;
+    const title = titleInput?.value || '';
+    const subtitle = subtitleInput?.value || '';
+    const donutPct = parseInt(donutHoleRange?.value || '0') / 100;
+    const gap = parseInt(sliceGapRange?.value || '1');
+    const labelMode = labelModeSelect?.value || 'both';
+    const legendPos = legendPosSelect?.value || 'right';
+
+    const width = 600;
+    const height = 420;
+    const isLegendRight = legendPos === 'right';
+    const isLegendBottom = legendPos === 'bottom';
+
+    const cx = isLegendRight ? 210 : 300;
+    const cy = isLegendBottom ? 200 : 230;
+    const outerR = isLegendRight ? 130 : 120;
+    const innerR = outerR * donutPct;
+
+    const total = slices.reduce((acc, s) => acc + (s.value || 0), 0);
+
+    let svgContent = `
+      <style>
+        .pie-title { font-family: 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: currentColor; }
+        .pie-subtitle { font-family: 'Inter', system-ui, sans-serif; font-size: 11px; fill: #888888; }
+        .pie-label { font-family: 'Inter', system-ui, sans-serif; font-size: 10px; font-weight: 600; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
+        .pie-legend-text { font-family: 'Inter', system-ui, sans-serif; font-size: 11px; fill: currentColor; }
+        .pie-legend-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #888888; }
+      </style>
+      <!-- Background -->
+      <rect width="${width}" height="${height}" fill="transparent" />
+      
+      <!-- Title -->
+      ${title ? `<text x="${width / 2}" y="35" text-anchor="middle" class="pie-title">${escapeXml(title)}</text>` : ''}
+      ${subtitle ? `<text x="${width / 2}" y="52" text-anchor="middle" class="pie-subtitle">${escapeXml(subtitle)}</text>` : ''}
+    `;
+
+    if (total <= 0 || slices.length === 0) {
+      svgContent += `
+        <circle cx="${cx}" cy="${cy}" r="${outerR}" fill="#ebebeb" stroke="#a1a1a1" stroke-width="1" />
+        <text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" fill="#888888" font-size="12">No data entered</text>
+      `;
+      svgElem.innerHTML = svgContent;
+      return;
+    }
+
+    let startAngle = -Math.PI / 2; // start from top (12 o'clock)
+
+    slices.forEach((slice) => {
+      const sliceAngle = (slice.value / total) * 2 * Math.PI;
+      const endAngle = startAngle + sliceAngle;
+      const pctVal = ((slice.value / total) * 100).toFixed(1);
+
+      // Arc path
+      const x1 = cx + outerR * Math.cos(startAngle);
+      const y1 = cy + outerR * Math.sin(startAngle);
+      const x2 = cx + outerR * Math.cos(endAngle);
+      const y2 = cy + outerR * Math.sin(endAngle);
+
+      const largeArc = sliceAngle > Math.PI ? 1 : 0;
+
+      let d = '';
+      if (innerR > 0) {
+        const x3 = cx + innerR * Math.cos(endAngle);
+        const y3 = cy + innerR * Math.sin(endAngle);
+        const x4 = cx + innerR * Math.cos(startAngle);
+        const y4 = cy + innerR * Math.sin(startAngle);
+
+        d = `M ${x1} ${y1} A ${outerR} ${outerR} 0 ${largeArc} 1 ${x2} ${y2} L ${x3} ${y3} A ${innerR} ${innerR} 0 ${largeArc} 0 ${x4} ${y4} Z`;
+      } else {
+        d = `M ${cx} ${cy} L ${x1} ${y1} A ${outerR} ${outerR} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+      }
+
+      // Draw Slice
+      svgContent += `<path d="${d}" fill="${slice.color}" stroke="${gap > 0 ? '#ffffff' : 'none'}" stroke-width="${gap}" class="transition-opacity hover:opacity-90 cursor-pointer" />`;
+
+      // Label positioning
+      if (labelMode !== 'none' && slice.value / total > 0.05) {
+        const midAngle = startAngle + sliceAngle / 2;
+        const labelR = innerR > 0 ? (innerR + outerR) / 2 : outerR * 0.65;
+        const lx = cx + labelR * Math.cos(midAngle);
+        const ly = cy + labelR * Math.sin(midAngle);
+
+        let labelText = '';
+        if (labelMode === 'both') labelText = `${pctVal}%`;
+        else if (labelMode === 'percent') labelText = `${pctVal}%`;
+        else if (labelMode === 'value') labelText = `${slice.value}`;
+
+        svgContent += `<text x="${lx}" y="${ly}" class="pie-label">${labelText}</text>`;
+      }
+
+      startAngle = endAngle;
+    });
+
+    // Draw Legend
+    if (legendPos === 'right') {
+      const lx = 400;
+      let ly = 120;
+      slices.forEach((slice) => {
+        const pct = ((slice.value / total) * 100).toFixed(1);
+        svgContent += `
+          <g transform="translate(${lx}, ${ly})">
+            <rect width="12" height="12" rx="2" fill="${slice.color}" />
+            <text x="18" y="10" class="pie-legend-text">${escapeXml(slice.label)}</text>
+            <text x="18" y="22" class="pie-legend-val">${slice.value} (${pct}%)</text>
+          </g>
+        `;
+        ly += 36;
+      });
+    } else if (legendPos === 'bottom') {
+      let lx = 30;
+      let ly = 370;
+      slices.forEach((slice) => {
+        const pct = ((slice.value / total) * 100).toFixed(1);
+        svgContent += `
+          <g transform="translate(${lx}, ${ly})">
+            <rect width="10" height="10" rx="2" fill="${slice.color}" />
+            <text x="14" y="9" class="pie-legend-text">${escapeXml(slice.label)}: ${pct}%</text>
+          </g>
+        `;
+        lx += 130;
+        if (lx > 480) {
+          lx = 30;
+          ly += 22;
+        }
+      });
+    }
+
+    svgElem.innerHTML = svgContent;
+  }
+
+  function escapeXml(str: string) {
+    return str.replace(/[<>&'"]/g, (c) => {
+      switch (c) {
+        case '<': return '&lt;';
+        case '>': return '&gt;';
+        case '&': return '&amp;';
+        case '\'': return '&apos;';
+        case '"': return '&quot;';
+        default: return c;
+      }
+    });
+  }
+
+  // Event Listeners
+  titleInput?.addEventListener('input', renderSVG);
+  subtitleInput?.addEventListener('input', renderSVG);
+  donutHoleRange?.addEventListener('input', (e) => {
+    const val = (e.target as HTMLInputElement).value;
+    if (donutHoleVal) donutHoleVal.textContent = val === '0' ? '0% (Solid Pie)' : `${val}% (Donut)`;
+    renderSVG();
+  });
+  sliceGapRange?.addEventListener('input', (e) => {
+    const val = (e.target as HTMLInputElement).value;
+    if (sliceGapVal) sliceGapVal.textContent = `${val}px`;
+    renderSVG();
+  });
+  labelModeSelect?.addEventListener('change', renderSVG);
+  legendPosSelect?.addEventListener('change', renderSVG);
+
+  document.getElementById('pie-add-row')?.addEventListener('click', () => {
+    const color = DEFAULT_COLORS[slices.length % DEFAULT_COLORS.length];
+    slices.push({ label: `Category ${slices.length + 1}`, value: 10, color });
+    renderTable();
+  });
+
+  document.getElementById('pie-clear-data')?.addEventListener('click', () => {
+    slices = [
+      { label: 'Category A', value: 50, color: '#7928ca' },
+      { label: 'Category B', value: 50, color: '#0070f3' }
+    ];
+    renderTable();
+  });
+
+  document.getElementById('pie-sample-data')?.addEventListener('click', () => {
+    slices = [
+      { label: 'Engineering', value: 40, color: '#7928ca' },
+      { label: 'Marketing', value: 25, color: '#0070f3' },
+      { label: 'Design & UX', value: 15, color: '#50e3c2' },
+      { label: 'Operations', value: 12, color: '#f5a623' },
+      { label: 'Customer Support', value: 8, color: '#ff0080' }
+    ];
+    if (titleInput) titleInput.value = 'Department Headcount Distribution';
+    if (subtitleInput) subtitleInput.value = 'Annual Company Workforce Breakdown';
+    renderTable();
+  });
+
+  // Export functions
+  document.getElementById('pie-export-svg')?.addEventListener('click', () => {
+    if (!svgElem) return;
+    const svgData = new XMLSerializer().serializeToString(svgElem);
+    const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'pie-chart'}.svg`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('pie-export-png')?.addEventListener('click', () => {
+    if (!svgElem) return;
+    const svgData = new XMLSerializer().serializeToString(svgElem);
+    const canvas = document.createElement('canvas');
+    const scale = 2; // 2x high-resolution retina export
+    canvas.width = 600 * scale;
+    canvas.height = 420 * scale;
+    const ctx = canvas.getContext('2d');
+    const img = new Image();
+    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+
+    img.onload = () => {
+      if (ctx) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const pngUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'pie-chart'}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    };
+    img.src = url;
+  });
+
+  document.getElementById('pie-print')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  // Initial table render
+  renderTable();
+</script>

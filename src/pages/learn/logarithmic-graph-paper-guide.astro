@@ -1,0 +1,157 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout 
+  title="How to Read & Plot Logarithmic Graph Paper – Graph Maker Online"
+  description="Master logarithmic graph paper. Learn how to plot semi-log and log-log grids, calculate decades, linearize exponential equations, and analyze engineering data."
+  keywords="logarithmic graph paper, semi log graph paper, log log plot, how to read log paper, exponential graph linearization, bode plot paper, engineering grid paper"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Article Header -->
+      <header class="mb-12">
+        <div class="flex items-center gap-3 mb-4 text-xs">
+          <a href="/learn/" class="font-mono text-violet font-semibold hover:underline">← Knowledge Hub</a>
+          <span class="text-mute">•</span>
+          <span class="text-mute">Engineering &amp; Drafting</span>
+          <span class="text-mute">•</span>
+          <span class="text-mute">8 min read</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+          How to Read &amp; Plot on <span class="bg-gradient-to-r from-highlight-pink via-violet to-link-blue bg-clip-text text-transparent">Logarithmic Graph Paper</span>
+        </h1>
+        <p class="text-base sm:text-lg text-mute leading-relaxed">
+          Discover how log-log and semi-log engineering grid papers transform exponential curves into straight lines, handle massive dynamic ranges, and power technical drafting.
+        </p>
+      </header>
+
+      <!-- Article Body -->
+      <div class="space-y-12 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1: What is Logarithmic Graph Paper? -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-highlight-pink rounded-full"></span>
+            1. What is Logarithmic Graph Paper?
+          </h2>
+          <p>
+            Standard Cartesian graph paper uses linear grids where equal physical distances represent equal numerical additions (1, 2, 3, 4, ...). In contrast, <strong>logarithmic graph paper</strong> spaces grid lines proportionally to the logarithm of values (log10 x), meaning equal physical distances represent equal multiplicative factors (1, 10, 100, 1000, ...).
+          </p>
+          <p>
+            Log paper is essential when data spans multiple <em>orders of magnitude</em> or follows exponential and power-law mathematical behaviors.
+          </p>
+        </article>
+
+        <!-- Section 2: Semi-Log vs. Log-Log Grids -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-highlight-pink rounded-full"></span>
+            2. Semi-Log vs. Log-Log Graph Paper
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-3">
+              <h3 class="font-bold text-xs uppercase tracking-wider text-violet font-mono">Semi-Logarithmic Paper</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                One axis is linear (usually X), while the other axis is logarithmic (usually Y).
+              </p>
+              <div class="p-2.5 bg-canvas rounded border border-hairline font-mono text-xs font-bold text-ink">
+                Linearizes: y = a · e^(bx)
+              </div>
+              <p class="text-xs text-mute">
+                Taking the logarithm yields ln(y) = ln(a) + bx, which plots as a perfect straight line where the slope equals the exponential growth rate b.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-3">
+              <h3 class="font-bold text-xs uppercase tracking-wider text-highlight-pink font-mono">Log-Log Paper (Full Log)</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Both the X-axis and the Y-axis use logarithmic scales.
+              </p>
+              <div class="p-2.5 bg-canvas rounded border border-hairline font-mono text-xs font-bold text-ink">
+                Linearizes: y = a · x^k
+              </div>
+              <p class="text-xs text-mute">
+                Taking logarithms yields log(y) = log(a) + k·log(x), transforming power-law curves into straight lines where the slope directly equals exponent k.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 3: Understanding Decades and Cycle Spacing -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-highlight-pink rounded-full"></span>
+            3. How to Read Log Paper Cycles (Decades)
+          </h2>
+          <p>
+            A <strong>decade</strong> (or cycle) on log paper is a grid section representing a factor of 10 (such as 1 → 10, 10 → 100, or 0.1 → 1.0). Within a single decade, grid lines compress as numbers increase:
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-mute">
+            <li>The physical distance from 1 to 2 occupies approximately 30.1% of the decade length (log10(2) ≈ 0.301).</li>
+            <li>The physical distance from 1 to 5 occupies 69.9% of the decade (log10(5) ≈ 0.699).</li>
+            <li>The physical distance from 1 to 10 represents 100% of the cycle (log10(10) = 1.0).</li>
+          </ul>
+          <p class="text-xs sm:text-sm font-semibold text-error">
+            Important Note: A logarithmic axis can NEVER start at zero (0), because log(0) is mathematically undefined. Log axes must begin at a positive power of 10 (e.g. 0.01, 0.1, 1, 10).
+          </p>
+        </article>
+
+        <!-- Section 4: Engineering Applications -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-highlight-pink rounded-full"></span>
+            4. Real-World Technical Applications
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">Electrical Engineering: Bode Plots</h3>
+              <p class="text-mute">Evaluating amplifier frequency responses across audio frequencies (20 Hz to 20 kHz) and decibel attenuation gain.</p>
+            </div>
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">Earthquake Seismology: Richter Scale</h3>
+              <p class="text-mute">Measuring earthquake ground motion amplitudes where each magnitude integer step represents a 10-fold increase in wave amplitude.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Footer CTA -->
+      <div class="mt-12 pt-8 border-t border-hairline text-center space-y-4">
+        <h3 class="text-lg font-bold text-ink">Generate Custom Logarithmic Graph Paper</h3>
+        <p class="text-xs text-mute">Create, customize, and print 100% scale semi-log and log-log grid sheets for free.</p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="/engineering-graph-paper/" class="px-4 py-2 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs">Engineering Graph Paper Generator</a>
+          <a href="/print-graph-paper/" class="px-4 py-2 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">Printable Paper Tool</a>
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Read & Plot Logarithmic (Log-Log & Semi-Log) Graph Paper",
+    "description": "Master exponential data plotting, decade scaling, and power-law linearization on engineering logarithmic graph paper.",
+    "author": {
+      "@type": "Organization",
+      "name": "Graph Maker Online Editorial Team"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Graph Maker Online",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://graphmakeronline.com/icon.png"
+      }
+    },
+    "mainEntityOfPage": "https://graphmakeronline.com/learn/logarithmic-graph-paper-guide/"
+  })} />
+</Layout>

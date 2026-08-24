@@ -1,0 +1,190 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout 
+  title="How to Calculate Slope, Y-Intercept & Linear Regression – Graph Maker Online"
+  description="Master the mathematics of slope calculation (m = Δy/Δx), y-intercept, Ordinary Least Squares (OLS) linear regression, and Pearson r correlation coefficients."
+  keywords="calculate slope on graph, linear regression formula, slope intercept equation, how to find slope of line, pearson r correlation calculation, r squared formula"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Article Header -->
+      <header class="mb-12">
+        <div class="flex items-center gap-3 mb-4 text-xs">
+          <a href="/learn/" class="font-mono text-violet font-semibold hover:underline">← Knowledge Hub</a>
+          <span class="text-mute">•</span>
+          <span class="text-mute">Mathematics &amp; Calculus</span>
+          <span class="text-mute">•</span>
+          <span class="text-mute">10 min read</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+          How to Calculate <span class="bg-gradient-to-r from-link-blue via-violet to-highlight-pink bg-clip-text text-transparent">Slope, Y-Intercept &amp; Linear Regression</span> on Graphs
+        </h1>
+        <p class="text-base sm:text-lg text-mute leading-relaxed">
+          A rigorous step-by-step mathematical guide to calculating rates of change, two-point slopes, best-fit trend lines, and correlation metrics.
+        </p>
+      </header>
+
+      <!-- Article Body -->
+      <div class="space-y-12 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1: Introduction to Slope -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            1. Understanding Slope in Coordinate Geometry
+          </h2>
+          <p>
+            In Cartesian coordinate geometry, the <strong>slope</strong> (denoted by the letter m) represents the rate at which a dependent variable y changes with respect to an independent variable x. Colloquially described as "rise over run", slope determines both the steepness and the direction of a line on a two-dimensional grid.
+          </p>
+          <p>
+            Whether calculating acceleration from a velocity-time graph in physics, marginal cost in economics, or reaction rates in chemistry, understanding how to calculate and interpret slope is one of the most vital quantitative skills.
+          </p>
+        </article>
+
+        <!-- Section 2: Two-Point Slope Calculation -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            2. The Two-Point Slope Formula
+          </h2>
+          <p>
+            For any two distinct coordinate points P1 = (x1, y1) and P2 = (x2, y2) lying on a straight line:
+          </p>
+
+          <div class="p-4 bg-canvas-soft rounded-md border border-hairline font-mono text-center font-bold text-sm text-ink space-y-1">
+            <div>m = Rise / Run = Δy / Δx</div>
+            <div class="text-link-blue">m = (y2 - y1) / (x2 - x1)</div>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <h3 class="font-semibold text-ink">Worked Numerical Example:</h3>
+            <p>Calculate the slope of the line passing through points A(2, 3) and B(6, 11):</p>
+            <ol class="list-decimal pl-5 space-y-1 text-mute">
+              <li>Identify coordinates: x1 = 2, y1 = 3, x2 = 6, y2 = 11.</li>
+              <li>Compute vertical change: Δy = 11 - 3 = 8.</li>
+              <li>Compute horizontal change: Δx = 6 - 2 = 4.</li>
+              <li>Compute slope: m = 8 / 4 = 2.0.</li>
+              <li><strong>Interpretation:</strong> For every 1 unit increase in x, y increases by 2 units.</li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- Section 3: Slope-Intercept Form -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            3. The Slope-Intercept Equation (y = mx + b)
+          </h2>
+          <p>
+            Every non-vertical straight line can be expressed in slope-intercept form:
+          </p>
+          <div class="p-3 bg-canvas-soft rounded font-mono text-center font-bold text-violet text-sm">
+            y = mx + b
+          </div>
+          <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm text-mute">
+            <li><strong>m:</strong> The slope coefficient (rate of change).</li>
+            <li><strong>b:</strong> The <em>Y-intercept</em>, representing the value of y where the line crosses the vertical axis (i.e. when x = 0).</li>
+          </ul>
+          <p class="text-xs sm:text-sm">
+            To solve for b given a known point (x1, y1) and slope m:
+          </p>
+          <div class="p-2.5 bg-canvas rounded border border-hairline font-mono text-center text-xs font-bold">
+            b = y1 - m · x1
+          </div>
+        </article>
+
+        <!-- Section 4: Ordinary Least Squares Linear Regression -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            4. Linear Regression on Scatter Plots (Ordinary Least Squares)
+          </h2>
+          <p>
+            When data points do not form a perfectly straight line (such as experimental scatter data), statisticians compute the <strong>Line of Best Fit</strong> using Ordinary Least Squares (OLS) regression. The best-fit line minimizes the sum of squared vertical distances (residuals) between data points and the line.
+          </p>
+
+          <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-3 text-xs">
+            <h3 class="font-bold text-ink uppercase tracking-wider font-mono">OLS Regression Formulas:</h3>
+            <div class="p-3 bg-canvas rounded border border-hairline font-mono text-center font-bold text-ink space-y-1">
+              <div>Slope m = ∑(x_i - x̄)(y_i - ȳ) / ∑(x_i - x̄)²</div>
+              <div>Intercept b = ȳ - m · x̄</div>
+            </div>
+            <p class="text-mute">
+              Where x̄ is the sample mean of X, and ȳ is the sample mean of Y.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-3 text-xs">
+            <h3 class="font-bold text-ink uppercase tracking-wider font-mono">Goodness of Fit (R²):</h3>
+            <p class="text-mute">
+              The coefficient of determination R² measures how well the regression line models the variance of the observed data:
+            </p>
+            <div class="p-3 bg-canvas rounded border border-hairline font-mono text-center font-bold text-violet">
+              R² = 1 - (SS_res / SS_tot) = r²
+            </div>
+            <p class="text-mute">
+              An R² = 0.95 signifies that 95% of the total variation in Y is explained by the linear relationship with X.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 5: Real-World Applications -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            5. Real-World Applications of Slope and Regression
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded border border-hairline bg-canvas-soft">
+              <h3 class="font-bold text-ink mb-1">Physics: Velocity &amp; Acceleration</h3>
+              <p class="text-mute">The slope of a position-time graph gives velocity (v = Δx / Δt); the slope of a velocity-time graph gives acceleration (a = Δv / Δt).</p>
+            </div>
+            <div class="p-4 rounded border border-hairline bg-canvas-soft">
+              <h3 class="font-bold text-ink mb-1">Finance: Beta &amp; Volatility</h3>
+              <p class="text-mute">The slope of an asset's returns plotted against market benchmark returns defines the asset's Beta (β), measuring systematic market risk.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Footer CTA -->
+      <div class="mt-12 pt-8 border-t border-hairline text-center space-y-4">
+        <h3 class="text-lg font-bold text-ink">Compute slopes and regressions automatically</h3>
+        <p class="text-xs text-mute">Plot your coordinates on our interactive graphing tools and see instant regression equations.</p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="/scatter-plot-maker/" class="px-4 py-2 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs">Launch Scatter Plot &amp; Regression Tool</a>
+          <a href="/line-graph-maker/" class="px-4 py-2 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">Line Graph Slope Plotter</a>
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Calculate Slope, Y-Intercept, and Linear Regression Lines on Graphs",
+    "description": "Step-by-step mathematical guide to calculating slope m = Δy/Δx, intercept b, Ordinary Least Squares, and Pearson r correlation coefficients.",
+    "author": {
+      "@type": "Organization",
+      "name": "Graph Maker Online Editorial Team"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Graph Maker Online",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://graphmakeronline.com/icon.png"
+      }
+    },
+    "mainEntityOfPage": "https://graphmakeronline.com/learn/how-to-calculate-slope-and-regression/"
+  })} />
+</Layout>

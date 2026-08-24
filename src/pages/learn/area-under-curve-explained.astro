@@ -1,0 +1,156 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout 
+  title="Understanding Area Under the Curve: Calculus & Applications – Graph Maker Online"
+  description="Master the mathematics of Area Under the Curve (AUC). Learn definite integrals, Riemann sums, the trapezoidal rule, and real-world applications in physics and statistics."
+  keywords="area under curve calculus, definite integral on graph, trapezoidal rule area, riemann sums explained, auc statistics, how to calculate area under graph"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Article Header -->
+      <header class="mb-12">
+        <div class="flex items-center gap-3 mb-4 text-xs">
+          <a href="/learn/" class="font-mono text-violet font-semibold hover:underline">← Knowledge Hub</a>
+          <span class="text-mute">•</span>
+          <span class="text-mute">Calculus &amp; Analysis</span>
+          <span class="text-mute">•</span>
+          <span class="text-mute">9 min read</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+          Understanding <span class="bg-gradient-to-r from-warning-deep via-highlight-pink to-violet bg-clip-text text-transparent">Area Under the Curve</span>: From Calculus to Real-World Applications
+        </h1>
+        <p class="text-base sm:text-lg text-mute leading-relaxed">
+          From Newton and Leibniz's definite integrals to modern machine learning ROC-AUC metrics: a complete mathematical breakdown of area integration on graphing planes.
+        </p>
+      </header>
+
+      <!-- Article Body -->
+      <div class="space-y-12 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1: What is Area Under the Curve? -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-warning-deep rounded-full"></span>
+            1. What is Area Under the Curve (AUC)?
+          </h2>
+          <p>
+            In mathematics and graphical analysis, the <strong>area under the curve</strong> (frequently abbreviated as <strong>AUC</strong>) represents the total two-dimensional region bounded between a function curve y = f(x), the horizontal X-axis (y = 0), and two vertical boundary lines x = a and x = b.
+          </p>
+          <p>
+            While geometry easily computes the area of simple polygons like rectangles (A = w · h) or triangles (A = 0.5 · b · h), curves with continuously changing slopes require the analytical machinery of <strong>integral calculus</strong>.
+          </p>
+        </article>
+
+        <!-- Section 2: The Definite Integral Formula -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-warning-deep rounded-full"></span>
+            2. The Fundamental Theorem of Calculus
+          </h2>
+          <p>
+            The exact area under a continuous curve f(x) on the interval [a, b] is formally defined by the <strong>definite integral</strong>:
+          </p>
+
+          <div class="p-4 bg-canvas-soft rounded-md border border-hairline font-mono text-center font-bold text-sm text-ink space-y-1">
+            <div class="text-warning-deep">Area = ∫[a to b] f(x) dx = F(b) - F(a)</div>
+            <div class="text-xs text-mute font-normal">where F'(x) = f(x) is the antiderivative of f(x)</div>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <h3 class="font-semibold text-ink">Analytical Example: Area Under a Parabola</h3>
+            <p>Compute the area under f(x) = x² from x = 0 to x = 3:</p>
+            <ol class="list-decimal pl-5 space-y-1 text-mute">
+              <li>Find the antiderivative: F(x) = ∫ x² dx = x³ / 3.</li>
+              <li>Evaluate at upper limit b = 3: F(3) = 3³ / 3 = 27 / 3 = 9.</li>
+              <li>Evaluate at lower limit a = 0: F(0) = 0³ / 3 = 0.</li>
+              <li>Subtract: Area = F(3) - F(0) = 9 - 0 = 9.0 square units.</li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- Section 3: Numerical Integration (Trapezoidal Rule) -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-warning-deep rounded-full"></span>
+            3. Numerical Approximation: The Trapezoidal Rule
+          </h2>
+          <p>
+            In experimental laboratory work, computers do not possess an analytical algebraic formula for f(x); instead, they possess discrete data points (x1, y1), (x2, y2), ..., (xn, yn). To compute the bounded area, numerical algorithms approximate the region as a series of adjacent trapezoids:
+          </p>
+
+          <div class="p-4 bg-canvas-soft rounded-md border border-hairline font-mono text-center font-bold text-xs text-ink">
+            Area ≈ ∑ ((y_i + y_(i+1)) / 2) × (x_(i+1) - x_i)
+          </div>
+          <p class="text-xs text-mute">
+            As the spacing Δx → 0, the sum of trapezoids converges with remarkable precision to the true mathematical integral.
+          </p>
+        </article>
+
+        <!-- Section 4: Real-World Applications in Physics & Medicine -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-warning-deep rounded-full"></span>
+            4. Practical Applications Across Scientific Disciplines
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-1.5">
+              <h3 class="font-bold text-ink">Physics: Distance &amp; Work</h3>
+              <p class="text-mute">Integrating a velocity vs. time graph yields total distance (∫ v dt = s). Integrating a force vs. distance graph yields mechanical work (∫ F dx = W).</p>
+            </div>
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-1.5">
+              <h3 class="font-bold text-ink">Pharmacology: Drug Bioavailability</h3>
+              <p class="text-mute">Pharmacokinetic curves track blood plasma drug concentration over time. The total AUC measures total systemic drug exposure and clearance rate.</p>
+            </div>
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-1.5">
+              <h3 class="font-bold text-ink">Statistics: Probability Distribution</h3>
+              <p class="text-mute">The total area under a continuous Probability Density Function (PDF) is exactly 1.0. The area between bounds [a, b] gives the exact probability P(a ≤ X ≤ b).</p>
+            </div>
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-1.5">
+              <h3 class="font-bold text-ink">Machine Learning: ROC-AUC</h3>
+              <p class="text-mute">The Area Under the Receiver Operating Characteristic curve measures a classification model's ability to distinguish between true positive and false positive classes.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Footer CTA -->
+      <div class="mt-12 pt-8 border-t border-hairline text-center space-y-4">
+        <h3 class="text-lg font-bold text-ink">Calculate Area Under the Curve in Real-Time</h3>
+        <p class="text-xs text-mute">Use our free online area calculator and mathematical function plotter.</p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="/area-chart-maker/" class="px-4 py-2 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs">Open Area Chart Maker</a>
+          <a href="/" class="px-4 py-2 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">Main Function Plotter</a>
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Understanding Area Under the Curve: Calculus, Integrals, and Real-World Applications",
+    "description": "From Riemann sums and trapezoidal rules to kinematic distance and probability distributions: how area under curve mathematics works.",
+    "author": {
+      "@type": "Organization",
+      "name": "Graph Maker Online Editorial Team"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Graph Maker Online",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://graphmakeronline.com/icon.png"
+      }
+    },
+    "mainEntityOfPage": "https://graphmakeronline.com/learn/area-under-curve-explained/"
+  })} />
+</Layout>

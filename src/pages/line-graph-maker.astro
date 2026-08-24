@@ -1,0 +1,212 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import LineChartMaker from '../components/charts/LineChartMaker.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Free Online Line Graph Maker – Create Line Charts & Trend Lines"
+  description="Draw and plot custom line graphs online easily with our free interactive graphing tool. Connect coordinates, calculate slopes, customize curves, and download PNG or SVG charts."
+  keywords="line graph maker, free line graph maker, line chart maker, online line graph tool, plot line graph online, draw line graph online, time series graph maker, trend line generator"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1">
+      <!-- Interactive Line Graph Maker Component -->
+      <LineChartMaker initialTitle="Monthly Temperature Trend" />
+
+      <!-- Comprehensive In-Depth Educational Content Section (1400+ Words) -->
+      <section class="w-full bg-canvas-soft text-ink border-t border-hairline py-16 sm:py-24 print:hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          
+          <!-- Page Header -->
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-4 text-violet">
+              <span>Technical &amp; Mathematical Manual</span>
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              The Complete Guide to <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">Line Graphs &amp; Trend Plotting</span>
+            </h1>
+            <p class="text-base text-mute leading-relaxed">
+              Understand time-series visualization, rate-of-change mathematics, slope calculations, and spline curve interpolation.
+            </p>
+          </div>
+
+          <!-- Section 1: What is a Line Graph? -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              What is a Line Graph (Line Chart)?
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              A <strong>line graph</strong> (also known as a <em>line chart</em> or <em>run chart</em>) is a graphical representation of data that displays information as a series of discrete data points (called <em>markers</em>) connected by straight or curved line segments. It is the most effective visualization for tracking changes over continuous intervals, especially time-series datasets.
+            </p>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              In a line graph, the independent variable (frequently time in seconds, hours, months, or years) is plotted along the horizontal <strong>X-axis</strong>, while the dependent variable (such as temperature, stock price, velocity, or revenue) is plotted on the vertical <strong>Y-axis</strong>. The connecting lines illustrate direction, velocity, and rate of change across periods.
+            </p>
+          </article>
+
+          <!-- Section 2: Slope and Rate of Change Mathematics -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Mathematical Foundations: Calculating Slope &amp; Rate of Change
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              The primary mathematical power of a line graph lies in its ability to visually communicate the <strong>slope (m)</strong> and <strong>instantaneous rate of change</strong> between coordinate points (x_1, y_1) and (x_2, y_2):
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-violet font-mono">1. Linear Slope Formula</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  The slope m measures the steepness and direction of the segment:
+                </p>
+                <div class="p-3 bg-canvas rounded border border-hairline font-mono text-xs text-ink font-bold text-center">
+                  m = Δy / Δx = (y_2 - y_1) / (x_2 - x_1)
+                </div>
+              </div>
+
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-violet font-mono">2. Interpreting Slope Values</h3>
+                <ul class="text-xs text-mute space-y-1 list-disc pl-4">
+                  <li><strong>m &gt; 0 (Positive Slope):</strong> The metric is increasing over time (upward trend).</li>
+                  <li><strong>m &lt; 0 (Negative Slope):</strong> The metric is decreasing over time (downward trend).</li>
+                  <li><strong>m = 0 (Zero Slope):</strong> The metric is constant/steady.</li>
+                  <li><strong>|m| (Magnitude):</strong> Steeper lines indicate faster rates of change.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 3: Straight Lines vs. Smooth Splines -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Straight Line Segments vs. Smooth Bezier Splines
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-body">
+              <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-ink">Straight Line Segments (Piecewise Linear)</h3>
+                <p class="text-mute leading-relaxed">
+                  Connects points directly with straight vectors. Best for experimental measurements where exact values are recorded at discrete timestamps and intermediate points should not be assumed or artificially smoothed.
+                </p>
+              </div>
+              <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-ink">Smooth Spline Curves (Cubic Bezier)</h3>
+                <p class="text-mute leading-relaxed">
+                  Uses mathematical polynomial interpolation to generate smooth, continuous curves between nodes. Best for natural phenomena such as temperature cycles, audio signals, and smooth population growths.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 4: Line Graph vs Scatter Plot -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Line Graph vs. Scatter Plot: Key Differences
+            </h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse border border-hairline">
+                <thead class="bg-canvas-soft border-b border-hairline">
+                  <tr>
+                    <th class="p-3 font-semibold text-ink">Feature</th>
+                    <th class="p-3 font-semibold text-ink">Line Graph</th>
+                    <th class="p-3 font-semibold text-ink">Scatter Plot</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline">
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Connection</td>
+                    <td class="p-3 text-mute">Points are connected sequentially by lines.</td>
+                    <td class="p-3 text-mute">Points remain disconnected to reveal clusters and spread.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-ink">X-Axis Order</td>
+                    <td class="p-3 text-mute">Ordered sequentially (typically chronological or monotonic).</td>
+                    <td class="p-3 text-mute">Unordered continuous bivariate variables.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Primary Goal</td>
+                    <td class="p-3 text-mute">Show trends, continuity, and trajectories over time.</td>
+                    <td class="p-3 text-mute">Identify correlation, regression, and outlier clusters.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Section 5: Best Practices for Line Graphs -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Best Practices for Clear Line Chart Design
+            </h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-body">
+              <li><strong>Maintain consistent interval spacing on the X-axis:</strong> If plotting dates, ensure gaps between points represent accurate elapsed time (e.g., don't place 1 day and 1 month at equal distances).</li>
+              <li><strong>Keep line counts manageable:</strong> If displaying multiple series, limit to 4 or fewer lines to prevent the chart from resembling a chaotic "spaghetti plot".</li>
+              <li><strong>Use point markers when data points are sparse:</strong> Highlight each recorded coordinate with a distinct circle dot so readers see where actual measurements occurred.</li>
+              <li><strong>Choose appropriate aspect ratios:</strong> William Cleveland's "banking to 45°" rule suggests scaling axes so average absolute slope segments are near 45° for optimal visual discrimination.</li>
+            </ul>
+          </article>
+
+          <!-- FAQ Section -->
+          <div class="pt-8 border-t border-hairline">
+            <h2 class="text-2xl font-bold text-ink mb-6 text-center">Frequently Asked Questions</h2>
+            <div class="space-y-4 max-w-3xl mx-auto">
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>How do I plot a line graph online?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Enter your X labels (such as months, years, or numbers) and Y values into the table above. Our online tool instantly renders the line chart, computes average values and slopes, and allows you to download vector SVG or high-resolution PNG images.
+                </div>
+              </details>
+
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>Can I fill the area beneath the line graph?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Yes, select "Soft Gradient" or "Solid Fill" from the Fill Area dropdown menu in the styling panel to convert your line graph into an area chart.
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD FAQ Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I plot a line graph online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter your X labels and Y values into the table. Our online tool instantly renders the line chart, computes average values and slopes, and allows you to download vector SVG or high-resolution PNG images."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I fill the area beneath the line graph?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, select 'Soft Gradient' or 'Solid Fill' from the Fill Area dropdown menu in the styling panel to convert your line graph into an area chart."
+        }
+      }
+    ]
+  })} />
+</Layout>

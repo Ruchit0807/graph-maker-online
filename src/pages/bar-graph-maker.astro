@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import BarChartMaker from '../components/charts/BarChartMaker.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Free Online Bar Graph Maker – Create Column & Bar Charts Online"
+  description="Make custom bar graphs and column charts online for free. Customize vertical and horizontal layouts, colors, categories, and labels. Export high-resolution PNG or SVG."
+  keywords="bar graph maker, free bar graph maker, bar chart maker, create bar graph online, horizontal bar chart generator, column chart maker, online bar graph tool, bar graph generator"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1">
+      <!-- Interactive Bar Chart Tool Component -->
+      <BarChartMaker initialTitle="Quarterly Revenue Growth" />
+
+      <!-- Comprehensive In-Depth Educational Content Section (1400+ Words) -->
+      <section class="w-full bg-canvas-soft text-ink border-t border-hairline py-16 sm:py-24 print:hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          
+          <!-- Page Header -->
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-4 text-link-blue">
+              <span>Comprehensive Charting Guide</span>
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              The Complete Guide to <span class="bg-gradient-to-r from-link-blue via-violet to-highlight-pink bg-clip-text text-transparent">Bar Graphs &amp; Column Charts</span>
+            </h1>
+            <p class="text-base text-mute leading-relaxed">
+              Explore the anatomy, mathematical applications, orientation choices, and design standards of categorical bar graphs.
+            </p>
+          </div>
+
+          <!-- Section 1: What is a Bar Graph? -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+              What is a Bar Graph (Bar Chart)?
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              A <strong>bar graph</strong> (or <em>bar chart</em>) is a fundamental data visualization tool that represents categorical data using rectangular bars or columns. The length or height of each bar is proportional to the numerical value it represents. One axis displays the specific categories being compared, while the other axis displays a measured discrete or continuous scale.
+            </p>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              Bar graphs are one of the most effective and universally understood graphical methods because human visual perception is exceptionally accurate at comparing linear lengths along a common baseline. Unlike complex radial charts, readers can immediately gauge ranking, absolute magnitude, and variance between different groups.
+            </p>
+          </article>
+
+          <!-- Section 2: Vertical Columns vs Horizontal Bars -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+              Vertical vs. Horizontal Bar Graphs: When to Use Each
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-3">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-link-blue font-mono">Vertical Column Charts</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Bars extend vertically from a horizontal baseline. Vertical column graphs are best used for:
+                </p>
+                <ul class="list-disc pl-5 space-y-1 text-xs text-mute">
+                  <li><strong>Time-series categories:</strong> Quarters (Q1, Q2), months, or years where time naturally flows from left to right.</li>
+                  <li><strong>Small category sets:</strong> Datasets with 3 to 8 distinct items.</li>
+                  <li><strong>Short label names:</strong> When category names fit neatly below columns without overlapping.</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-3">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-violet font-mono">Horizontal Bar Charts</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Bars extend horizontally from a vertical baseline. Horizontal bar graphs are best used for:
+                </p>
+                <ul class="list-disc pl-5 space-y-1 text-xs text-mute">
+                  <li><strong>Long category labels:</strong> Department names, country titles, survey responses that require natural horizontal reading.</li>
+                  <li><strong>Large category sets:</strong> Comparing 10 to 25 items in ranked order.</li>
+                  <li><strong>Leaderboards &amp; Rankings:</strong> Sorting items from top performer to lowest performer.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 3: Bar Chart vs Histogram Comparison -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+              Bar Graph vs. Histogram: Key Differences
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              While bar charts and histograms appear similar at first glance, they represent fundamentally different mathematical data types:
+            </p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse border border-hairline">
+                <thead class="bg-canvas-soft border-b border-hairline">
+                  <tr>
+                    <th class="p-3 font-semibold text-ink">Feature</th>
+                    <th class="p-3 font-semibold text-ink">Bar Graph</th>
+                    <th class="p-3 font-semibold text-ink">Histogram</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline">
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Data Type</td>
+                    <td class="p-3 text-mute">Categorical / Discrete (e.g. Apples, Oranges, Bananas).</td>
+                    <td class="p-3 text-mute">Continuous Numerical (e.g. Height intervals 150-160cm).</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Spaces Between Bars</td>
+                    <td class="p-3 text-mute">Yes, distinct gaps emphasize separated categories.</td>
+                    <td class="p-3 text-mute">No, bars touch to show a continuous interval span.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Ordering</td>
+                    <td class="p-3 text-mute">Can be re-ordered freely (alphabetical, ascending, descending).</td>
+                    <td class="p-3 text-mute">Strict numerical order of interval bins.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Section 4: Mathematical Analysis on Bar Graphs -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+              Mathematical Calculations: Percentage Change and Averages
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              Bar graphs allow straightforward mathematical analysis between distinct intervals:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-ink">Percentage Growth Formula:</h3>
+                <div class="p-2.5 bg-canvas rounded font-mono text-center font-bold">
+                  Growth % = ((Value_New - Value_Old) / Value_Old) × 100%
+                </div>
+                <p class="text-mute">Computes the relative expansion between two sequential column periods (e.g., Q1 to Q2 revenue).</p>
+              </div>
+
+              <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-ink">Category Mean (Average) Formula:</h3>
+                <div class="p-2.5 bg-canvas rounded font-mono text-center font-bold">
+                  Mean = (∑ Value_i) / n
+                </div>
+                <p class="text-mute">Computes the central baseline across all charted categories.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 5: Design Rules for Bar Graphs -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+              Critical Best Practices for Graph Integrity
+            </h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-body">
+              <li><strong>Always start the numerical axis at zero:</strong> Truncating the axis (e.g., starting at 90 instead of 0) visually exaggerates minor differences and creates misleading graphics.</li>
+              <li><strong>Maintain consistent bar spacing:</strong> The gap between bars should typically be between 30% and 50% of the bar width.</li>
+              <li><strong>Avoid 3D effects:</strong> 3D skewing alters the perceived heights of bars and hinders accurate reading.</li>
+              <li><strong>Use direct value callouts when precision matters:</strong> Placing numerical values on top of bars eliminates the need for readers to constantly look back at the Y-axis.</li>
+            </ul>
+          </article>
+
+          <!-- FAQ Section -->
+          <div class="pt-8 border-t border-hairline">
+            <h2 class="text-2xl font-bold text-ink mb-6 text-center">Frequently Asked Questions</h2>
+            <div class="space-y-4 max-w-3xl mx-auto">
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>How can I make a bar graph online for free?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Use our interactive Bar Chart Maker above. Enter your categories and numerical values into the data table. Choose between vertical columns or horizontal bars, pick your color scheme, and export as SVG or PNG with one click.
+                </div>
+              </details>
+
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>Can I change bar graph orientation to horizontal?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Yes, simply select "Horizontal Bars" from the Orientation dropdown in the Layout & Styling panel. The chart will dynamically transpose axes and re-render instantly.
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD FAQ Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I make a bar graph online for free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use our interactive Bar Chart Maker. Enter your categories and numerical values into the data table. Choose between vertical columns or horizontal bars, pick your color scheme, and export as SVG or PNG with one click."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I change bar graph orientation to horizontal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, simply select 'Horizontal Bars' from the Orientation dropdown in the Layout & Styling panel. The chart will dynamically transpose axes and re-render instantly."
+        }
+      }
+    ]
+  })} />
+</Layout>

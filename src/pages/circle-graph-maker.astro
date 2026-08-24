@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import PieChartMaker from '../components/charts/PieChartMaker.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Free Circle Graph Maker Online – Create Percentage Circle Graphs"
+  description="Generate percentage circle graphs online for free with our interactive circle graph maker. Plot proportions, customize radial angles, and export vector SVG and PNG."
+  keywords="circle graph maker, online circle graph maker, free circle graph maker, percentage circle graph, draw circle graph online, circle chart generator, sector graph maker"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1">
+      <!-- Interactive Circle Graph Maker Component -->
+      <PieChartMaker initialTitle="Percentage Circle Graph" />
+
+      <!-- Educational Content Section for Circle Graphs -->
+      <section class="w-full bg-canvas-soft text-ink border-t border-hairline py-16 sm:py-24 print:hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-4 text-violet">
+              <span>Classroom &amp; Academic Reference</span>
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              How to Draw &amp; Calculate <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">Circle Graphs Online</span>
+            </h1>
+            <p class="text-base text-mute leading-relaxed">
+              Understand the geometry of sector angles, protractor measurements, and practical classroom steps for constructing circle graphs.
+            </p>
+          </div>
+
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              What is a Circle Graph in Mathematics?
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              In school curricula and statistical standards, a <strong>circle graph</strong> is another term for a pie chart. It visually represents data as sectors of a circle where the size of each sector corresponds directly to the fraction or percentage of the whole dataset.
+            </p>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              Because a full rotation around a circle's center point equals 360°, each 1% of data corresponds exactly to 3.6° of central angle (360° / 100 = 3.6°). This fundamental geometric property allows students and researchers to draft precise sector graphs using either a traditional protractor or our browser-based circle graph maker.
+            </p>
+          </article>
+
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Step-by-Step: Drawing a Circle Graph by Hand vs. Using an Online Plotter
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-3">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-ink">Manual Protractor Method</h3>
+                <ol class="list-decimal pl-5 space-y-2 text-xs text-mute">
+                  <li>Sum all values to find the grand total S.</li>
+                  <li>Divide each category by S to obtain decimals.</li>
+                  <li>Multiply each decimal by 360° to get exact degrees.</li>
+                  <li>Use a compass to draw a circle and radius line.</li>
+                  <li>Measure and mark sector angles with a protractor.</li>
+                </ol>
+              </div>
+
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-3">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-violet">Online Circle Graph Maker (Instant)</h3>
+                <ol class="list-decimal pl-5 space-y-2 text-xs text-mute">
+                  <li>Enter raw values directly into the table above.</li>
+                  <li>Vector rendering engine calculates angles automatically in milliseconds.</li>
+                  <li>Customize slice colors, legend, and donut hole.</li>
+                  <li>Download publication-quality SVG or PNG graphics instantly.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <div class="pt-8 border-t border-hairline">
+            <h2 class="text-2xl font-bold text-ink mb-6 text-center">Frequently Asked Questions</h2>
+            <div class="space-y-4 max-w-3xl mx-auto">
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>How many degrees are in a circle graph?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Every circle graph contains a total of 360°. The sum of all individual sector angles must always equal 360°, representing 100% of the data.
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

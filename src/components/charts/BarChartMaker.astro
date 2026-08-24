@@ -1,0 +1,574 @@
+---
+interface Props {
+  initialTitle?: string;
+}
+
+const { initialTitle = "My Bar Graph" } = Astro.props;
+---
+
+<div class="w-full bg-canvas text-ink border-b border-hairline transition-colors duration-150" id="bar-chart-app">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Top Action Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-hairline">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-sm bg-link-blue/10 text-link-blue flex items-center justify-center font-bold">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-ink">Interactive Bar &amp; Column Graph Maker</h2>
+          <p class="text-xs text-mute">Build vertical column charts, horizontal bar plots, and categorical rankings</p>
+        </div>
+      </div>
+
+      <!-- Export Buttons -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="bar-export-png" class="h-8 px-3 text-xs font-semibold rounded-sm bg-primary text-on-primary hover:bg-primary/90 transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Download PNG</span>
+        </button>
+        <button id="bar-export-svg" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
+          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          <span>Export SVG</span>
+        </button>
+        <button id="bar-print" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
+          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print</span>
+        </button>
+        <button id="bar-sample-data" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 transition-colors flex items-center gap-1 text-link-blue cursor-pointer">
+          <span>Load Example</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Panel: Data Table & Settings -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Header & Axes Titles -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Chart Headers &amp; Labels</h3>
+          <div>
+            <label class="block text-[11px] font-medium text-mute mb-1">Chart Title</label>
+            <input type="text" id="bar-title-input" value={initialTitle} class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Quarterly Sales Performance" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">X-Axis Label</label>
+              <input type="text" id="bar-xaxis-input" value="Quarter" class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Products" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Y-Axis Label</label>
+              <input type="text" id="bar-yaxis-input" value="Revenue ($K)" class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Sales ($)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Rows Table -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Categories &amp; Values</h3>
+            <div class="flex items-center gap-1.5">
+              <button id="bar-sort-asc" class="px-2 py-0.5 text-[10px] font-mono border border-hairline rounded hover:bg-canvas-soft-2 transition-colors cursor-pointer" title="Sort Ascending">▲ Sort</button>
+              <button id="bar-sort-desc" class="px-2 py-0.5 text-[10px] font-mono border border-hairline rounded hover:bg-canvas-soft-2 transition-colors cursor-pointer" title="Sort Descending">▼ Sort</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto max-h-[280px] overflow-y-auto border border-hairline rounded-sm">
+            <table class="w-full text-left text-xs border-collapse" id="bar-table">
+              <thead class="bg-canvas-soft border-b border-hairline sticky top-0">
+                <tr>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8">Color</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase">Category / Item</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-24">Value</th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8"></th>
+                </tr>
+              </thead>
+              <tbody id="bar-table-body" class="divide-y divide-hairline">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="bar-add-row" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-ink flex items-center gap-1.5 transition-colors cursor-pointer">
+              <svg class="h-3.5 w-3.5 text-link-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Add Bar</span>
+            </button>
+            <button id="bar-clear-data" class="text-[11px] text-mute hover:text-error transition-colors cursor-pointer">
+              Reset Data
+            </button>
+          </div>
+        </div>
+
+        <!-- Design & Layout Customization -->
+        <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Layout &amp; Styling</h3>
+          
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Orientation</label>
+              <select id="bar-orientation" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="vertical">Vertical Columns</option>
+                <option value="horizontal">Horizontal Bars</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Color Mode</label>
+              <select id="bar-color-mode" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="individual">Custom Multi-Color</option>
+                <option value="unified-blue">Unified Blue</option>
+                <option value="unified-violet">Unified Violet</option>
+                <option value="unified-emerald">Unified Emerald</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Bar Corner Rounding</label>
+              <input type="range" id="bar-radius-range" min="0" max="10" value="4" step="1" class="w-full accent-link-blue cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-mute mb-1">Display Values on Bars</label>
+              <select id="bar-show-values" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
+                <option value="yes">Show Values</option>
+                <option value="no">Hide Values</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Panel: Live SVG Chart Preview & Statistical HUD -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Live Chart Canvas -->
+        <div class="p-6 rounded-md border border-hairline bg-canvas shadow-xs flex flex-col items-center justify-center min-h-[460px] relative overflow-hidden" id="bar-chart-container">
+          <svg id="bar-svg" viewBox="0 0 640 430" class="w-full max-w-[600px] h-auto transition-all select-none">
+            <!-- Dynamic elements generated by script -->
+          </svg>
+        </div>
+
+        <!-- Real-Time Statistical Summary HUD -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Total Categories</span>
+            <span id="stat-bar-count" class="font-mono text-base font-bold text-ink">4</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Sum Total</span>
+            <span id="stat-bar-sum" class="font-mono text-base font-bold text-link-blue">245</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Average / Mean</span>
+            <span id="stat-bar-avg" class="font-mono text-base font-bold text-ink">61.3</span>
+          </div>
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas shadow-xs">
+            <span class="block text-[10px] font-mono uppercase text-mute mb-1">Maximum Peak</span>
+            <span id="stat-bar-max" class="font-mono text-xs font-semibold text-ink truncate block">Q4 (85)</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const BAR_COLORS = [
+    '#0070f3', '#7928ca', '#50e3c2', '#f5a623', '#ff0080',
+    '#3291ff', '#00dfd8', '#ff4d4d', '#79ffe1', '#ab570a'
+  ];
+
+  interface BarItem {
+    label: string;
+    value: number;
+    color: string;
+  }
+
+  let barItems: BarItem[] = [
+    { label: 'Q1 2026', value: 45, color: '#0070f3' },
+    { label: 'Q2 2026', value: 60, color: '#7928ca' },
+    { label: 'Q3 2026', value: 55, color: '#50e3c2' },
+    { label: 'Q4 2026', value: 85, color: '#ff0080' }
+  ];
+
+  const tableBody = document.getElementById('bar-table-body');
+  const titleInput = document.getElementById('bar-title-input') as HTMLInputElement;
+  const xaxisInput = document.getElementById('bar-xaxis-input') as HTMLInputElement;
+  const yaxisInput = document.getElementById('bar-yaxis-input') as HTMLInputElement;
+  const orientationSelect = document.getElementById('bar-orientation') as HTMLSelectElement;
+  const colorModeSelect = document.getElementById('bar-color-mode') as HTMLSelectElement;
+  const radiusRange = document.getElementById('bar-radius-range') as HTMLInputElement;
+  const showValuesSelect = document.getElementById('bar-show-values') as HTMLSelectElement;
+  const svgElem = document.getElementById('bar-svg');
+
+  const statCount = document.getElementById('stat-bar-count');
+  const statSum = document.getElementById('stat-bar-sum');
+  const statAvg = document.getElementById('stat-bar-avg');
+  const statMax = document.getElementById('stat-bar-max');
+
+  function renderTable() {
+    if (!tableBody) return;
+    tableBody.innerHTML = '';
+
+    barItems.forEach((item, idx) => {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-canvas-soft/60 transition-colors';
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="color" value="${item.color}" data-idx="${idx}" class="bar-color-picker h-6 w-6 rounded border border-hairline cursor-pointer bg-transparent" />
+        </td>
+        <td class="p-2">
+          <input type="text" value="${item.label}" data-idx="${idx}" class="bar-label-input w-full h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs" />
+        </td>
+        <td class="p-2">
+          <input type="number" step="any" value="${item.value}" data-idx="${idx}" class="bar-value-input w-24 h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs font-mono" />
+        </td>
+        <td class="p-2 text-center">
+          <button data-idx="${idx}" class="bar-delete-btn text-mute hover:text-error transition-colors p-1 cursor-pointer" title="Remove bar">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </td>
+      `;
+      tableBody.appendChild(tr);
+    });
+
+    updateStats();
+    bindTableEvents();
+    renderSVG();
+  }
+
+  function updateStats() {
+    const total = barItems.reduce((acc, item) => acc + (item.value || 0), 0);
+    const count = barItems.length;
+    const avg = count > 0 ? (total / count).toFixed(1) : '0';
+
+    if (statCount) statCount.textContent = count.toString();
+    if (statSum) statSum.textContent = total.toLocaleString();
+    if (statAvg) statAvg.textContent = avg;
+
+    if (count > 0) {
+      const maxItem = [...barItems].sort((a, b) => b.value - a.value)[0];
+      if (statMax) statMax.textContent = `${maxItem.label} (${maxItem.value})`;
+    } else {
+      if (statMax) statMax.textContent = '-';
+    }
+  }
+
+  function bindTableEvents() {
+    document.querySelectorAll('.bar-color-picker').forEach(el => {
+      el.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const idx = parseInt(target.dataset.idx || '0');
+        barItems[idx].color = target.value;
+        renderSVG();
+      });
+    });
+
+    document.querySelectorAll('.bar-label-input').forEach(el => {
+      el.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const idx = parseInt(target.dataset.idx || '0');
+        barItems[idx].label = target.value;
+        renderSVG();
+      });
+    });
+
+    document.querySelectorAll('.bar-value-input').forEach(el => {
+      el.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const idx = parseInt(target.dataset.idx || '0');
+        barItems[idx].value = parseFloat(target.value) || 0;
+        updateStats();
+        renderSVG();
+      });
+    });
+
+    document.querySelectorAll('.bar-delete-btn').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest('.bar-delete-btn') as HTMLElement;
+        const idx = parseInt(btn.dataset.idx || '0');
+        if (barItems.length <= 1) return;
+        barItems.splice(idx, 1);
+        renderTable();
+      });
+    });
+  }
+
+  function renderSVG() {
+    if (!svgElem) return;
+    const title = titleInput?.value || '';
+    const xaxis = xaxisInput?.value || '';
+    const yaxis = yaxisInput?.value || '';
+    const isHorizontal = orientationSelect?.value === 'horizontal';
+    const colorMode = colorModeSelect?.value || 'individual';
+    const radius = parseInt(radiusRange?.value || '4');
+    const showValues = showValuesSelect?.value === 'yes';
+
+    const width = 640;
+    const height = 430;
+    const padding = { top: 60, right: 40, bottom: 65, left: isHorizontal ? 100 : 70 };
+    const chartWidth = width - padding.left - padding.right;
+    const chartHeight = height - padding.top - padding.bottom;
+
+    const values = barItems.map(b => b.value);
+    const maxVal = Math.max(...values, 0);
+    const minVal = Math.min(...values, 0);
+    const range = maxVal - minVal || 1;
+    // Round upper bound to a clean round number
+    const niceMax = Math.ceil(maxVal * 1.15) || 10;
+
+    let svgContent = `
+      <style>
+        .bar-title { font-family: 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: currentColor; }
+        .bar-axis-label { font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #888888; text-anchor: middle; }
+        .bar-tick-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #888888; }
+        .bar-item-label { font-family: 'Inter', system-ui, sans-serif; font-size: 10.5px; fill: currentColor; }
+        .bar-val-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; fill: currentColor; }
+        .bar-grid { stroke: #ebebeb; stroke-dasharray: 2 2; stroke-width: 1; }
+        .dark .bar-grid { stroke: #262626; }
+        .bar-axis-line { stroke: #a1a1a1; stroke-width: 1.5; }
+      </style>
+      <!-- Background -->
+      <rect width="${width}" height="${height}" fill="transparent" />
+      
+      <!-- Chart Title -->
+      ${title ? `<text x="${width / 2}" y="32" text-anchor="middle" class="bar-title">${escapeXml(title)}</text>` : ''}
+    `;
+
+    if (barItems.length === 0) {
+      svgElem.innerHTML = svgContent;
+      return;
+    }
+
+    if (!isHorizontal) {
+      // VERTICAL COLUMN CHART
+      const numTicks = 5;
+      for (let i = 0; i <= numTicks; i++) {
+        const tickVal = ((niceMax / numTicks) * i).toFixed(0);
+        const y = padding.top + chartHeight - (chartHeight / numTicks) * i;
+        svgContent += `
+          <line x1="${padding.left}" y1="${y}" x2="${padding.left + chartWidth}" y2="${y}" class="bar-grid" />
+          <text x="${padding.left - 8}" y="${y + 3}" text-anchor="end" class="bar-tick-label">${tickVal}</text>
+        `;
+      }
+
+      // X and Y Axes Lines
+      svgContent += `
+        <line x1="${padding.left}" y1="${padding.top}" x2="${padding.left}" y2="${padding.top + chartHeight}" class="bar-axis-line" />
+        <line x1="${padding.left}" y1="${padding.top + chartHeight}" x2="${padding.left + chartWidth}" y2="${padding.top + chartHeight}" class="bar-axis-line" />
+      `;
+
+      // Columns
+      const barWidth = Math.min(chartWidth / barItems.length * 0.65, 60);
+      const slotWidth = chartWidth / barItems.length;
+
+      barItems.forEach((item, idx) => {
+        const barHeight = (item.value / niceMax) * chartHeight;
+        const x = padding.left + idx * slotWidth + (slotWidth - barWidth) / 2;
+        const y = padding.top + chartHeight - barHeight;
+
+        let fillColor = item.color;
+        if (colorMode === 'unified-blue') fillColor = '#0070f3';
+        if (colorMode === 'unified-violet') fillColor = '#7928ca';
+        if (colorMode === 'unified-emerald') fillColor = '#50e3c2';
+
+        svgContent += `
+          <rect x="${x}" y="${y}" width="${barWidth}" height="${barHeight}" rx="${radius}" fill="${fillColor}" class="transition-opacity hover:opacity-85 cursor-pointer" />
+        `;
+
+        // Value text on top
+        if (showValues) {
+          svgContent += `<text x="${x + barWidth / 2}" y="${y - 6}" text-anchor="middle" class="bar-val-label">${item.value}</text>`;
+        }
+
+        // Category label below
+        svgContent += `
+          <text x="${x + barWidth / 2}" y="${padding.top + chartHeight + 18}" text-anchor="middle" class="bar-item-label">${escapeXml(item.label)}</text>
+        `;
+      });
+
+      // Axis labels
+      if (xaxis) svgContent += `<text x="${padding.left + chartWidth / 2}" y="${height - 12}" class="bar-axis-label">${escapeXml(xaxis)}</text>`;
+      if (yaxis) svgContent += `<text x="${20}" y="${padding.top + chartHeight / 2}" transform="rotate(-90 20 ${padding.top + chartHeight / 2})" class="bar-axis-label">${escapeXml(yaxis)}</text>`;
+
+    } else {
+      // HORIZONTAL BAR CHART
+      const numTicks = 5;
+      for (let i = 0; i <= numTicks; i++) {
+        const tickVal = ((niceMax / numTicks) * i).toFixed(0);
+        const x = padding.left + (chartWidth / numTicks) * i;
+        svgContent += `
+          <line x1="${x}" y1="${padding.top}" x2="${x}" y2="${padding.top + chartHeight}" class="bar-grid" />
+          <text x="${x}" y="${padding.top + chartHeight + 16}" text-anchor="middle" class="bar-tick-label">${tickVal}</text>
+        `;
+      }
+
+      // X and Y Axes Lines
+      svgContent += `
+        <line x1="${padding.left}" y1="${padding.top}" x2="${padding.left}" y2="${padding.top + chartHeight}" class="bar-axis-line" />
+        <line x1="${padding.left}" y1="${padding.top + chartHeight}" x2="${padding.left + chartWidth}" y2="${padding.top + chartHeight}" class="bar-axis-line" />
+      `;
+
+      // Bars
+      const barHeight = Math.min(chartHeight / barItems.length * 0.65, 45);
+      const slotHeight = chartHeight / barItems.length;
+
+      barItems.forEach((item, idx) => {
+        const barW = (item.value / niceMax) * chartWidth;
+        const y = padding.top + idx * slotHeight + (slotHeight - barHeight) / 2;
+        const x = padding.left;
+
+        let fillColor = item.color;
+        if (colorMode === 'unified-blue') fillColor = '#0070f3';
+        if (colorMode === 'unified-violet') fillColor = '#7928ca';
+        if (colorMode === 'unified-emerald') fillColor = '#50e3c2';
+
+        svgContent += `
+          <rect x="${x}" y="${y}" width="${barW}" height="${barHeight}" rx="${radius}" fill="${fillColor}" class="transition-opacity hover:opacity-85 cursor-pointer" />
+        `;
+
+        // Value text beside bar
+        if (showValues) {
+          svgContent += `<text x="${x + barW + 6}" y="${y + barHeight / 2 + 4}" class="bar-val-label">${item.value}</text>`;
+        }
+
+        // Category label on left
+        svgContent += `
+          <text x="${padding.left - 10}" y="${y + barHeight / 2 + 4}" text-anchor="end" class="bar-item-label">${escapeXml(item.label)}</text>
+        `;
+      });
+
+      // Axis labels
+      if (xaxis) svgContent += `<text x="${padding.left + chartWidth / 2}" y="${height - 12}" class="bar-axis-label">${escapeXml(xaxis)}</text>`;
+      if (yaxis) svgContent += `<text x="${20}" y="${padding.top + chartHeight / 2}" transform="rotate(-90 20 ${padding.top + chartHeight / 2})" class="bar-axis-label">${escapeXml(yaxis)}</text>`;
+    }
+
+    svgElem.innerHTML = svgContent;
+  }
+
+  function escapeXml(str: string) {
+    return str.replace(/[<>&'"]/g, (c) => {
+      switch (c) {
+        case '<': return '&lt;';
+        case '>': return '&gt;';
+        case '&': return '&amp;';
+        case '\'': return '&apos;';
+        case '"': return '&quot;';
+        default: return c;
+      }
+    });
+  }
+
+  titleInput?.addEventListener('input', renderSVG);
+  xaxisInput?.addEventListener('input', renderSVG);
+  yaxisInput?.addEventListener('input', renderSVG);
+  orientationSelect?.addEventListener('change', renderSVG);
+  colorModeSelect?.addEventListener('change', renderSVG);
+  radiusRange?.addEventListener('input', renderSVG);
+  showValuesSelect?.addEventListener('change', renderSVG);
+
+  document.getElementById('bar-add-row')?.addEventListener('click', () => {
+    const color = BAR_COLORS[barItems.length % BAR_COLORS.length];
+    barItems.push({ label: `Item ${barItems.length + 1}`, value: 30, color });
+    renderTable();
+  });
+
+  document.getElementById('bar-clear-data')?.addEventListener('click', () => {
+    barItems = [
+      { label: 'Item 1', value: 20, color: '#0070f3' },
+      { label: 'Item 2', value: 40, color: '#7928ca' }
+    ];
+    renderTable();
+  });
+
+  document.getElementById('bar-sort-asc')?.addEventListener('click', () => {
+    barItems.sort((a, b) => a.value - b.value);
+    renderTable();
+  });
+
+  document.getElementById('bar-sort-desc')?.addEventListener('click', () => {
+    barItems.sort((a, b) => b.value - a.value);
+    renderTable();
+  });
+
+  document.getElementById('bar-sample-data')?.addEventListener('click', () => {
+    barItems = [
+      { label: 'JavaScript', value: 92, color: '#f5a623' },
+      { label: 'Python', value: 88, color: '#0070f3' },
+      { label: 'TypeScript', value: 75, color: '#3291ff' },
+      { label: 'Rust', value: 64, color: '#ff4d4d' },
+      { label: 'Go', value: 58, color: '#50e3c2' }
+    ];
+    if (titleInput) titleInput.value = 'Most Popular Programming Languages';
+    if (xaxisInput) xaxisInput.value = 'Language';
+    if (yaxisInput) yaxisInput.value = 'Popularity Index (0-100)';
+    renderTable();
+  });
+
+  // Export functions
+  document.getElementById('bar-export-svg')?.addEventListener('click', () => {
+    if (!svgElem) return;
+    const svgData = new XMLSerializer().serializeToString(svgElem);
+    const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'bar-chart'}.svg`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('bar-export-png')?.addEventListener('click', () => {
+    if (!svgElem) return;
+    const svgData = new XMLSerializer().serializeToString(svgElem);
+    const canvas = document.createElement('canvas');
+    const scale = 2;
+    canvas.width = 640 * scale;
+    canvas.height = 430 * scale;
+    const ctx = canvas.getContext('2d');
+    const img = new Image();
+    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+
+    img.onload = () => {
+      if (ctx) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const pngUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'bar-chart'}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    };
+    img.src = url;
+  });
+
+  document.getElementById('bar-print')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  renderTable();
+</script>

@@ -1,0 +1,178 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout 
+  title="Bar Chart vs Histogram: Key Differences & When to Use Each – Graph Maker Online"
+  description="Master the differences between bar charts and histograms. Understand categorical vs continuous data, binning intervals, spaces between bars, and visual formatting rules."
+  keywords="bar chart vs histogram, difference between histogram and bar graph, histogram vs bar chart, when to use histogram, continuous vs categorical graph"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Article Header -->
+      <header class="mb-12">
+        <div class="flex items-center gap-3 mb-4 text-xs">
+          <a href="/learn/" class="font-mono text-violet font-semibold hover:underline">← Knowledge Hub</a>
+          <span class="text-mute">•</span>
+          <span class="text-mute">Statistics &amp; Probability</span>
+          <span class="text-mute">•</span>
+          <span class="text-mute">7 min read</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+          <span class="bg-gradient-to-r from-cyan-deep via-link-blue to-violet bg-clip-text text-transparent">Bar Chart vs. Histogram</span>: Key Differences, Shapes &amp; Use Cases
+        </h1>
+        <p class="text-base sm:text-lg text-mute leading-relaxed">
+          While bar charts and histograms look visually similar with vertical columns, they represent fundamentally different branches of statistics. Learn how to tell them apart and choose the right one.
+        </p>
+      </header>
+
+      <!-- Article Body -->
+      <div class="space-y-12 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1: Overview -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            1. The Fundamental Confusion
+          </h2>
+          <p>
+            One of the most common mistakes in data visualization and classroom statistics is confusing a <strong>bar chart</strong> with a <strong>histogram</strong>. Because both graphics utilize rectangular columns whose heights denote quantity, people often treat them as interchangeable variations of the same chart.
+          </p>
+          <p>
+            However, mathematically and conceptually, they serve completely different purposes: a <strong>bar chart compares distinct qualitative categories</strong>, whereas a <strong>histogram illustrates the frequency distribution of a single continuous quantitative variable</strong>.
+          </p>
+        </article>
+
+        <!-- Section 2: Core Differences Table -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            2. Comprehensive Comparison: Bar Chart vs. Histogram
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse border border-hairline">
+              <thead class="bg-canvas-soft border-b border-hairline">
+                <tr>
+                  <th class="p-3 font-semibold text-ink">Feature</th>
+                  <th class="p-3 font-semibold text-ink">Bar Chart (Bar Graph)</th>
+                  <th class="p-3 font-semibold text-ink">Histogram</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">
+                <tr>
+                  <td class="p-3 font-medium text-ink">Primary Purpose</td>
+                  <td class="p-3 text-mute">Compares discrete categories or groups against one another.</td>
+                  <td class="p-3 text-mute">Displays the underlying probability distribution of continuous data.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Data Type on X-Axis</td>
+                  <td class="p-3 text-mute">Categorical or Discrete (e.g. car models, cities, months).</td>
+                  <td class="p-3 text-mute">Continuous Numerical Intervals (e.g. ages 20–30, 30–40).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Gaps Between Bars</td>
+                  <td class="p-3 text-mute"><strong>Yes</strong> — Clear spaces emphasize that categories are separate.</td>
+                  <td class="p-3 text-mute"><strong>No</strong> — Bars touch directly to indicate continuity.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Bar Reordering</td>
+                  <td class="p-3 text-mute">Bars can be rearranged freely (e.g. descending by value).</td>
+                  <td class="p-3 text-mute">Bars cannot be rearranged; intervals must follow numerical sequence.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Bar Width Meaning</td>
+                  <td class="p-3 text-mute">Arbitrary; all bars share the same aesthetic width.</td>
+                  <td class="p-3 text-mute">Meaningful; represents the class interval / bin range (h).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Y-Axis Metric</td>
+                  <td class="p-3 text-mute">Any absolute value (currency, count, percentage, score).</td>
+                  <td class="p-3 text-mute">Frequency count (f) or frequency density (f / h).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Section 3: Why Do Histograms Have No Spaces Between Bars? -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            3. The Significance of Touching Bars
+          </h2>
+          <p>
+            In a histogram, the absence of spaces between bars is not an arbitrary styling choice; it is a strict mathematical requirement. Continuous variables (such as time, distance, mass, and temperature) do not have gaps between numbers—between 10.0 and 20.0 exists an infinite continuum of real values.
+          </p>
+          <p>
+            Because bin intervals are contiguous (e.g., [10, 20), [20, 30), [30, 40)), the right edge of one bar is the exact boundary of the next bar. Placing gaps between histogram bars would falsely imply that certain ranges between bins do not exist.
+          </p>
+        </article>
+
+        <!-- Section 4: Worked Example -->
+        <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            4. Practical Decision Example: Employee Data
+          </h2>
+          <p>
+            Consider a company human resources database containing information on 500 employees:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+            <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+              <h3 class="font-bold text-link-blue uppercase font-mono">Scenario A: Use a Bar Chart</h3>
+              <p class="text-ink font-semibold">Question: "How many employees work in each department?"</p>
+              <p class="text-mute">
+                Variable: Department (Engineering, Sales, Marketing, HR, Finance). These are discrete categories. A <strong>bar chart</strong> with gaps between columns is required.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+              <h3 class="font-bold text-cyan-deep uppercase font-mono">Scenario B: Use a Histogram</h3>
+              <p class="text-ink font-semibold">Question: "What is the age distribution of our workforce?"</p>
+              <p class="text-mute">
+                Variable: Age (years, continuous range from 21 to 67). Numbers are grouped into bins (20-30, 30-40, 40-50, 50-60, 60-70). A <strong>histogram</strong> with touching bars is required.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Footer CTA -->
+      <div class="mt-12 pt-8 border-t border-hairline text-center space-y-4">
+        <h3 class="text-lg font-bold text-ink">Try building both charts interactively</h3>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="/bar-graph-maker/" class="px-4 py-2 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs">Open Bar Graph Maker</a>
+          <a href="/histogram-maker/" class="px-4 py-2 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">Open Histogram Maker</a>
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Bar Chart vs. Histogram: Key Differences, When to Use Each, and Common Mistakes",
+    "description": "Understand the critical differences between discrete categorical bar graphs and continuous numerical frequency histograms.",
+    "author": {
+      "@type": "Organization",
+      "name": "Graph Maker Online Editorial Team"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Graph Maker Online",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://graphmakeronline.com/icon.png"
+      }
+    },
+    "mainEntityOfPage": "https://graphmakeronline.com/learn/bar-chart-vs-histogram/"
+  })} />
+</Layout>

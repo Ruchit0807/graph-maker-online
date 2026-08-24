@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Disclaimer & Educational Disclosure – Graph Maker Online"
+  description="Read the official legal disclaimer and educational disclosures for Graph Maker Online. Learn about our mathematical accuracy standards, client-side processing, and third-party advertising policies."
+  keywords="graph maker disclaimer, mathematical calculation disclaimer, educational fair use, adsense disclosure, graphmakeronline terms"
+>
+  <div class="flex flex-col min-h-screen bg-canvas-soft text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Title Section -->
+      <div class="max-w-3xl mx-auto mb-12">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+          Disclaimer &amp; Educational Disclosures
+        </h1>
+        <p class="text-xs text-mute font-mono uppercase tracking-wider">
+          Last Updated: August 2026
+        </p>
+        <div class="h-px bg-hairline w-full mt-6"></div>
+      </div>
+
+      <!-- Main Layout Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        
+        <!-- Sidebar Navigation -->
+        <div class="md:col-span-4 md:sticky md:top-20 space-y-4 hidden md:block">
+          <div class="rounded-md border border-hairline bg-canvas p-4 shadow-xs">
+            <h3 class="text-[10px] font-semibold uppercase tracking-wider text-mute mb-3">Disclaimer Sections</h3>
+            <nav class="flex flex-col gap-2">
+              <a href="#general" class="text-xs text-mute hover:text-ink transition-colors">1. General Information</a>
+              <a href="#math-accuracy" class="text-xs text-mute hover:text-ink transition-colors">2. Mathematical Accuracy</a>
+              <a href="#educational-use" class="text-xs text-mute hover:text-ink transition-colors">3. Educational &amp; Professional Use</a>
+              <a href="#advertising" class="text-xs text-mute hover:text-ink transition-colors">4. Advertising &amp; Third-Party Links</a>
+              <a href="#client-data" class="text-xs text-mute hover:text-ink transition-colors">5. User Data &amp; Storage</a>
+              <a href="#contact" class="text-xs text-mute hover:text-ink transition-colors">6. Contact Information</a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Content Body -->
+        <div class="md:col-span-8 space-y-8 text-body text-sm leading-relaxed">
+          <section id="general">
+            <h2 class="text-base font-bold text-ink mb-3">1. General Website Information</h2>
+            <p class="mb-3">
+              The information and tools provided by <strong>Graph Maker Online</strong> (<a href="https://graphmakeronline.com" class="text-link-blue hover:underline">graphmakeronline.com</a>) are for general educational, academic, statistical, and demonstrative purposes only.
+            </p>
+            <p>
+              All materials, calculators, graph generators, and articles published on this website are provided in good faith. However, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any numerical calculation or graph plot generated through this platform.
+            </p>
+          </section>
+
+          <section id="math-accuracy" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">2. Mathematical &amp; Calculation Accuracy</h2>
+            <p class="mb-3">
+              Graph Maker Online utilizes standard client-side JavaScript floating-point arithmetic (IEEE 754 standard) to evaluate mathematical equations, plot coordinate pairs, calculate linear regression lines, and compute definite numerical integrals.
+            </p>
+            <p class="mb-3">
+              Please note:
+            </p>
+            <ul class="list-disc pl-5 space-y-2 mb-3">
+              <li>
+                <strong>Floating-Point Precision:</strong> Like all computational software, minor floating-point rounding inaccuracies may occur at extreme scales (e.g. values exceeding 10^15 or smaller than 10^-15).
+              </li>
+              <li>
+                <strong>Numerical Integration:</strong> Area under the curve calculations utilize numerical approximations (trapezoidal and Riemann methods) that approximate continuous integration over discrete step intervals.
+              </li>
+              <li>
+                <strong>Verification:</strong> For mission-critical engineering, structural drafting, or life-safety applications, users are strongly advised to independently verify all calculations with specialized CAD or verified statistical software.
+              </li>
+            </ul>
+          </section>
+
+          <section id="educational-use" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">3. Educational &amp; Academic Fair Use</h2>
+            <p class="mb-3">
+              Graph Maker Online is designed to assist teachers, students, researchers, and engineers. You are permitted to use exported graphs, charts, and printable graph paper in academic homework, university theses, scientific publications, classroom worksheets, and commercial presentations without licensing fees.
+            </p>
+            <p>
+              We are not responsible for any academic grading discrepancies, exam errors, or research outcomes resulting from the interpretation of generated graphs.
+            </p>
+          </section>
+
+          <section id="advertising" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">4. Third-Party Advertising &amp; External Links</h2>
+            <p class="mb-3">
+              Graph Maker Online displays third-party advertisements served by Google AdSense and authorized advertising networks. We do not endorse, guarantee, or assume responsibility for the accuracy or reliability of any product, service, or claims made in third-party advertisements or external links.
+            </p>
+            <p>
+              When you click on an external link or advertisement, you will be directed to an external website governed by its own terms and privacy practices.
+            </p>
+          </section>
+
+          <section id="client-data" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">5. Client-Side Security &amp; Data Privacy</h2>
+            <p class="mb-3">
+              Graph Maker Online operates 100% locally inside your web browser. We do not store, view, or transmit your plotted coordinates, datasets, CSV files, or canvas drawings to any remote database. You retain full ownership and privacy over all content you generate.
+            </p>
+          </section>
+
+          <section id="contact" class="scroll-mt-20">
+            <h2 class="text-base font-bold text-ink mb-3">6. Contact Us</h2>
+            <p class="mb-3">
+              If you have any questions, feedback, or concerns regarding this Disclaimer, please contact our team:
+            </p>
+            <div class="p-4 rounded border border-hairline bg-canvas space-y-1">
+              <p class="font-semibold text-ink">Graph Maker Online Support</p>
+              <p class="text-xs font-mono text-link-blue"><a href="mailto:graphmakeronline@gmail.com">graphmakeronline@gmail.com</a></p>
+              <p class="text-xs text-mute"><a href="/contact/" class="hover:underline text-link-blue">Visit Contact Support Page →</a></p>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>

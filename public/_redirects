@@ -1,2 +1,7 @@
 # Redirect www to non-www for SEO consolidation
-https://www.graphmakeronline.com/* https://graphmakeronline.com/:splat 301
+https://www.graphmakeronline.com/* https://graphmakeronline.com/:splat 301!
+
+# Redirect aliases to primary canonical routes
+/privacy /privacy-policy/ 301
+/terms /terms-of-service/ 301
+/guide /how-to-use/ 301

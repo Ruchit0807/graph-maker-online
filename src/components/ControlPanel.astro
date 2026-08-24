@@ -1,9 +1,17 @@
 ---
 import AdCard from "./AdCard.astro";
+
+interface Props {
+  initialGridType?: 'green' | 'cartesian' | 'polar' | 'semilog' | 'loglog' | 'blank';
+  initialTool?: 'pencil' | 'pen' | 'eraser' | 'point' | 'line' | 'polyline' | 'curve' | 'area' | 'distance' | 'midpoint' | 'angle';
+}
+const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
 ---
 
 <aside 
   id="control-panel" 
+  data-initial-grid={initialGridType}
+  data-initial-tool={initialTool}
   class="fixed inset-y-0 left-0 z-40 w-80 h-full border-r border-hairline bg-canvas-soft flex flex-col overflow-y-auto no-scrollbar shrink-0 select-none print:hidden transition-transform duration-200 ease-in-out -translate-x-full lg:translate-x-0 lg:static lg:w-[360px] shadow-2xl lg:shadow-none"
 >
   
@@ -728,10 +736,28 @@ import AdCard from "./AdCard.astro";
     });
   }
 
-  // Set initial selected grid button based on theme on load
+  // Set initial selected grid and tool based on data attributes (defaults to theme/point plotter)
+  const panelEl = document.getElementById('control-panel');
+  const serverGrid = panelEl?.getAttribute('data-initial-grid');
+  const serverTool = panelEl?.getAttribute('data-initial-tool');
   const initialTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-  const initialGrid = initialTheme === 'dark' ? 'cartesian' : 'green';
+  const fallbackGrid = initialTheme === 'dark' ? 'cartesian' : 'green';
+  const initialGrid = serverGrid || fallbackGrid;
+  const initialTool = serverTool || 'point';
+
   updateGridUI(initialGrid);
+
+  // Apply initial selections on load (with slight delay so GraphCanvas has registered event listeners)
+  setTimeout(() => {
+    if (serverGrid) {
+      const gridBtn = document.querySelector(`[data-grid="${serverGrid}"]`) as HTMLButtonElement;
+      if (gridBtn) gridBtn.click();
+    }
+    if (serverTool) {
+      const toolBtn = document.querySelector(`[data-tool="${serverTool}"]`) as HTMLButtonElement;
+      if (toolBtn) toolBtn.click();
+    }
+  }, 100);
 
   window.addEventListener('gmo-update-grid-ui', (e: any) => {
     updateGridUI(e.detail.grid);

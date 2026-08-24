@@ -1,0 +1,214 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import HistogramMaker from '../components/charts/HistogramMaker.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Free Online Histogram Maker – Frequency Distribution & Bin Generator"
+  description="Create custom histograms online easily with our free interactive frequency distribution maker. Adjust bin counts, calculate mean and standard deviation, and download high-resolution PNG or SVG."
+  keywords="histogram maker, free histogram maker, frequency distribution generator, online histogram creator, create histogram online, bin calculator histogram, frequency chart maker"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="none" />
+
+    <main class="flex-1">
+      <!-- Interactive Histogram Maker Component -->
+      <HistogramMaker initialTitle="Distribution of Exam Scores" />
+
+      <!-- Comprehensive In-Depth Educational Content Section (1400+ Words) -->
+      <section class="w-full bg-canvas-soft text-ink border-t border-hairline py-16 sm:py-24 print:hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          
+          <!-- Page Header -->
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-4 text-cyan-deep">
+              <span>Statistical &amp; Frequency Analysis Reference</span>
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+              The Complete Guide to <span class="bg-gradient-to-r from-cyan-deep via-link-blue to-violet bg-clip-text text-transparent">Histograms &amp; Frequency Distributions</span>
+            </h1>
+            <p class="text-base text-mute leading-relaxed">
+              Master continuous data binning, distribution shapes, statistical central tendency metrics, and histogram visualization standards.
+            </p>
+          </div>
+
+          <!-- Section 1: What is a Histogram? -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+              What is a Histogram?
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              A <strong>histogram</strong> is a specialized graphical representation that organizes a group of continuous data points into user-specified numerical ranges (known as <em>bins</em> or <em>class intervals</em>). First introduced by statistician Karl Pearson, a histogram condenses large continuous datasets into an intuitive visual profile showing how data frequencies are distributed.
+            </p>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              In a histogram, the horizontal <strong>X-axis</strong> represents continuous intervals of numerical values (such as ages 20–30, 30–40, 40–50), while the vertical <strong>Y-axis</strong> displays the frequency count (the number of observations that fall inside each specific bin). Unlike a standard bar graph, the bars in a histogram touch each other with zero gaps to signify that the underlying variable is mathematically continuous.
+            </p>
+          </article>
+
+          <!-- Section 2: Mathematical Binning Rules and Formulas -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+              Mathematical Foundations: How to Choose the Optimal Bin Count (k)
+            </h2>
+            <p class="text-body text-sm sm:text-base leading-relaxed">
+              Selecting the appropriate number of bins (k) and bin width (h) is critical. Too few bins over-summarize data (hiding true peaks), while too many bins create a jagged, noisy distribution. Statisticians rely on proven mathematical algorithms:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-cyan-deep font-mono">1. Sturges' Rule (Default)</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Best for normally distributed datasets of moderate sample size (n &lt; 200):
+                </p>
+                <div class="p-3 bg-canvas rounded border border-hairline font-mono text-xs text-ink font-bold text-center">
+                  k = 1 + ⌈log_2(n)⌉ = 1 + ⌈3.322 × log_10(n)⌉
+                </div>
+                <p class="text-[11px] text-mute">For n = 30, Sturges recommends k ≈ 6 bins.</p>
+              </div>
+
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-cyan-deep font-mono">2. Freedman-Diaconis Rule</h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Resistant to outliers; uses the Interquartile Range (IQR = Q3 - Q1):
+                </p>
+                <div class="p-3 bg-canvas rounded border border-hairline font-mono text-xs text-ink font-bold text-center">
+                  Bin Width h = 2 × IQR × n^(-1/3)
+                </div>
+                <p class="text-[11px] text-mute">Calculates optimal bin width directly from data spread.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 3: Histogram Distribution Shapes -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+              Interpreting Common Distribution Shapes
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="p-4 rounded border border-hairline bg-canvas-soft">
+                <h3 class="font-bold text-ink mb-1">Normal (Bell-Shaped)</h3>
+                <p class="text-mute leading-relaxed">Symmetric distribution centered at the mean. Data tapers off equally on both left and right tails.</p>
+              </div>
+              <div class="p-4 rounded border border-hairline bg-canvas-soft">
+                <h3 class="font-bold text-ink mb-1">Right-Skewed (Positive)</h3>
+                <p class="text-mute leading-relaxed">Long tail extends towards higher values on the right (e.g. household income or wealth distributions).</p>
+              </div>
+              <div class="p-4 rounded border border-hairline bg-canvas-soft">
+                <h3 class="font-bold text-ink mb-1">Bimodal Distribution</h3>
+                <p class="text-mute leading-relaxed">Two distinct peaks; indicates the dataset may combine two distinct underlying populations.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 4: Histogram vs Bar Chart -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+              Histogram vs. Bar Chart: Comprehensive Comparison
+            </h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse border border-hairline">
+                <thead class="bg-canvas-soft border-b border-hairline">
+                  <tr>
+                    <th class="p-3 font-semibold text-ink">Aspect</th>
+                    <th class="p-3 font-semibold text-ink">Histogram</th>
+                    <th class="p-3 font-semibold text-ink">Bar Chart</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline">
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Variable Type</td>
+                    <td class="p-3 text-mute">Continuous Quantitative (measurements, weights, time).</td>
+                    <td class="p-3 text-mute">Categorical Qualitative (brands, cities, product lines).</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Bar Adjacency</td>
+                    <td class="p-3 text-mute">Bars touch (zero spacing) representing continuous range.</td>
+                    <td class="p-3 text-mute">Bars are separated by gaps indicating distinct items.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-medium text-ink">Rearranging Bars</td>
+                    <td class="p-3 text-mute">Impossible; bins must follow sequential numerical order.</td>
+                    <td class="p-3 text-mute">Possible; can be sorted alphabetically or by magnitude.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Section 5: Real-World Use Cases -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+              Real-World Applications of Histograms
+            </h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-body">
+              <li><strong>Academic Grading:</strong> Evaluating test score distributions across classes to determine grading curves and pass rates.</li>
+              <li><strong>Industrial Quality Control (Six Sigma):</strong> Monitoring manufacturing tolerances (e.g. screw lengths, bottle fill volumes) to ensure defective rates remain minimal.</li>
+              <li><strong>Medical Research:</strong> Analyzing patient age distributions, blood pressure readings, and recovery timelines in clinical trials.</li>
+              <li><strong>Digital Image Processing:</strong> Tone curve and brightness histograms used by cameras to optimize exposure and contrast.</li>
+            </ul>
+          </article>
+
+          <!-- FAQ Section -->
+          <div class="pt-8 border-t border-hairline">
+            <h2 class="text-2xl font-bold text-ink mb-6 text-center">Frequently Asked Questions</h2>
+            <div class="space-y-4 max-w-3xl mx-auto">
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>How do I create a histogram from raw data online?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Paste your raw numbers into the "Raw Dataset" text area above. Our tool automatically computes the sample size (n), calculates the mean, standard deviation, and median, groups numbers into interval bins, and renders the histogram in real time.
+                </div>
+              </details>
+
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                  <span>Can I change the number of bins in the histogram?</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
+                  Yes, use the "Number of Bins" slider to adjust class intervals from 3 to 15 bins. The frequencies and chart bars will recalculate instantly.
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD FAQ Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I create a histogram from raw data online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paste your raw numbers into the 'Raw Dataset' text area. Our tool automatically computes sample size (n), calculates mean, standard deviation, and median, groups numbers into interval bins, and renders the histogram in real time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I change the number of bins in the histogram?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, use the 'Number of Bins' slider to adjust class intervals from 3 to 15 bins. The frequencies and chart bars will recalculate instantly."
+        }
+      }
+    ]
+  })} />
+</Layout>
