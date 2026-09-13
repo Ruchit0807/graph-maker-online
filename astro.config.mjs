@@ -14,5 +14,14 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [sitemap()]
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.endsWith('/guide/') &&
+        !page.endsWith('/privacy/') &&
+        !page.endsWith('/terms/') &&
+        !page.includes('/404') &&
+        !page.includes('/500')
+    })
+  ]
 });

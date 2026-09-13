@@ -12,7 +12,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
   id="control-panel" 
   data-initial-grid={initialGridType}
   data-initial-tool={initialTool}
-  class="fixed inset-y-0 left-0 z-40 w-80 h-full border-r border-hairline bg-canvas-soft flex flex-col overflow-y-auto no-scrollbar shrink-0 select-none print:hidden transition-transform duration-200 ease-in-out -translate-x-full lg:translate-x-0 lg:static lg:w-[360px] shadow-2xl lg:shadow-none"
+  class="fixed inset-y-0 left-0 z-40 w-80 h-full border-r border-hairline bg-canvas-soft flex flex-col overflow-y-auto no-scrollbar shrink-0 select-none print:hidden transition-all duration-300 ease-in-out -translate-x-full lg:translate-x-0 lg:static lg:w-[360px] shadow-2xl lg:shadow-none"
 >
   
   <!-- App Status / Branding info in mobile drawer -->
@@ -20,20 +20,34 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
     <div class="flex items-center justify-between">
       <span class="font-mono text-[10px] uppercase tracking-wider text-mute">Workspace Configuration</span>
       
-      <!-- Close button on mobile -->
-      <button 
-        id="close-sidebar-btn" 
-        class="lg:hidden h-5 w-5 rounded-full flex items-center justify-center text-mute hover:bg-canvas-soft-2 hover:text-ink focus:outline-none transition-colors border border-hairline bg-canvas"
-        title="Close Panel"
-      >
-        <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <div class="flex items-center gap-1.5">
+        <!-- Minimize / Collapse button on Desktop -->
+        <button 
+          id="minimize-sidebar-btn" 
+          class="hidden lg:flex h-6 px-2 rounded items-center justify-center text-mute hover:bg-canvas-soft-2 hover:text-ink focus:outline-none transition-colors border border-hairline bg-canvas text-[10px] font-mono gap-1"
+          title="Minimize Toolkit (Maximize Graph)"
+        >
+          <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+          </svg>
+          <span>Minimize</span>
+        </button>
 
-      <span class="hidden lg:inline-flex items-center gap-1 rounded-sm bg-success/15 px-1.5 py-0.5 text-[10px] font-medium text-success">
-        Active Session
-      </span>
+        <!-- Close button on mobile -->
+        <button 
+          id="close-sidebar-btn" 
+          class="lg:hidden h-5 w-5 rounded-full flex items-center justify-center text-mute hover:bg-canvas-soft-2 hover:text-ink focus:outline-none transition-colors border border-hairline bg-canvas"
+          title="Close Panel"
+        >
+          <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <span class="hidden lg:inline-flex items-center gap-1 rounded-sm bg-success/15 px-1.5 py-0.5 text-[10px] font-medium text-success">
+          Active
+        </span>
+      </div>
     </div>
     <p class="text-xs text-body font-sans">Traditional grid layouts translated to browser canvas.</p>
   </div>
@@ -339,28 +353,141 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
         </div>
       </div>
 
+      <!-- Lock Graph View (Pan & Zoom Lock) -->
+      <div class="flex items-center justify-between border-b border-hairline pb-2.5">
+        <div class="flex flex-col">
+          <label for="lock-graph-toggle" class="text-xs font-semibold text-ink cursor-pointer flex items-center gap-1.5">
+            <svg class="h-3.5 w-3.5 text-warning" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>Lock Graph View</span>
+          </label>
+          <span class="text-[10px] text-mute">Locks position &amp; zoom in place</span>
+        </div>
+        <div class="relative flex items-center">
+          <input 
+            type="checkbox" 
+            id="lock-graph-toggle" 
+            class="peer sr-only cursor-pointer" 
+          />
+          <div class="h-5 w-9 rounded-full bg-hairline transition-colors peer-checked:bg-warning peer-focus:outline-none cursor-pointer"></div>
+          <div class="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white transition-transform peer-checked:translate-x-4 cursor-pointer"></div>
+        </div>
+      </div>
+
       <!-- Scale select -->
       <div class="flex flex-col gap-1.5 pt-1">
-        <label for="scale-select" class="text-[10px] font-semibold text-body">Grid Scale (1 Major Division = )</label>
+        <div class="flex items-center justify-between">
+          <label for="scale-select" class="text-[10px] font-semibold text-body">1 cm Box Scale (Value per Box)</label>
+          <span id="active-scale-summary-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-canvas-soft-2 border border-hairline text-mute">1:1</span>
+        </div>
+        <p class="text-[9.5px] text-mute leading-tight">1 cm grid squares remain constant. Set how many units each box represents.</p>
         <select 
           id="scale-select" 
           class="w-full h-8 rounded-sm border border-hairline bg-canvas text-xs px-2.5 text-ink focus:outline-none"
         >
-          <option value="1">1 Unit (Default)</option>
-          <option value="2">2 Units</option>
-          <option value="5">5 Units</option>
-          <option value="custom">Custom Scale...</option>
+          <option value="1">1 Unit / cm (1:1 Default)</option>
+          <option value="2">2 Units / cm (2:2)</option>
+          <option value="5">5 Units / cm (5:5)</option>
+          <option value="10">10 Units / cm (10:10)</option>
+          <option value="20">20 Units / cm (20:20)</option>
+          <option value="50">50 Units / cm (50:50)</option>
+          <option value="100">100 Units / cm (100:100)</option>
+          <option value="custom">Custom Values &amp; Labels...</option>
         </select>
 
-        <div id="custom-scale-container" class="hidden flex-col gap-1 mt-1.5">
-          <input 
-            type="number" 
-            id="custom-scale-input" 
-            placeholder="E.g. 10" 
-            value="1" 
-            step="any"
-            class="w-full h-8 rounded-sm border border-hairline bg-canvas text-xs px-2.5 text-ink focus:outline-none"
-          />
+        <!-- Custom Scale Inputs Container -->
+        <div id="custom-scale-container" class="hidden flex-col gap-2.5 mt-2 p-2.5 rounded-sm bg-canvas-soft-2/60 border border-hairline">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-semibold text-mute uppercase tracking-wider">Value per 1 cm Box</span>
+            <!-- Link/Unlink Aspect Ratio Button -->
+            <button 
+              type="button" 
+              id="scale-link-toggle-btn" 
+              class="flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded border border-hairline bg-canvas text-ink hover:bg-canvas-soft-2 transition-colors cursor-pointer"
+              title="Lock/Unlock Uniform Scaling (X = Y)"
+            >
+              <svg id="scale-link-icon-linked" class="h-3 w-3 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+              </svg>
+              <svg id="scale-link-icon-unlinked" class="h-3 w-3 text-mute hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+              </svg>
+              <span id="scale-link-text">Linked (1:1)</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <!-- X Scale Input -->
+            <div class="flex flex-col gap-1">
+              <label for="custom-scale-x-input" class="text-[10px] font-medium text-body flex items-center justify-between">
+                <span>X Value / cm</span>
+                <span class="text-[9px] text-mute font-mono">u/box</span>
+              </label>
+              <input 
+                type="number" 
+                id="custom-scale-x-input" 
+                placeholder="X scale (e.g. 5)" 
+                value="1" 
+                min="0.0001"
+                step="any"
+                class="w-full h-7 rounded-xs border border-hairline bg-canvas text-xs px-2 text-ink font-mono focus:outline-none focus:border-primary"
+              />
+            </div>
+
+            <!-- Y Scale Input -->
+            <div class="flex flex-col gap-1">
+              <label for="custom-scale-y-input" class="text-[10px] font-medium text-body flex items-center justify-between">
+                <span>Y Value / cm</span>
+                <span class="text-[9px] text-mute font-mono">u/box</span>
+              </label>
+              <input 
+                type="number" 
+                id="custom-scale-y-input" 
+                placeholder="Y scale (e.g. 20)" 
+                value="1" 
+                min="0.0001"
+                step="any"
+                class="w-full h-7 rounded-xs border border-hairline bg-canvas text-xs px-2 text-ink font-mono focus:outline-none focus:border-primary"
+              />
+            </div>
+          </div>
+
+          <!-- Quick Ratio Pills -->
+          <div class="flex items-center gap-1 flex-wrap pt-0.5">
+            <span class="text-[9px] text-mute mr-0.5">Presets:</span>
+            <button type="button" class="scale-ratio-preset-btn text-[9px] font-mono px-1.5 py-0.5 rounded bg-canvas hover:bg-canvas-soft border border-hairline text-body cursor-pointer" data-x="1" data-y="1">1:1</button>
+            <button type="button" class="scale-ratio-preset-btn text-[9px] font-mono px-1.5 py-0.5 rounded bg-canvas hover:bg-canvas-soft border border-hairline text-body cursor-pointer" data-x="1" data-y="5">1:5</button>
+            <button type="button" class="scale-ratio-preset-btn text-[9px] font-mono px-1.5 py-0.5 rounded bg-canvas hover:bg-canvas-soft border border-hairline text-body cursor-pointer" data-x="1" data-y="10">1:10</button>
+            <button type="button" class="scale-ratio-preset-btn text-[9px] font-mono px-1.5 py-0.5 rounded bg-canvas hover:bg-canvas-soft border border-hairline text-body cursor-pointer" data-x="1" data-y="20">1:20</button>
+            <button type="button" class="scale-ratio-preset-btn text-[9px] font-mono px-1.5 py-0.5 rounded bg-canvas hover:bg-canvas-soft border border-hairline text-body cursor-pointer" data-x="5" data-y="20">5:20</button>
+            <button type="button" class="scale-ratio-preset-btn text-[9px] font-mono px-1.5 py-0.5 rounded bg-canvas hover:bg-canvas-soft border border-hairline text-body cursor-pointer" data-x="10" data-y="1">10:1</button>
+          </div>
+
+          <!-- Axis Names / Units (Optional) -->
+          <div class="flex flex-col gap-1 pt-1.5 border-t border-hairline/60">
+            <span class="text-[10px] font-semibold text-mute uppercase tracking-wider">Axis Labels &amp; Units (Optional)</span>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex flex-col gap-1">
+                <label for="axis-label-x-input" class="text-[10px] text-mute">X-Axis Title</label>
+                <input 
+                  type="text" 
+                  id="axis-label-x-input" 
+                  placeholder="e.g. Time (s)" 
+                  class="w-full h-7 rounded-xs border border-hairline bg-canvas text-xs px-2 text-ink font-sans focus:outline-none focus:border-primary"
+                />
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="axis-label-y-input" class="text-[10px] text-mute">Y-Axis Title</label>
+                <input 
+                  type="text" 
+                  id="axis-label-y-input" 
+                  placeholder="e.g. Velocity (m/s)" 
+                  class="w-full h-7 rounded-xs border border-hairline bg-canvas text-xs px-2 text-ink font-sans focus:outline-none focus:border-primary"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1011,37 +1138,149 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
     });
   });
 
-  // Grid Scale selector
+  // Lock Graph View toggle
+  const lockGraphToggle = document.getElementById('lock-graph-toggle') as HTMLInputElement;
+  lockGraphToggle?.addEventListener('change', () => {
+    window.dispatchEvent(new CustomEvent('gmo-toggle-lock', {
+      detail: { locked: lockGraphToggle.checked }
+    }));
+  });
+
+  // Sync lock status if toggled from canvas toolbar
+  window.addEventListener('gmo-sync-lock-status', (e: any) => {
+    if (lockGraphToggle) {
+      lockGraphToggle.checked = Boolean(e.detail.locked);
+    }
+  });
+
+  // Minimize Sidebar button (desktop)
+  const minimizeSidebarBtn = document.getElementById('minimize-sidebar-btn');
+  minimizeSidebarBtn?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('gmo-toggle-sidebar-minimize'));
+  });
+
+  // Grid Scale selector with dual X & Y custom scale support
+  let isScaleLinked = true;
   const scaleSelect = document.getElementById('scale-select') as HTMLSelectElement;
   const customScaleContainer = document.getElementById('custom-scale-container')!;
-  const customScaleInput = document.getElementById('custom-scale-input') as HTMLInputElement;
+  const customScaleXInput = document.getElementById('custom-scale-x-input') as HTMLInputElement;
+  const customScaleYInput = document.getElementById('custom-scale-y-input') as HTMLInputElement;
+  const axisLabelXInput = document.getElementById('axis-label-x-input') as HTMLInputElement;
+  const axisLabelYInput = document.getElementById('axis-label-y-input') as HTMLInputElement;
+  const scaleLinkToggleBtn = document.getElementById('scale-link-toggle-btn');
+  const scaleLinkIconLinked = document.getElementById('scale-link-icon-linked');
+  const scaleLinkIconUnlinked = document.getElementById('scale-link-icon-unlinked');
+  const scaleLinkText = document.getElementById('scale-link-text');
+  const activeScaleSummaryBadge = document.getElementById('active-scale-summary-badge');
+  const ratioPresetBtns = document.querySelectorAll('.scale-ratio-preset-btn');
+
+  function updateScaleSummaryBadge(sx: number, sy: number) {
+    if (activeScaleSummaryBadge) {
+      activeScaleSummaryBadge.textContent = sx === sy ? `1cm = ${sx}` : `X:${sx} Y:${sy}`;
+    }
+  }
+
+  function dispatchCurrentScale() {
+    const val = scaleSelect.value;
+    let sx = 1;
+    let sy = 1;
+    if (val === 'custom') {
+      sx = parseFloat(customScaleXInput.value) || 1;
+      sy = parseFloat(customScaleYInput.value) || 1;
+    } else {
+      const num = parseFloat(val) || 1;
+      sx = num;
+      sy = num;
+      if (customScaleXInput) customScaleXInput.value = String(num);
+      if (customScaleYInput) customScaleYInput.value = String(num);
+    }
+    const axisLabelX = axisLabelXInput ? axisLabelXInput.value.trim() : '';
+    const axisLabelY = axisLabelYInput ? axisLabelYInput.value.trim() : '';
+
+    updateScaleSummaryBadge(sx, sy);
+    window.dispatchEvent(new CustomEvent('gmo-select-scale', {
+      detail: {
+        scaleType: val,
+        scaleX: sx,
+        scaleY: sy,
+        axisLabelX,
+        axisLabelY,
+        customScale: sx
+      }
+    }));
+  }
+
+  axisLabelXInput?.addEventListener('input', dispatchCurrentScale);
+  axisLabelYInput?.addEventListener('input', dispatchCurrentScale);
+
+  scaleLinkToggleBtn?.addEventListener('click', () => {
+    isScaleLinked = !isScaleLinked;
+    if (isScaleLinked) {
+      scaleLinkIconLinked?.classList.remove('hidden');
+      scaleLinkIconUnlinked?.classList.add('hidden');
+      if (scaleLinkText) scaleLinkText.textContent = 'Linked';
+      // Equalize Y to X
+      if (customScaleXInput && customScaleYInput) {
+        customScaleYInput.value = customScaleXInput.value;
+        dispatchCurrentScale();
+      }
+    } else {
+      scaleLinkIconLinked?.classList.add('hidden');
+      scaleLinkIconUnlinked?.classList.remove('hidden');
+      if (scaleLinkText) scaleLinkText.textContent = 'Independent';
+    }
+  });
+
+  customScaleXInput?.addEventListener('input', () => {
+    if (isScaleLinked && customScaleYInput) {
+      customScaleYInput.value = customScaleXInput.value;
+    }
+    dispatchCurrentScale();
+  });
+
+  customScaleYInput?.addEventListener('input', () => {
+    if (isScaleLinked && customScaleXInput) {
+      customScaleXInput.value = customScaleYInput.value;
+    }
+    dispatchCurrentScale();
+  });
+
+  ratioPresetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const rx = (btn as HTMLElement).dataset.x || '1';
+      const ry = (btn as HTMLElement).dataset.y || '1';
+      if (scaleSelect.value !== 'custom') {
+        scaleSelect.value = 'custom';
+        customScaleContainer.classList.remove('hidden');
+        customScaleContainer.classList.add('flex');
+      }
+      if (rx !== ry && isScaleLinked) {
+        // Automatically set to independent if user picked an asymmetric ratio
+        isScaleLinked = false;
+        scaleLinkIconLinked?.classList.add('hidden');
+        scaleLinkIconUnlinked?.classList.remove('hidden');
+        if (scaleLinkText) scaleLinkText.textContent = 'Independent';
+      }
+      if (customScaleXInput) customScaleXInput.value = rx;
+      if (customScaleYInput) customScaleYInput.value = ry;
+      dispatchCurrentScale();
+    });
+  });
 
   function handleScaleChange() {
     const val = scaleSelect.value;
     if (val === 'custom') {
       customScaleContainer.classList.remove('hidden');
       customScaleContainer.classList.add('flex');
-      dispatchScale(customScaleInput.value);
+      dispatchCurrentScale();
     } else {
       customScaleContainer.classList.add('hidden');
       customScaleContainer.classList.remove('flex');
-      dispatchScale(val);
+      dispatchCurrentScale();
     }
   }
 
-  function dispatchScale(valStr: string) {
-    window.dispatchEvent(new CustomEvent('gmo-select-scale', {
-      detail: {
-        scaleType: scaleSelect.value,
-        customScale: valStr
-      }
-    }));
-  }
-
   scaleSelect.addEventListener('change', handleScaleChange);
-  customScaleInput.addEventListener('input', () => {
-    dispatchScale(customScaleInput.value);
-  });
 
   // Equation Form Submission
   const equationForm = document.getElementById('equation-form') as HTMLFormElement;

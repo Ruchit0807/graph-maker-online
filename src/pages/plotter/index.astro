@@ -1,0 +1,414 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ControlPanel from '../../components/ControlPanel.astro';
+import GraphCanvas from '../../components/GraphCanvas.astro';
+import ShortcutsModal from '../../components/ShortcutsModal.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout 
+  title="Interactive Coordinate Plotter & Online Graph Paper – Free, No Signup"
+  description="Plot coordinates, sketch equations, and calculate slope or area under curve on interactive green graph paper, Cartesian planes, and polar grids. Free, zero signup."
+  keywords="online graph plotter, coordinate graph plotter, interactive graph maker, green graph paper online, xy graph plotter, function graph plotter, plot line graph online, cartesian graph maker, polar graph plotter, engineering graph paper plotter"
+>
+  <!-- App Wrapper (full viewport) -->
+  <div class="flex flex-col h-screen w-screen overflow-hidden bg-canvas text-ink transition-colors duration-150" id="app-wrapper">
+    
+    <!-- Premium Header -->
+    <Header activeTab="plotter" isEditor={true} />
+
+    <!-- Split Screen Dashboard Workspace -->
+    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+      <!-- Left Controls Panel Console -->
+      <ControlPanel />
+
+      <!-- Interactive Canvas plotting board -->
+      <GraphCanvas />
+    </main>
+
+    <!-- Sidebar Drawer Backdrop (Mobile only) -->
+    <div 
+      id="sidebar-backdrop" 
+      class="fixed inset-0 z-30 bg-primary/30 backdrop-blur-xs hidden lg:hidden print:hidden"
+    ></div>
+
+    <!-- Shortcuts HUD Modal overlay -->
+    <ShortcutsModal />
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SEO CONTENT SECTION — Documentation below the tool -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="seo-content" class="w-full bg-canvas-soft text-ink print:hidden">
+    <div class="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+
+      <!-- Hero Header Section -->
+      <div class="w-full text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+        <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-6 select-none text-ink">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-violet"></span>
+          </span>
+          <span>Interactive Plotter Guide &amp; Reference</span>
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink mb-6 leading-tight">
+          <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">Interactive Graph Plotter</span> <span class="font-bold">— Free Online Coordinate Workspace</span>
+        </h1>
+        <p class="text-base sm:text-lg text-mute leading-relaxed max-w-3xl mx-auto">
+          Create, measure, plot, and print laboratory graphs instantly — no downloads, no signup, no cost. Explore our complete guide to coordinate plotting, math function visualization, and millimeter grid rules.
+        </p>
+      </div>
+
+      <!-- Main Columns Grid -->
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        
+        <!-- Left Side: Table of Contents & Feature Chips (Sticky) -->
+        <div class="lg:col-span-4 lg:sticky lg:top-20 space-y-6">
+          
+          <!-- Table of Contents -->
+          <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
+            <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">On-Page Guide</h3>
+            <nav class="flex flex-col gap-3">
+              <a href="#what-is-gmo" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
+                <span>What is the Coordinate Plotter?</span>
+              </a>
+              <a href="#paper-styles" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
+                <span>Graph Paper Styles</span>
+              </a>
+              <a href="#graph-plotter" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
+                <span>Coordinate Plotter Features</span>
+              </a>
+              <a href="#function-plotter" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
+                <span>Function Plotter</span>
+              </a>
+              <a href="#area-calculator" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
+                <span>Area &amp; Integration</span>
+              </a>
+              <a href="#custom-scale-rules" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
+                <span>1 cm Box Scale Rules</span>
+              </a>
+              <a href="#print-graph-paper" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
+                <span>Print Graph Paper</span>
+              </a>
+            </nav>
+          </div>
+
+          <!-- Feature Chips Card -->
+          <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
+            <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">Supported Capabilities</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Green Paper</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Cartesian Grid</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Polar Vectors</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Logarithmic</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Definite Integral</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">CSV Coordinates</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Pencil &amp; Pen</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">PDF Export</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Live Stats HUD</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">1 cm Box Scale</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Graph View Lock</span>
+            </div>
+          </div>
+
+          <!-- Quick Navigation back to Home -->
+          <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
+            <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-3">All Chart Makers</h3>
+            <div class="flex flex-col gap-2 text-xs">
+              <a href="/" class="text-primary hover:underline font-semibold flex items-center justify-between">
+                <span>← Main Platform Hub</span>
+                <span>Home</span>
+              </a>
+              <a href="/line-graph-maker/" class="text-mute hover:text-ink transition-colors flex items-center justify-between">
+                <span>Line Graph Maker</span>
+                <span>Time series →</span>
+              </a>
+              <a href="/bar-graph-maker/" class="text-mute hover:text-ink transition-colors flex items-center justify-between">
+                <span>Bar Graph Maker</span>
+                <span>Categories →</span>
+              </a>
+              <a href="/pie-chart-maker/" class="text-mute hover:text-ink transition-colors flex items-center justify-between">
+                <span>Pie Chart Maker</span>
+                <span>Proportions →</span>
+              </a>
+              <a href="/scatter-plot-maker/" class="text-mute hover:text-ink transition-colors flex items-center justify-between">
+                <span>Scatter Plot Maker</span>
+                <span>Correlation →</span>
+              </a>
+              <a href="/print-graph-paper/" class="text-mute hover:text-ink transition-colors flex items-center justify-between">
+                <span>Printable Graph Paper</span>
+                <span>PDFs →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: In-Depth Technical Articles -->
+        <div class="lg:col-span-8 space-y-8 text-body text-sm leading-relaxed">
+          
+          <!-- Card 1: What is the Plotter? -->
+          <div id="what-is-gmo" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              What is the Interactive Coordinate Plotter?
+            </h2>
+            <p class="mb-4">
+              The <strong>Interactive Coordinate Plotter</strong> is a zero-friction, browser-based mathematical plotting canvas that combines the tactile precision of traditional 1 cm / 1 mm laboratory green graph paper with the computational power of a digital graphing calculator. It is engineered for students, educators, physics laboratory researchers, and STEM engineers who need to quickly visualize discrete data points, plot functions, measure slopes, and calculate definite integrals without software downloads or subscriptions.
+            </p>
+            <p>
+              Unlike desktop software that requires installation and signups, our plotter runs <strong>100% client-side in your web browser</strong>. All data points, mathematical functions, regressions, and vector sketches stay securely on your computer, ensuring complete data privacy and instant responsiveness.
+            </p>
+          </div>
+
+          <!-- Card 2: Paper Styles -->
+          <div id="paper-styles" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
+              <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+              Graph Paper Styles &amp; Grid Types
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+              <div class="p-4 rounded-md border border-hairline bg-canvas-soft">
+                <h3 class="font-bold text-ink text-sm mb-1">Laboratory Green Graph Paper</h3>
+                <p class="text-xs text-mute leading-relaxed">The authentic green grid used in university physics and chemistry labs. Standard 1 cm major grid boxes with 1 mm minor subdivisions for accurate slope and measurement calculations.</p>
+              </div>
+              <div class="p-4 rounded-md border border-hairline bg-canvas-soft">
+                <h3 class="font-bold text-ink text-sm mb-1">Cartesian XY Plane</h3>
+                <p class="text-xs text-mute leading-relaxed">High-contrast black-and-white grid with centered X and Y axes, four quadrants, and numerical tick marks for algebra, geometry, and calculus visualization.</p>
+              </div>
+              <div class="p-4 rounded-md border border-hairline bg-canvas-soft">
+                <h3 class="font-bold text-ink text-sm mb-1">Polar Coordinate Grid</h3>
+                <p class="text-xs text-mute leading-relaxed">Concentric radial circles and 15-degree ray lines for vectors, angular velocity, navigation, acoustics, and complex number plotting.</p>
+              </div>
+              <div class="p-4 rounded-md border border-hairline bg-canvas-soft">
+                <h3 class="font-bold text-ink text-sm mb-1">Logarithmic (Semi-Log &amp; Log-Log)</h3>
+                <p class="text-xs text-mute leading-relaxed">Engineering paper with logarithmic decadic scales on one or both axes, ideal for exponential growth, acoustic frequency response, and Bode plots.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Coordinate Plotter Features -->
+          <div id="graph-plotter" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
+              <span class="h-5 w-1 bg-success rounded-full"></span>
+              Coordinate Plotting &amp; Point Snapping
+            </h2>
+            <p class="mb-4">
+              Plot individual (x,y) points by clicking directly on the canvas or entering exact values in the Point Input form. The magnetic snap engine automatically locks points to the nearest 1 mm grid intersection, ensuring classroom-grade precision. Connect points using straight lines, multi-segment polylines, or smooth Catmull-Rom interpolation splines.
+            </p>
+            <p>
+              Bulk-uploading datasets is simple: use the <strong>Import CSV</strong> button to load hundreds of data pairs at once. The live statistics HUD immediately computes minimum, maximum, mean values, and linear regression slope ($y = mx + b$).
+            </p>
+          </div>
+
+          <!-- Card 4: Function Plotter -->
+          <div id="function-plotter" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
+              <span class="h-5 w-1 bg-highlight-pink rounded-full"></span>
+              Mathematical Function Parser
+            </h2>
+            <p class="mb-4">
+              The built-in expression engine parses and renders mathematical curves across polynomials, trigonometric functions (<code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code>), exponentials (<code>e^x</code>), logarithms (<code>log(x)</code>, <code>ln(x)</code>), and square roots. A virtual on-screen math keyboard is included for mobile and tablet users.
+            </p>
+          </div>
+
+          <!-- Card 5: Area Calculator -->
+          <div id="area-calculator" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Definite Integral &amp; Area Under Curve
+            </h2>
+            <p class="mb-4">
+              Select any plotted curve or equation, specify integration bounds [a, b], and calculate the shaded definite integral $\int_a^b f(x)\,dx$ using composite trapezoidal numerical quadrature. The area is visually shaded on the paper with real-time numerical readout.
+            </p>
+          </div>
+
+          <!-- Card 6: 1 cm Box Scale Rules -->
+          <div id="custom-scale-rules" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
+              <span class="h-5 w-1 bg-warning rounded-full"></span>
+              Constant 1 cm Box Scale &amp; Custom Axis Titles
+            </h2>
+            <p class="mb-4">
+              In laboratory physics and mathematics, the physical size of graph paper squares (1 cm = 50px at 1.0 zoom) must remain constant while students assign customized values per box (e.g., 1 box = 5 seconds on X, 1 box = 20 meters on Y).
+            </p>
+            <p class="mb-4">
+              Under <strong>Section 3: Scale &amp; Grid Rules</strong>, you can configure:
+            </p>
+            <ul class="list-disc pl-5 space-y-2 text-xs">
+              <li><strong>Scale Presets:</strong> Choose 1, 2, 5, 10, 20, 50, or 100 units per 1 cm box.</li>
+              <li><strong>Custom Values:</strong> Set independent scaling for X and Y with linked or independent aspect ratios.</li>
+              <li><strong>Axis Titles &amp; Units:</strong> Display custom labels like <code>Time (s)</code> and <code>Velocity (m/s)</code> at the axis arrow ends.</li>
+              <li><strong>Graph View Lock:</strong> Lock pan and zoom in place (shortcut: <kbd>L</kbd>) so you never accidentally move the coordinate frame while drawing or plotting.</li>
+              <li><strong>Full Screen Graph Mode:</strong> Minimize the left toolkit (shortcut: <kbd>F</kbd>) to expand the graph canvas to 100% of your screen width.</li>
+            </ul>
+          </div>
+
+          <!-- Card 7: Print Graph Paper -->
+          <div id="print-graph-paper" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
+              <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+              Export &amp; Printable Graph Paper
+            </h2>
+            <p class="mb-4">
+              Export your finished diagrams as lossless vector SVG files or high-DPI PNG images ready for lab reports and presentations. Click <strong>Print</strong> to generate a clean, printer-optimized sheet with blank lab header fields (Date, Experiment, Scale, Name).
+            </p>
+            <p>
+              Looking for blank printable graph paper templates? Visit our dedicated <a href="/print-graph-paper/" class="text-link-blue font-semibold hover:underline">Printable Graph Paper PDF Generator</a>.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <Footer />
+</Layout>
+
+<script>
+  // Mobile drawer and Desktop Minimize controllers
+  const controlPanel = document.getElementById('control-panel');
+  const mobileToggle = document.getElementById('mobile-sidebar-toggle-btn');
+  const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+  const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+  let isDesktopMinimized = false;
+
+  function triggerCanvasResize() {
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+    }, 150);
+  }
+
+  function openMobileSidebar() {
+    controlPanel?.classList.remove('-translate-x-full');
+    sidebarBackdrop?.classList.remove('hidden');
+    sidebarBackdrop?.classList.add('block');
+  }
+
+  function closeMobileSidebar() {
+    controlPanel?.classList.add('-translate-x-full');
+    sidebarBackdrop?.classList.add('hidden');
+    sidebarBackdrop?.classList.remove('block');
+  }
+
+  function setDesktopMinimized(minimized: boolean) {
+    isDesktopMinimized = minimized;
+    if (isDesktopMinimized) {
+      controlPanel?.classList.add('lg:-ml-[360px]', 'lg:opacity-0', 'lg:pointer-events-none');
+    } else {
+      controlPanel?.classList.remove('lg:-ml-[360px]', 'lg:opacity-0', 'lg:pointer-events-none');
+    }
+
+    window.dispatchEvent(new CustomEvent('gmo-sidebar-minimized-state', {
+      detail: { minimized: isDesktopMinimized }
+    }));
+
+    triggerCanvasResize();
+  }
+
+  function toggleDesktopSidebar() {
+    setDesktopMinimized(!isDesktopMinimized);
+  }
+
+  // Combined toggle button behavior (Mobile drawer on mobile, Minimize toolkit on desktop)
+  mobileToggle?.addEventListener('click', () => {
+    if (window.innerWidth < 1024) {
+      const isMobileClosed = controlPanel?.classList.contains('-translate-x-full');
+      if (isMobileClosed) {
+        openMobileSidebar();
+      } else {
+        closeMobileSidebar();
+      }
+    } else {
+      toggleDesktopSidebar();
+    }
+  });
+  
+  // Bind close buttons
+  document.addEventListener('DOMContentLoaded', () => {
+    const closeBtn = document.getElementById('close-sidebar-btn');
+    closeBtn?.addEventListener('click', closeMobileSidebar);
+  });
+  
+  closeSidebarBtn?.addEventListener('click', closeMobileSidebar);
+  sidebarBackdrop?.addEventListener('click', closeMobileSidebar);
+
+  // Custom events from ControlPanel and GraphCanvas
+  window.addEventListener('gmo-toggle-sidebar-minimize', () => {
+    if (window.innerWidth < 1024) {
+      closeMobileSidebar();
+    } else {
+      toggleDesktopSidebar();
+    }
+  });
+
+  window.addEventListener('gmo-set-sidebar-minimized', (e: any) => {
+    if (window.innerWidth < 1024) {
+      closeMobileSidebar();
+    } else {
+      setDesktopMinimized(Boolean(e.detail.minimize));
+    }
+  });
+
+  // Close sidebar on tool selection or grid selection on mobile
+  window.addEventListener('gmo-trigger-tool-selection', () => {
+    if (window.innerWidth < 1024) {
+      closeMobileSidebar();
+    }
+  });
+
+  window.addEventListener('gmo-select-grid', () => {
+    if (window.innerWidth < 1024) {
+      closeMobileSidebar();
+    }
+  });
+</script>
+
+<style>
+  #app-wrapper {
+    min-height: 100vh;
+  }
+
+  main {
+    height: calc(100vh - 56px);
+  }
+
+  #seo-content {
+    border-top: 1px solid var(--color-hairline, #e5e7eb);
+  }
+
+  #seo-content code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.85em;
+    background: var(--color-canvas-soft, #f5f5f5);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    border: 1px solid var(--color-hairline, #e5e7eb);
+  }
+
+  #seo-content strong {
+    color: var(--color-ink, #111);
+    font-weight: 600;
+  }
+
+  @media print {
+    main {
+      height: auto;
+      overflow: visible;
+      flex-direction: column;
+    }
+    #seo-content {
+      display: none;
+    }
+  }
+</style>

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Vercel Theme Colors */
   --color-primary: #171717;
@@ -78,10 +80,10 @@
   --color-canvas-soft: #0a0a0a;
   --color-canvas-soft-2: #171717;
   
-  --color-univ-green: #39ff14; /* Neon-green for dark mode contrast */
-  --color-univ-green-light: rgba(57, 255, 20, 0.08);
-  --color-univ-green-medium: rgba(57, 255, 20, 0.2);
-  --color-univ-green-dark: rgba(57, 255, 20, 0.6);
+  --color-univ-green: #34d399; /* Radiant high-contrast emerald green for dark mode */
+  --color-univ-green-light: rgba(52, 211, 153, 0.1);
+  --color-univ-green-medium: rgba(52, 211, 153, 0.25);
+  --color-univ-green-dark: rgba(52, 211, 153, 0.7);
 }
 
 /* Glassmorphism utility */
@@ -101,4 +103,24 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Low-opacity fading graphical grid background */
+.graphical-grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(9, 121, 105, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 121, 105, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(9, 121, 105, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 121, 105, 0.02) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, black 20%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, black 20%, transparent 85%);
+}
+
+.dark .graphical-grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(52, 211, 153, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(52, 211, 153, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.025) 1px, transparent 1px);
 }

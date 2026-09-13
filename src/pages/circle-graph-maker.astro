@@ -3,12 +3,48 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import PieChartMaker from '../components/charts/PieChartMaker.astro';
 import Footer from '../components/Footer.astro';
+
+const faqs = [
+  {
+    question: "How many degrees are in a circle graph?",
+    answer: "Every circle graph contains a total of 360 degrees. The sum of all individual sector angles must always add up to exactly 360°, representing 100% of the surveyed or observed dataset."
+  },
+  {
+    question: "How do you calculate the central angle for a category in a circle graph?",
+    answer: "To find the sector angle (θ) for category x: first calculate the total sum S of all values. Then compute the ratio (x / S) and multiply by 360°. Formula: θ = (x / S) × 360°. For example, if a category represents 25% of the total, its angle is 0.25 × 360° = 90°."
+  },
+  {
+    question: "When should I use a circle graph instead of a bar graph?",
+    answer: "Use a circle graph when you want to show parts of a whole (proportions that sum to 100%) with 3 to 7 categories. Use a bar graph when comparing distinct quantities that do not represent fractions of a fixed total, or when dealing with 8+ categories."
+  },
+  {
+    question: "What is the difference between a pie chart and a donut chart?",
+    answer: "A pie chart is a solid circle where data is encoded by both central angles and slice areas. A donut chart hollows out the center, shifting visual emphasis to the outer arc lengths and allowing key statistics or totals to be displayed in the empty center."
+  },
+  {
+    question: "Can I download vector SVG files for printing school worksheets?",
+    answer: "Yes, our circle graph maker exports both clean vector SVG and high-resolution PNG formats. SVG files retain perfect crispness when scaled, making them suitable for math quizzes, laboratory handouts, and textbook illustrations."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(f => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": f.answer
+    }
+  }))
+};
 ---
 
 <Layout 
-  title="Free Circle Graph Maker Online – Create Percentage Circle Graphs"
-  description="Generate percentage circle graphs online for free with our interactive circle graph maker. Plot proportions, customize radial angles, and export vector SVG and PNG."
-  keywords="circle graph maker, online circle graph maker, free circle graph maker, percentage circle graph, draw circle graph online, circle chart generator, sector graph maker"
+  title="Free Circle Graph Maker Online – Create Percentage Circle Graphs & Sector Charts"
+  description="Generate percentage circle graphs online for free with our interactive circle graph maker. Plot proportions, calculate central angles (360°), and export vector SVG and PNG."
+  keywords="circle graph maker, online circle graph maker, free circle graph maker, percentage circle graph, draw circle graph online, circle chart generator, sector graph maker, pie chart online"
 >
   <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
     <Header activeTab="none" />
@@ -17,7 +53,7 @@ import Footer from '../components/Footer.astro';
       <!-- Interactive Circle Graph Maker Component -->
       <PieChartMaker initialTitle="Percentage Circle Graph" />
 
-      <!-- Educational Content Section for Circle Graphs -->
+      <!-- Comprehensive Educational Content Section -->
       <section class="w-full bg-canvas-soft text-ink border-t border-hairline py-16 sm:py-24 print:hidden">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
@@ -29,64 +65,107 @@ import Footer from '../components/Footer.astro';
               How to Draw &amp; Calculate <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">Circle Graphs Online</span>
             </h1>
             <p class="text-base text-mute leading-relaxed">
-              Understand the geometry of sector angles, protractor measurements, and practical classroom steps for constructing circle graphs.
+              Understand the geometry of central sector angles, protractor measurements, and practical mathematical steps for constructing proportional circle graphs.
             </p>
           </div>
 
+          <!-- Section 1: Definition -->
           <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
               <span class="h-5 w-1 bg-violet rounded-full"></span>
               What is a Circle Graph in Mathematics?
             </h2>
             <p class="text-body text-sm sm:text-base leading-relaxed">
-              In school curricula and statistical standards, a <strong>circle graph</strong> is another term for a pie chart. It visually represents data as sectors of a circle where the size of each sector corresponds directly to the fraction or percentage of the whole dataset.
+              In school curricula and statistical standards, a <strong>circle graph</strong> (often referred to interchangeably as a <strong>pie chart</strong> or <strong>sector graph</strong>) represents categorical data as proportional sectors of a circular disk. The area and central angle of each sector directly correspond to the fraction or percentage of the whole dataset.
             </p>
             <p class="text-body text-sm sm:text-base leading-relaxed">
-              Because a full rotation around a circle's center point equals 360°, each 1% of data corresponds exactly to 3.6° of central angle (360° / 100 = 3.6°). This fundamental geometric property allows students and researchers to draft precise sector graphs using either a traditional protractor or our browser-based circle graph maker.
+              Because one complete revolution around a circle's center equals 360°, each 1% of the dataset corresponds to exactly 3.6° of central angle ($360^\circ / 100 = 3.6^\circ$). This fundamental geometric identity enables students, scientists, and analysts to construct exact visualizations using our interactive browser generator.
             </p>
           </article>
 
+          <!-- Section 2: Mathematical Step-by-Step -->
           <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
             <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
               <span class="h-5 w-1 bg-violet rounded-full"></span>
-              Step-by-Step: Drawing a Circle Graph by Hand vs. Using an Online Plotter
+              Mathematical Formula for Circle Graph Angles
             </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-md border border-hairline bg-canvas-soft font-mono text-xs sm:text-sm text-center space-y-2">
+              <p class="text-ink font-bold">Central Angle Formula: &theta; = (Category Value / Total Sum) &times; 360&deg;</p>
+              <p class="text-mute text-xs font-sans">Percentage Formula: % = (Category Value / Total Sum) &times; 100%</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
               <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-3">
-                <h3 class="font-bold text-xs uppercase tracking-wider text-ink">Manual Protractor Method</h3>
-                <ol class="list-decimal pl-5 space-y-2 text-xs text-mute">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-ink">Manual Drawing Method (Compass &amp; Protractor)</h3>
+                <ol class="list-decimal pl-5 space-y-2 text-mute">
                   <li>Sum all values to find the grand total S.</li>
-                  <li>Divide each category by S to obtain decimals.</li>
-                  <li>Multiply each decimal by 360° to get exact degrees.</li>
-                  <li>Use a compass to draw a circle and radius line.</li>
-                  <li>Measure and mark sector angles with a protractor.</li>
+                  <li>Divide each item value by S to determine its decimal fraction.</li>
+                  <li>Multiply each decimal by 360° to find the exact central angle.</li>
+                  <li>Use a geometric compass to draw a circle and a baseline radius.</li>
+                  <li>Measure consecutive angles with a protractor and shade each sector.</li>
                 </ol>
               </div>
 
               <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-3">
-                <h3 class="font-bold text-xs uppercase tracking-wider text-violet">Online Circle Graph Maker (Instant)</h3>
-                <ol class="list-decimal pl-5 space-y-2 text-xs text-mute">
-                  <li>Enter raw values directly into the table above.</li>
-                  <li>Vector rendering engine calculates angles automatically in milliseconds.</li>
-                  <li>Customize slice colors, legend, and donut hole.</li>
-                  <li>Download publication-quality SVG or PNG graphics instantly.</li>
+                <h3 class="font-bold text-xs uppercase tracking-wider text-violet">Online Circle Graph Maker (Instant Vector Engine)</h3>
+                <ol class="list-decimal pl-5 space-y-2 text-mute">
+                  <li>Input raw category names and figures into the interactive table.</li>
+                  <li>Our trigonometry engine instantly calculates sector angles in milliseconds.</li>
+                  <li>Toggle between a traditional solid circle graph or a modern donut chart.</li>
+                  <li>Customize slice colors, legend labels, and percentage readouts.</li>
+                  <li>Export publication-ready vector SVG or high-resolution PNG graphics.</li>
                 </ol>
               </div>
             </div>
           </article>
 
+          <!-- Section 3: Best Practices -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              Best Practices for Clear Sector Visualizations
+            </h2>
+            <ul class="list-disc pl-5 space-y-3 text-xs sm:text-sm text-body leading-relaxed">
+              <li><strong>Limit to 7 or Fewer Sectors:</strong> Too many tiny slices create visual clutter and make arc lengths indistinguishable. Group minor contributors into an "Other" category.</li>
+              <li><strong>Order Slices by Magnitude:</strong> Place the largest slice starting at the 12 o'clock position and proceed clockwise in descending order for natural reading flow.</li>
+              <li><strong>Verify That Totals Equal 100%:</strong> Ensure all categories together account for the complete whole without omissions.</li>
+              <li><strong>Use Distinct, Accessible Colors:</strong> Avoid adjacent slices having similar hues to ensure accessibility for colorblind observers.</li>
+            </ul>
+          </article>
+
+          <!-- Related Tools Grid -->
+          <div class="rounded-md border border-hairline bg-canvas p-6 sm:p-8 shadow-xs">
+            <h3 class="text-sm font-bold text-ink uppercase tracking-wider mb-4">Explore Related Graphing Tools</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <a href="/plotter/" class="p-3 rounded border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-ink font-semibold transition-colors flex items-center justify-between">
+                <span>Coordinate Plotter</span>
+                <span>→</span>
+              </a>
+              <a href="/bar-graph-maker/" class="p-3 rounded border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-ink font-semibold transition-colors flex items-center justify-between">
+                <span>Bar Graph Maker</span>
+                <span>→</span>
+              </a>
+              <a href="/print-graph-paper/" class="p-3 rounded border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-ink font-semibold transition-colors flex items-center justify-between">
+                <span>Printable Graph Paper</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- FAQ Section -->
           <div class="pt-8 border-t border-hairline">
             <h2 class="text-2xl font-bold text-ink mb-6 text-center">Frequently Asked Questions</h2>
             <div class="space-y-4 max-w-3xl mx-auto">
-              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
-                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
-                  <span>How many degrees are in a circle graph?</span>
-                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-                </summary>
-                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
-                  Every circle graph contains a total of 360°. The sum of all individual sector angles must always equal 360°, representing 100% of the data.
-                </div>
-              </details>
+              {faqs.map(f => (
+                <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                  <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                    <span>{f.question}</span>
+                    <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180 shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                  </summary>
+                  <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3 font-normal">
+                    {f.answer}
+                  </div>
+                </details>
+              ))}
             </div>
           </div>
 
@@ -96,4 +175,6 @@ import Footer from '../components/Footer.astro';
 
     <Footer />
   </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </Layout>

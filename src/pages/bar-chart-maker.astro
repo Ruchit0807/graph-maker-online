@@ -3,12 +3,48 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import BarChartMaker from '../components/charts/BarChartMaker.astro';
 import Footer from '../components/Footer.astro';
+
+const faqs = [
+  {
+    question: "How many categories can I include in a bar chart?",
+    answer: "For vertical column charts, 4 to 8 categories is optimal for readability. If your dataset contains 10 or more categories, or if category labels are lengthy phrases, switch to a horizontal bar chart to prevent label clipping and overcrowding."
+  },
+  {
+    question: "Why must bar chart axes start at zero?",
+    answer: "Bar charts encode numerical values through the physical length or height of each bar. Truncating the quantitative baseline (e.g., starting the Y-axis at 50 instead of 0) visually exaggerates minor differences between categories, misleading the viewer about relative proportions."
+  },
+  {
+    question: "What is the key difference between a bar chart and a histogram?",
+    answer: "A bar chart displays discrete, categorical data (e.g., product types, countries, departments) with visible gaps between bars. A histogram displays continuous numeric data grouped into contiguous intervals (bins) without gaps, representing the probability distribution of a single variable."
+  },
+  {
+    question: "Can I export my bar chart for reports and presentations?",
+    answer: "Yes, our bar chart maker allows one-click downloads in high-resolution PNG format or scalable vector SVG format. SVG files can be scaled to any size without pixelation, making them ideal for academic theses, slides, and publications."
+  },
+  {
+    question: "Can I customize the colors of individual bars?",
+    answer: "Yes. You can assign custom brand colors or tailored palettes to each category, adjust bar spacing, and format value labels directly above each column for clear presentation."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(f => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": f.answer
+    }
+  }))
+};
 ---
 
 <Layout 
   title="Free Online Bar Chart Maker – Interactive Column & Bar Chart Generator"
-  description="Create custom bar charts online for free. Build grouped columns, horizontal bars, and category rankings with our interactive bar chart generator. Export vector SVG and PNG."
-  keywords="bar chart maker, online bar chart maker, free bar chart maker, bar chart generator, column chart creator, create bar chart online, custom bar graph tool"
+  description="Create custom bar charts online for free. Build vertical columns, horizontal comparative bars, and ranked category charts. Instant vector SVG and high-res PNG export."
+  keywords="bar chart maker, online bar chart maker, free bar chart maker, bar chart generator, column chart creator, create bar chart online, custom bar graph tool, bar graph maker online"
 >
   <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
     <Header activeTab="none" />
@@ -17,7 +53,7 @@ import Footer from '../components/Footer.astro';
       <!-- Interactive Bar Chart Component -->
       <BarChartMaker initialTitle="Product Comparison Chart" />
 
-      <!-- Educational Content Section -->
+      <!-- Comprehensive Educational Content Section -->
       <section class="w-full bg-canvas-soft text-ink border-t border-hairline py-16 sm:py-24 print:hidden">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
@@ -29,56 +65,94 @@ import Footer from '../components/Footer.astro';
               How to Create &amp; Interpret <span class="bg-gradient-to-r from-link-blue via-violet to-highlight-pink bg-clip-text text-transparent">Bar Charts Online</span>
             </h1>
             <p class="text-base text-mute leading-relaxed">
-              Master categorical charting techniques, axis scaling rules, and chart formatting best practices.
+              Master categorical charting techniques, baseline scaling principles, and publication formatting best practices with our complete visual guide.
             </p>
           </div>
 
+          <!-- Section 1: Why Bar Charts -->
           <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
               <span class="h-5 w-1 bg-link-blue rounded-full"></span>
-              Why Bar Charts Are the Most Popular Data Visualizations
+              Why Bar Charts Are the Foundation of Data Visualization
             </h2>
             <p class="text-body text-sm sm:text-base leading-relaxed">
-              Bar charts are the gold standard for presenting categorical comparisons. Whether evaluating quarterly corporate revenues, survey responses, regional populations, or website pageviews, bar charts provide an immediate visual hierarchy.
+              Bar charts are universally recognized as the most intuitive visualization for discrete, categorical comparisons. Whether analyzing departmental budgets, regional sales performances, survey responses, or academic experiment samples, human visual perception judges linear length and height far more accurately than area, volume, or angle.
             </p>
             <p class="text-body text-sm sm:text-base leading-relaxed">
-              Unlike tables filled with raw figures, a well-formatted bar chart allows observers to identify the top performing items, lowest performers, and outliers in under three seconds.
+              Unlike tables filled with raw figures, a properly constructed bar chart enables observers to identify highest performers, lowest performers, and significant disparities in under three seconds.
             </p>
           </article>
 
-          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <!-- Section 2: Bar Chart Variations -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
             <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
               <span class="h-5 w-1 bg-link-blue rounded-full"></span>
-              Types of Bar Charts Explained
+              Types of Bar Charts &amp; When to Use Each
             </h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div class="p-4 rounded border border-hairline bg-canvas-soft">
-                <h3 class="font-bold text-ink mb-1">Simple Column Chart</h3>
-                <p class="text-mute leading-relaxed">Displays one continuous metric across single categories along vertical pillars.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-ink text-sm">Vertical Column Chart</h3>
+                <p class="text-mute leading-relaxed">The classic standard. Best suited for small category counts (4 to 8 items) or when displaying ordinal sequences such as months, quarters, or age groups.</p>
               </div>
-              <div class="p-4 rounded border border-hairline bg-canvas-soft">
-                <h3 class="font-bold text-ink mb-1">Horizontal Bar Chart</h3>
-                <p class="text-mute leading-relaxed">Extends bars horizontally, perfect when category labels are long phrases or titles.</p>
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-ink text-sm">Horizontal Bar Chart</h3>
+                <p class="text-mute leading-relaxed">Extends bars horizontally from the Y-axis. Essential when category titles are long strings, full sentences, or when displaying 10+ items without clutter.</p>
               </div>
-              <div class="p-4 rounded border border-hairline bg-canvas-soft">
-                <h3 class="font-bold text-ink mb-1">Ranked / Sorted Bar Chart</h3>
-                <p class="text-mute leading-relaxed">Arranges items by descending magnitude to emphasize relative performance rankings.</p>
+              <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+                <h3 class="font-bold text-ink text-sm">Ranked / Pareto Chart</h3>
+                <p class="text-mute leading-relaxed">Sorts categories in descending order of magnitude. Immediately emphasizes the 80/20 rule and highlights primary contributors to a total outcome.</p>
               </div>
             </div>
           </article>
 
+          <!-- Section 3: Essential Formatting Rules -->
+          <article class="p-6 sm:p-10 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+              <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+              Golden Rules for Professional Bar Chart Design
+            </h2>
+            <ul class="list-disc pl-5 space-y-3 text-xs sm:text-sm text-body leading-relaxed">
+              <li><strong>Always Start Numerical Axes at Zero:</strong> Never truncate the value baseline. Starting axes above zero visually misleads the audience by exaggerating minor differences.</li>
+              <li><strong>Maintain Consistent Bar Spacing:</strong> The space between adjacent bars should typically be between 30% and 50% of the bar width to keep groups distinct.</li>
+              <li><strong>Order Data Purposefully:</strong> Unless categories have an inherent chronological or ordinal order, sort them alphabetically or by descending value.</li>
+              <li><strong>Avoid 3D Effects and Heavy Borders:</strong> Three-dimensional bevels, shadows, and perspective distortions obscure bar heights and reduce scientific credibility.</li>
+            </ul>
+          </article>
+
+          <!-- Related Tools Grid -->
+          <div class="rounded-md border border-hairline bg-canvas p-6 sm:p-8 shadow-xs">
+            <h3 class="text-sm font-bold text-ink uppercase tracking-wider mb-4">Explore Related Graphing Tools</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <a href="/plotter/" class="p-3 rounded border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-ink font-semibold transition-colors flex items-center justify-between">
+                <span>Coordinate Plotter</span>
+                <span>→</span>
+              </a>
+              <a href="/line-graph-maker/" class="p-3 rounded border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-ink font-semibold transition-colors flex items-center justify-between">
+                <span>Line Graph Maker</span>
+                <span>→</span>
+              </a>
+              <a href="/pie-chart-maker/" class="p-3 rounded border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-ink font-semibold transition-colors flex items-center justify-between">
+                <span>Pie Chart Maker</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- FAQ Section -->
           <div class="pt-8 border-t border-hairline">
             <h2 class="text-2xl font-bold text-ink mb-6 text-center">Frequently Asked Questions</h2>
             <div class="space-y-4 max-w-3xl mx-auto">
-              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
-                <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
-                  <span>How many categories can I include in a bar chart?</span>
-                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-                </summary>
-                <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3">
-                  For vertical column charts, 4 to 8 categories is optimal. If you have 10 or more items, switch to a horizontal bar chart to keep labels legible without crowding.
-                </div>
-              </details>
+              {faqs.map(f => (
+                <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                  <summary class="flex justify-between items-center text-sm font-semibold text-ink cursor-pointer list-none">
+                    <span>{f.question}</span>
+                    <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180 shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                  </summary>
+                  <div class="mt-3 text-xs text-body leading-relaxed border-t border-hairline pt-3 font-normal">
+                    {f.answer}
+                  </div>
+                </details>
+              ))}
             </div>
           </div>
 
@@ -88,4 +162,6 @@ import Footer from '../components/Footer.astro';
 
     <Footer />
   </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </Layout>

@@ -1,622 +1,984 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import ControlPanel from '../components/ControlPanel.astro';
-import GraphCanvas from '../components/GraphCanvas.astro';
-import ShortcutsModal from '../components/ShortcutsModal.astro';
 import Footer from '../components/Footer.astro';
+
+// FAQ Schema Data for SEO & Rich Snippets
+const faqs = [
+  {
+    question: "Is Graph Maker Online completely free to use?",
+    answer: "Yes, Graph Maker Online is 100% free for students, teachers, researchers, engineers, and data professionals. There are no paywalls, hidden fees, watermarks, or account registration requirements. You can create unlimited graphs, plot mathematical functions, and export high-resolution PNG or vector SVG files without restrictions."
+  },
+  {
+    question: "How does Graph Maker Online protect my data privacy?",
+    answer: "Graph Maker Online operates entirely client-side inside your web browser. When you enter coordinates, paste CSV datasets, or draw functions, no data is ever transmitted to or stored on remote servers. All coordinate transformations, linear regression calculations, and vector rendering happen locally within your browser engine."
+  },
+  {
+    question: "Can I plot points from an Excel or CSV file?",
+    answer: "Yes! In the Interactive Coordinate Plotter, you can click the 'Import CSV' button to upload a comma-separated coordinate list (X, Y). The plotter will instantly parse the points, plot them with millimeter accuracy on your chosen paper, and compute real-time statistics including minimums, maximums, mean averages, and best-fit regression slope."
+  },
+  {
+    question: "What mathematical functions can the equation plotter parse?",
+    answer: "Our recursive-descent math parser supports standard polynomials (e.g., y = x^2 - 4x + 3), trigonometric functions (sin, cos, tan, asin, acos, atan), hyperbolic functions, square roots (sqrt), exponentials (e^x, exp(x)), common logarithms (log10), natural logarithms (ln), absolute values (abs), and powers (x^n). A virtual on-screen math keyboard is also available for tablet and mobile devices."
+  },
+  {
+    question: "What is the difference between green graph paper and Cartesian grid?",
+    answer: "Laboratory green graph paper is the standard physical sheet used in chemistry, physics, and biology labs, featuring 1 cm major grid squares subdivided into 1 mm minor squares (10x10 divisions) for manual slope calculations. The Cartesian plane is a high-contrast mathematical coordinate grid emphasizing four distinct quadrants (+/-, -/-, -/+, +/+) with explicit zero-crossing axes for algebraic geometry."
+  },
+  {
+    question: "Can I set custom scales for the X and Y axes independently?",
+    answer: "Yes. In the Interactive Plotter under 'Scale & Grid Rules', the physical 1 cm grid boxes remain constant in size on screen while you can assign custom numerical values per box independently for the X-axis and Y-axis (e.g., X: 1 box = 5 seconds, Y: 1 box = 20 meters). You can also add custom axis labels and units with directional arrows."
+  },
+  {
+    question: "Can I print blank graph paper or export lab report graphs?",
+    answer: "Yes. You can export any completed graph as a high-DPI PNG or lossless vector SVG file for lab reports, academic papers, and digital presentations. You can also click 'Print' for a printer-optimized laboratory sheet with blank header fields, or visit our Graph Paper Generator to generate downloadable blank PDF sheets in A4 or Letter sizes."
+  },
+  {
+    question: "How do I calculate the area under a curve or definite integral?",
+    answer: "In the Interactive Plotter, plot your equation or connect points with a curve, then select the 'Find Area' tool. Set your integration boundaries [a, b], and our engine computes the definite integral using the trapezoidal rule, shading the enclosed area under the curve in real time."
+  }
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+
+const toolItemsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Graph Maker Online Tools Suite",
+  "description": "Comprehensive suite of free online graphing tools, coordinate plotters, and statistical chart generators.",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Interactive Coordinate Plotter & Lab Paper", "url": "https://graphmakeronline.com/plotter/" },
+    { "@type": "ListItem", "position": 2, "name": "Line Graph & Trend Plotter", "url": "https://graphmakeronline.com/line-graph-maker/" },
+    { "@type": "ListItem", "position": 3, "name": "Bar Graph & Column Chart Maker", "url": "https://graphmakeronline.com/bar-graph-maker/" },
+    { "@type": "ListItem", "position": 4, "name": "Pie Chart & Donut Graph Maker", "url": "https://graphmakeronline.com/pie-chart-maker/" },
+    { "@type": "ListItem", "position": 5, "name": "Scatter Plot & Correlation Maker", "url": "https://graphmakeronline.com/scatter-plot-maker/" },
+    { "@type": "ListItem", "position": 6, "name": "Histogram & Frequency Distribution Maker", "url": "https://graphmakeronline.com/histogram-maker/" },
+    { "@type": "ListItem", "position": 7, "name": "Area Chart & Numerical Integration Tool", "url": "https://graphmakeronline.com/area-chart-maker/" },
+    { "@type": "ListItem", "position": 8, "name": "Printable Graph Paper PDF Generator", "url": "https://graphmakeronline.com/print-graph-paper/" },
+    { "@type": "ListItem", "position": 9, "name": "Engineering Graph Paper (Log & Semi-Log)", "url": "https://graphmakeronline.com/engineering-graph-paper/" }
+  ]
+};
 ---
 
 <Layout 
-  title="Online Graph Plotter & Coordinate Graph Maker – Free, No Signup"
-  description="Plot coordinates and functions instantly with our free online graph plotter. Cartesian, polar & log grids — no signup, works on any device."
+  title="Graph Maker Online – Free Online Graph Paper, Plotter & Chart Maker"
+  description="Free online graph maker and coordinate plotter. Plot coordinates on laboratory green paper, Cartesian grids & polar plots. Create bar, line, pie & scatter charts instantly — 100% free, no signup."
+  keywords="graph maker online, free online graph maker, online graph plotter, coordinate graph plotter, green graph paper online, line graph maker, bar graph maker, pie chart maker, scatter plot maker, histogram maker, area chart maker, printable graph paper, engineering graph paper"
 >
-  <!-- App Wrapper (full viewport) -->
-  <div class="flex flex-col h-screen w-screen overflow-hidden bg-canvas text-ink transition-colors duration-150" id="app-wrapper">
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150 relative">
     
-    <!-- Premium Header -->
-    <Header />
+    <!-- Global Low-Opacity Fade Graphical Grid Background -->
+    <div class="fixed inset-0 graphical-grid-bg pointer-events-none opacity-40 z-0" aria-hidden="true"></div>
 
-    <!-- Split Screen Dashboard Workspace -->
-    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
-      <!-- Left Controls Panel Console -->
-      <ControlPanel />
+    <!-- Top Global Header -->
+    <Header activeTab="none" />
 
-      <!-- Interactive Canvas plotting board -->
-      <GraphCanvas />
+    <main class="flex-1 relative z-10">
+      
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- 1. HERO SECTION -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <section class="relative overflow-hidden bg-gradient-to-b from-canvas via-canvas to-canvas-soft border-b border-hairline pt-14 pb-20 sm:pt-20 sm:pb-28">
+        
+        <!-- Low-Opacity Fade Graphical Grid Background -->
+        <div class="absolute inset-0 graphical-grid-bg pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-4 sm:pt-8">
+          
+          <!-- Main H1 Headline with Clean Typography & Fluid Word Switcher -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink mb-10 sm:mb-12 max-w-4xl mx-auto leading-[1.15] sm:leading-[1.2]">
+            Free Online Graph Maker &amp; <br class="hidden sm:inline" />
+            <span class="inline-flex items-center justify-center relative overflow-hidden align-bottom h-[1.3em] min-w-[280px] sm:min-w-[400px] lg:min-w-[480px] text-center" aria-live="polite">
+              <span id="hero-rotating-word" class="inline-block font-bold text-univ-green will-change-transform transition-all duration-300 transform translate-y-0 opacity-100">
+                Coordinate Plotter
+              </span>
+            </span>
+          </h1>
+
+          <!-- Primary Call to Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+            <a 
+              href="/plotter/" 
+              class="w-full sm:w-auto px-7 py-3.5 rounded-md bg-primary text-on-primary font-semibold text-sm hover:bg-primary/95 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 group cursor-pointer"
+            >
+              <span>Launch Interactive Plotter</span>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <a 
+              href="#tools" 
+              class="w-full sm:w-auto px-6 py-3.5 rounded-md bg-canvas border border-hairline text-ink font-semibold text-sm hover:bg-canvas-soft-2 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="h-4 w-4 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <span>Explore All Chart Makers</span>
+            </a>
+
+            <a 
+              href="/print-graph-paper/" 
+              class="w-full sm:w-auto px-5 py-3.5 rounded-md bg-canvas border border-hairline text-body text-xs font-medium hover:text-ink hover:bg-canvas-soft-2 transition-all flex items-center justify-center gap-1.5"
+            >
+              <svg class="h-4 w-4 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>Print Blank PDF Paper</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges & Core Attributes -->
+          <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs font-medium text-mute pt-4 border-t border-hairline/60 max-w-4xl mx-auto">
+            <span class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Zero Sign-up or Accounts</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>100% Client-Side Privacy</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Vector SVG &amp; PNG Export</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>1 cm Millimeter Grid Snapping</span>
+            </span>
+          </div>
+
+          <!-- Interactive App Preview Card -->
+          <div class="mt-14 max-w-5xl mx-auto rounded-lg border border-hairline bg-canvas shadow-xl overflow-hidden text-left relative group">
+            <div class="h-10 border-b border-hairline bg-canvas-soft-2 px-4 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="h-2.5 w-2.5 rounded-full bg-red-400/80"></div>
+                <div class="h-2.5 w-2.5 rounded-full bg-yellow-400/80"></div>
+                <div class="h-2.5 w-2.5 rounded-full bg-green-400/80"></div>
+                <span class="ml-2 font-mono text-[11px] text-mute">plotter.graphmakeronline.com — Laboratory Green Paper Canvas</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-canvas border border-hairline text-success font-semibold">Live Mode</span>
+                <span class="font-mono text-[10px] text-mute">Scale: 1 cm = 1.0 unit</span>
+              </div>
+            </div>
+
+            <!-- Preview Graphic Representation -->
+            <div class="relative bg-canvas-soft p-6 sm:p-8 overflow-hidden min-h-[280px] sm:min-h-[360px] flex flex-col justify-between">
+              
+              <!-- Subtle Background Green Grid for realistic look -->
+              <div class="absolute inset-0 bg-[radial-gradient(#09796918_1px,transparent_1px)] dark:bg-[radial-gradient(#39ff1418_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none"></div>
+
+              <!-- Top Mock HUD Floating Toolbar -->
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 bg-canvas/90 backdrop-blur-xs p-1.5 rounded-md border border-hairline text-xs font-mono">
+                  <span class="px-2 py-0.5 rounded bg-primary text-on-primary text-[10px] font-semibold">Point Plotter</span>
+                  <span class="text-mute text-[10px]">Snap: 1mm</span>
+                  <span class="text-mute text-[10px]">•</span>
+                  <span class="text-success text-[10px]">Slope: m = 2.50</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="/plotter/" class="px-3 py-1.5 bg-primary text-on-primary font-semibold text-xs rounded shadow-xs hover:bg-primary/90 transition-colors flex items-center gap-1.5">
+                    <span>Open Fullscreen Workspace</span>
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Center Graphic Overlay SVG (Sample Plotted Function & Regression) -->
+              <div class="relative z-10 my-6 flex items-center justify-center">
+                <svg viewBox="0 0 700 200" class="w-full max-w-3xl h-auto drop-shadow-sm">
+                  <!-- Axes -->
+                  <line x1="50" y1="180" x2="650" y2="180" stroke="currentColor" stroke-width="2" class="text-ink" />
+                  <line x1="100" y1="20" x2="100" y2="190" stroke="currentColor" stroke-width="2" class="text-ink" />
+                  <!-- Arrow heads -->
+                  <polygon points="655,180 645,176 645,184" fill="currentColor" class="text-ink" />
+                  <polygon points="100,15 96,25 104,25" fill="currentColor" class="text-ink" />
+                  <!-- Axis labels -->
+                  <text x="640" y="170" font-family="monospace" font-size="11" fill="currentColor" class="text-mute font-bold">X (Time)</text>
+                  <text x="110" y="30" font-family="monospace" font-size="11" fill="currentColor" class="text-mute font-bold">Y (Velocity)</text>
+                  <!-- Trend Line y = mx + b -->
+                  <line x1="100" y1="160" x2="600" y2="40" stroke="#0070f3" stroke-width="2.5" stroke-dasharray="4,4" />
+                  <!-- Shaded Area Under Curve -->
+                  <path d="M 180,180 L 180,140 Q 300,90 420,70 L 420,180 Z" fill="rgba(121, 40, 202, 0.15)" stroke="#7928ca" stroke-width="1.5" />
+                  <text x="270" y="145" font-family="monospace" font-size="10" fill="#7928ca" font-weight="bold">∫ f(x)dx = 42.5 u²</text>
+                  <!-- Plotted Coordinate Nodes -->
+                  <circle cx="180" cy="140" r="5" fill="#ff0080" />
+                  <text x="190" y="138" font-family="monospace" font-size="10" fill="currentColor" class="text-ink">A (2.0, 4.0)</text>
+                  <circle cx="300" cy="110" r="5" fill="#ff0080" />
+                  <text x="310" y="108" font-family="monospace" font-size="10" fill="currentColor" class="text-ink">B (5.0, 7.0)</text>
+                  <circle cx="420" cy="80" r="5" fill="#ff0080" />
+                  <text x="430" y="78" font-family="monospace" font-size="10" fill="currentColor" class="text-ink">C (8.0, 10.0)</text>
+                  <circle cx="540" cy="50" r="5" fill="#ff0080" />
+                  <text x="550" y="48" font-family="monospace" font-size="10" fill="currentColor" class="text-ink">D (11.0, 13.0)</text>
+                </svg>
+              </div>
+
+              <!-- Bottom Status Info Bar -->
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-hairline text-xs font-mono text-mute">
+                <div class="flex items-center gap-4">
+                  <span>Coordinates: X = 8.00, Y = 10.00</span>
+                  <span>Trend: y = 2.50x - 1.00</span>
+                </div>
+                <div>
+                  <a href="/plotter/" class="text-primary hover:underline font-semibold font-sans flex items-center gap-1">
+                    <span>Try Plotter Workspace</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- 2. THE COMPLETE GRAPHING & CHART TOOLS SUITE (#tools) -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <section id="tools" class="py-20 sm:py-28 bg-canvas border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <!-- Section Heading -->
+          <div class="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas-soft border border-hairline shadow-xs mb-4 text-violet">
+              <span>Comprehensive Toolkit</span>
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mb-4">
+              Specialized Graphing &amp; Chart Creation Tools
+            </h2>
+            <p class="text-base text-mute leading-relaxed">
+              Every mathematical curve, statistical dataset, and laboratory experiment has unique visualization requirements. Explore our suite of dedicated generators designed for academic rigor, speed, and ease of use.
+            </p>
+          </div>
+
+          <!-- Tools Grid (3x3 Responsive Grid) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            
+            <!-- Tool 1: Flagship Coordinate Plotter -->
+            <div class="rounded-lg border-2 border-primary/40 bg-canvas p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-primary transition-all flex flex-col justify-between group relative overflow-hidden">
+              <div class="absolute top-0 right-0 bg-primary text-on-primary text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-bl-md">
+                Flagship Tool
+              </div>
+              <div>
+                <div class="h-11 w-11 rounded-md bg-primary/10 text-primary flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-2 group-hover:text-primary transition-colors">
+                  Interactive Coordinate Plotter &amp; Lab Paper
+                </h3>
+                <p class="text-xs text-mute leading-relaxed mb-4">
+                  Full-screen graphing paper with 1 cm boxes and 1 mm minor subdivisions. Plot named coordinates, fit linear slopes, sketch polynomials and trig functions, calculate definite integrals, and import CSV datasets.
+                </p>
+                <ul class="text-xs text-body space-y-1.5 mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+                    <span>Green Paper, Cartesian, Polar &amp; Log Grids</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+                    <span>Constant 1 cm box scale with custom units</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+                    <span>Graph view locking &amp; fullscreen mode</span>
+                  </li>
+                </ul>
+              </div>
+              <a 
+                href="/plotter/" 
+                class="w-full py-2.5 px-4 rounded-sm bg-primary text-on-primary font-semibold text-xs text-center hover:bg-primary/95 transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Launch Plotter Workspace</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <!-- Tool 2: Line Graph Maker -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <div class="h-11 w-11 rounded-md bg-violet-soft/20 text-violet flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-2 group-hover:text-violet transition-colors">
+                  Line Graph &amp; Trend Plotter
+                </h3>
+                <p class="text-xs text-mute leading-relaxed mb-4">
+                  Visualize sequential time series, continuous data trends, and change rates. Automatically compute linear slope trajectories and trendlines for financial or laboratory data.
+                </p>
+                <ul class="text-xs text-body space-y-1.5 mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-violet"></span>
+                    <span>Continuous rate of change tracking</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-violet"></span>
+                    <span>Best-fit regression formula ($y=mx+b$)</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-violet"></span>
+                    <span>Custom point markers &amp; stroke styles</span>
+                  </li>
+                </ul>
+              </div>
+              <a 
+                href="/line-graph-maker/" 
+                class="w-full py-2.5 px-4 rounded-sm bg-canvas border border-hairline hover:bg-canvas-soft-2 font-semibold text-xs text-ink text-center transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Open Line Graph Maker</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <!-- Tool 3: Bar Graph Maker -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <div class="h-11 w-11 rounded-md bg-link-blue-soft/20 text-link-blue flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-2 group-hover:text-link-blue transition-colors">
+                  Bar Graph &amp; Column Chart Maker
+                </h3>
+                <p class="text-xs text-mute leading-relaxed mb-4">
+                  Compare discrete categorical groups with vertical column pillars or horizontal comparative bars. Features automatic value scaling, category ranking, and customizable palettes.
+                </p>
+                <ul class="text-xs text-body space-y-1.5 mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-link-blue"></span>
+                    <span>Vertical columns &amp; horizontal bar modes</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-link-blue"></span>
+                    <span>Sorted descending ranking option</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-link-blue"></span>
+                    <span>Instant SVG &amp; PNG vector download</span>
+                  </li>
+                </ul>
+              </div>
+              <a 
+                href="/bar-graph-maker/" 
+                class="w-full py-2.5 px-4 rounded-sm bg-canvas border border-hairline hover:bg-canvas-soft-2 font-semibold text-xs text-ink text-center transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Open Bar Graph Maker</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <!-- Tool 4: Pie & Donut Chart Maker -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <div class="h-11 w-11 rounded-md bg-highlight-pink-soft/20 text-highlight-pink flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-2 group-hover:text-highlight-pink transition-colors">
+                  Pie &amp; Donut Chart Maker
+                </h3>
+                <p class="text-xs text-mute leading-relaxed mb-4">
+                  Construct proportional percentage circle graphs and donut charts. Calculates central sector angles (360° total) and percentage allocations automatically from raw data inputs.
+                </p>
+                <ul class="text-xs text-body space-y-1.5 mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-highlight-pink"></span>
+                    <span>Precise 360-degree sector angle geometry</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-highlight-pink"></span>
+                    <span>Toggle solid pie or modern donut ring</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-highlight-pink"></span>
+                    <span>Interactive slice percentages and legend</span>
+                  </li>
+                </ul>
+              </div>
+              <a 
+                href="/pie-chart-maker/" 
+                class="w-full py-2.5 px-4 rounded-sm bg-canvas border border-hairline hover:bg-canvas-soft-2 font-semibold text-xs text-ink text-center transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Open Pie Chart Maker</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <!-- Tool 5: Scatter Plot Maker -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <div class="h-11 w-11 rounded-md bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-2 group-hover:text-teal-500 transition-colors">
+                  Scatter Plot &amp; Correlation Maker
+                </h3>
+                <p class="text-xs text-mute leading-relaxed mb-4">
+                  Evaluate bivariate relationships between paired numerical variables. Automatically calculate Pearson's correlation coefficient (r), coefficient of determination (R²), and fit regression lines.
+                </p>
+                <ul class="text-xs text-body space-y-1.5 mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span>
+                    <span>Real-time Pearson r and R² calculation</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span>
+                    <span>Linear regression slope ($y=mx+b$)</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span>
+                    <span>CSV tabular import for hundreds of pairs</span>
+                  </li>
+                </ul>
+              </div>
+              <a 
+                href="/scatter-plot-maker/" 
+                class="w-full py-2.5 px-4 rounded-sm bg-canvas border border-hairline hover:bg-canvas-soft-2 font-semibold text-xs text-ink text-center transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Open Scatter Plot Maker</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <!-- Tool 6: Histogram Maker -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <div class="h-11 w-11 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-2 group-hover:text-amber-500 transition-colors">
+                  Histogram &amp; Frequency Distribution
+                </h3>
+                <p class="text-xs text-mute leading-relaxed mb-4">
+                  Group continuous numeric datasets into statistical bin intervals. Features automated bin-width algorithms (Sturges, Freedman-Diaconis), density histograms, and frequency polygon overlays.
+                </p>
+                <ul class="text-xs text-body space-y-1.5 mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                    <span>Automated binning algorithms</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                    <span>Continuous data frequency modeling</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                    <span>Mean, median &amp; standard deviation</span>
+                  </li>
+                </ul>
+              </div>
+              <a 
+                href="/histogram-maker/" 
+                class="w-full py-2.5 px-4 rounded-sm bg-canvas border border-hairline hover:bg-canvas-soft-2 font-semibold text-xs text-ink text-center transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Open Histogram Maker</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <!-- Tool 7: Area Chart & Volume Plotter -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <div class="h-11 w-11 rounded-md bg-warning/10 text-warning-deep flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-2 group-hover:text-warning-deep transition-colors">
+                  Area Chart &amp; Volume Plotter
+                </h3>
+                <p class="text-xs text-mute leading-relaxed mb-4">
+                  Display quantitative volume beneath continuous curves. Calculate total cumulative quantities and compute numerical definite integrals using the trapezoidal rule.
+                </p>
+                <ul class="text-xs text-body space-y-1.5 mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-warning-deep"></span>
+                    <span>Visualized cumulative progression</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-warning-deep"></span>
+                    <span>Trapezoidal definite integral solver</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-warning-deep"></span>
+                    <span>Semi-transparent gradient fills</span>
+                  </li>
+                </ul>
+              </div>
+              <a 
+                href="/area-chart-maker/" 
+                class="w-full py-2.5 px-4 rounded-sm bg-canvas border border-hairline hover:bg-canvas-soft-2 font-semibold text-xs text-ink text-center transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Open Area Chart Maker</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <!-- Tool 8: Printable Graph Paper PDF Generator -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <div class="h-11 w-11 rounded-md bg-link-blue-soft/20 text-link-blue flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-2 group-hover:text-link-blue transition-colors">
+                  Printable Graph Paper PDF Generator
+                </h3>
+                <p class="text-xs text-mute leading-relaxed mb-4">
+                  Generate millimeter-exact, high-resolution PDF graph paper ready for home or classroom printing. Choose from metric grids (1 mm, 5 mm, 10 mm), Cartesian planes, polar sheets, and dot grids.
+                </p>
+                <ul class="text-xs text-body space-y-1.5 mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-link-blue"></span>
+                    <span>A4 &amp; US Letter page layouts</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-link-blue"></span>
+                    <span>Custom grid line weights &amp; colors</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-link-blue"></span>
+                    <span>Instant vector PDF download</span>
+                  </li>
+                </ul>
+              </div>
+              <a 
+                href="/print-graph-paper/" 
+                class="w-full py-2.5 px-4 rounded-sm bg-canvas border border-hairline hover:bg-canvas-soft-2 font-semibold text-xs text-ink text-center transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Generate Printable Paper</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <!-- Tool 9: Engineering Graph Paper -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <div class="h-11 w-11 rounded-md bg-violet-soft/20 text-violet flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-2 group-hover:text-violet transition-colors">
+                  Engineering Graph Paper
+                </h3>
+                <p class="text-xs text-mute leading-relaxed mb-4">
+                  Specialized logarithmic and technical coordinate grids built for university STEM laboratories. Includes semi-logarithmic, log-log, isometric 3D drawing grids, and civil drafting rules.
+                </p>
+                <ul class="text-xs text-body space-y-1.5 mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-violet"></span>
+                    <span>1 to 5 decade logarithmic scales</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-violet"></span>
+                    <span>Isometric 30-degree 3D sketching grids</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-violet"></span>
+                    <span>Physics and circuit frequency analysis</span>
+                  </li>
+                </ul>
+              </div>
+              <a 
+                href="/engineering-graph-paper/" 
+                class="w-full py-2.5 px-4 rounded-sm bg-canvas border border-hairline hover:bg-canvas-soft-2 font-semibold text-xs text-ink text-center transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Open Engineering Paper</span>
+                <span>→</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- 3. HOW IT WORKS IN 3 STEPS -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <section class="py-20 sm:py-28 bg-canvas-soft border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-4 text-success">
+              <span>Simple Workflow</span>
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mb-4">
+              How to Create Professional Graphs in 3 Steps
+            </h2>
+            <p class="text-base text-mute leading-relaxed">
+              No complex software configurations, no bloated menus, and no forced logins. Get from raw data to an accurate chart in seconds.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Step 1 -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-8 shadow-xs flex flex-col items-start relative">
+              <div class="h-10 w-10 rounded-full bg-primary text-on-primary font-mono font-bold flex items-center justify-center text-sm mb-6">
+                1
+              </div>
+              <h3 class="text-lg font-bold text-ink mb-2">Select Your Graph Tool or Paper</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Choose the exact format matching your project: laboratory green graph paper, Cartesian XY quadrants, polar circles, or dedicated bar, line, and pie chart generators.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-8 shadow-xs flex flex-col items-start relative">
+              <div class="h-10 w-10 rounded-full bg-primary text-on-primary font-mono font-bold flex items-center justify-center text-sm mb-6">
+                2
+              </div>
+              <h3 class="text-lg font-bold text-ink mb-2">Input Coordinates or Equations</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Click anywhere on the paper to place magnetic snapped points, type mathematical formulas like <code>y = sin(x)</code>, enter tabular values, or upload a CSV file directly.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="rounded-lg border border-hairline bg-canvas p-6 sm:p-8 shadow-xs flex flex-col items-start relative">
+              <div class="h-10 w-10 rounded-full bg-primary text-on-primary font-mono font-bold flex items-center justify-center text-sm mb-6">
+                3
+              </div>
+              <h3 class="text-lg font-bold text-ink mb-2">Analyze, Calculate &amp; Export</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Review automated best-fit slope equations, integrate shaded areas under curves, and export high-resolution PNG images, vector SVG files, or printable PDF sheets.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="mt-12 text-center">
+            <a 
+              href="/plotter/" 
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary font-semibold text-xs hover:bg-primary/95 transition-colors shadow-xs"
+            >
+              <span>Get Started Now — It's Free</span>
+              <span>→</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- 4. CORE VALUE PILLARS (WHY GRAPH MAKER ONLINE?) -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <section class="py-20 sm:py-28 bg-canvas border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas-soft border border-hairline shadow-xs mb-4 text-primary">
+              <span>Why Choose Graph Maker Online?</span>
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mb-4">
+              Engineered for Speed, Privacy &amp; Mathematical Precision
+            </h2>
+            <p class="text-base text-mute leading-relaxed">
+              We built Graph Maker Online to eliminate the friction of desktop software licenses and privacy-invading cloud accounts. Here is why educators, researchers, and students rely on our platform daily:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Pillar 1 -->
+            <div class="p-6 rounded-md border border-hairline bg-canvas-soft/60 space-y-3">
+              <div class="h-9 w-9 rounded-sm bg-success/15 text-success flex items-center justify-center font-bold">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-sm text-ink">Client-Side Privacy</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Your experimental data, uploaded CSV tables, and drawn equations never leave your browser. Zero tracking of your mathematical models.
+              </p>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="p-6 rounded-md border border-hairline bg-canvas-soft/60 space-y-3">
+              <div class="h-9 w-9 rounded-sm bg-link-blue/15 text-link-blue flex items-center justify-center font-bold">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-sm text-ink">Laboratory Precision</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Grid dimensions remain strictly constant at 1 cm major boxes and 1 mm minor subdivisions, matching real-world lab paper standards.
+              </p>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="p-6 rounded-md border border-hairline bg-canvas-soft/60 space-y-3">
+              <div class="h-9 w-9 rounded-sm bg-violet/15 text-violet flex items-center justify-center font-bold">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-sm text-ink">Vector Quality Export</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Download lossless vector SVG files and 300+ DPI PNG graphics suitable for inclusion in academic theses, research papers, and lab reports.
+              </p>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="p-6 rounded-md border border-hairline bg-canvas-soft/60 space-y-3">
+              <div class="h-9 w-9 rounded-sm bg-highlight-pink/15 text-highlight-pink flex items-center justify-center font-bold">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-sm text-ink">Cross-Device Responsive</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Fully responsive layout with touch support, virtual math keyboard, desktop keyboard shortcuts, and seamless light/dark mode toggling.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- 5. LEARNING CENTER HIGHLIGHTS -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <section class="py-20 sm:py-28 bg-canvas-soft border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
+            <div>
+              <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-3 text-violet">
+                <span>Educational Library</span>
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+                Featured Graphing Guides &amp; Math Tutorials
+              </h2>
+            </div>
+            <a href="/learn/" class="text-xs font-semibold text-primary hover:underline flex items-center gap-1 shrink-0">
+              <span>View All 6 Learning Guides</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <a href="/learn/how-to-calculate-slope-and-regression/" class="rounded-md border border-hairline bg-canvas p-6 shadow-xs hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-violet font-semibold mb-2 block">Linear Regression</span>
+                <h3 class="text-base font-bold text-ink mb-2 group-hover:text-primary transition-colors">
+                  How to Calculate Slope and Linear Regression ($y = mx + b$)
+                </h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Understand the least-squares formula, rise-over-run calculation, and practical laboratory steps for fitting regression lines.
+                </p>
+              </div>
+              <span class="text-xs font-semibold text-primary mt-4 inline-flex items-center gap-1">Read Guide →</span>
+            </a>
+
+            <a href="/learn/choosing-the-right-graph/" class="rounded-md border border-hairline bg-canvas p-6 shadow-xs hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-link-blue font-semibold mb-2 block">Data Strategy</span>
+                <h3 class="text-base font-bold text-ink mb-2 group-hover:text-primary transition-colors">
+                  Choosing the Right Graph: Complete Decision Matrix
+                </h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Learn when to select bar charts vs histograms, scatter plots vs line graphs, and how data types dictate optimal visual representation.
+                </p>
+              </div>
+              <span class="text-xs font-semibold text-primary mt-4 inline-flex items-center gap-1">Read Guide →</span>
+            </a>
+
+            <a href="/learn/area-under-curve-explained/" class="rounded-md border border-hairline bg-canvas p-6 shadow-xs hover:border-hairline-strong transition-all flex flex-col justify-between group">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-highlight-pink font-semibold mb-2 block">Calculus &amp; Physics</span>
+                <h3 class="text-base font-bold text-ink mb-2 group-hover:text-primary transition-colors">
+                  Area Under the Curve Explained: Trapezoidal Rule Integration
+                </h3>
+                <p class="text-xs text-mute leading-relaxed">
+                  Explore numerical definite integration, work calculations from force-displacement graphs, and impulse from force-time curves.
+                </p>
+              </div>
+              <span class="text-xs font-semibold text-primary mt-4 inline-flex items-center gap-1">Read Guide →</span>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- 6. FREQUENTLY ASKED QUESTIONS (FAQ) -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <section class="py-20 sm:py-28 bg-canvas border-b border-hairline">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center mb-16">
+            <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas-soft border border-hairline shadow-xs mb-4 text-mute">
+              <span>Got Questions?</span>
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mb-4">
+              Frequently Asked Questions
+            </h2>
+            <p class="text-base text-mute leading-relaxed">
+              Find clear answers to common questions about Graph Maker Online's capabilities, data privacy, and mathematical accuracy.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            {faqs.map((faq) => (
+              <details class="group rounded-md border border-hairline bg-canvas p-5 transition-all">
+                <summary class="flex justify-between items-center text-sm sm:text-base font-semibold text-ink cursor-pointer list-none">
+                  <span>{faq.question}</span>
+                  <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180 shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <div class="mt-3 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-3 font-normal">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- 7. ABOUT THE PLATFORM & EDITORIAL STANDARDS (E-E-A-T) -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <section class="py-20 sm:py-24 bg-canvas-soft border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="rounded-lg border border-hairline bg-canvas p-8 sm:p-12 shadow-xs">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8 space-y-4">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-mute font-semibold">About GraphMakerOnline.com</span>
+                <h3 class="text-2xl font-bold text-ink tracking-tight">
+                  Our Mission: Making Mathematics &amp; Science Visualization Open to Everyone
+                </h3>
+                <p class="text-xs sm:text-sm text-body leading-relaxed">
+                  Graph Maker Online was founded to eliminate barriers to mathematical visualization. Traditional laboratory graphing often required physical graph paper pads that are easily damaged, or proprietary desktop software with restrictive paywalls and complex user interfaces.
+                </p>
+                <p class="text-xs sm:text-sm text-body leading-relaxed">
+                  We maintain rigorous mathematical standards: our regression models use unbiased least-squares algorithms, our integration tools apply standard composite trapezoidal formulas, and our grid coordinates adhere strictly to millimeter paper dimensions.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-4 text-xs font-semibold">
+                  <a href="/about/" class="text-primary hover:underline">Read More About Us →</a>
+                  <a href="/contact/" class="text-mute hover:text-ink">Contact Support &amp; Feedback →</a>
+                  <a href="/privacy-policy/" class="text-mute hover:text-ink">Privacy &amp; Cookie Policy →</a>
+                </div>
+              </div>
+
+              <div class="lg:col-span-4 p-5 rounded-md border border-hairline bg-canvas-soft text-center space-y-3">
+                <img src="/icon.png" alt="Graph Maker Online" class="h-12 w-12 mx-auto rounded-sm object-contain" />
+                <h4 class="font-bold text-xs uppercase tracking-wider text-ink">Have a Feature Request?</h4>
+                <p class="text-[11px] text-mute leading-relaxed">
+                  We actively review feedback from teachers, students, and lab researchers worldwide.
+                </p>
+                <a href="mailto:graphmakeronline@gmail.com" class="inline-block text-xs font-mono font-semibold text-link-blue hover:underline">
+                  graphmakeronline@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
-    <!-- Sidebar Drawer Backdrop (Mobile only) -->
-    <div 
-      id="sidebar-backdrop" 
-      class="fixed inset-0 z-30 bg-primary/30 backdrop-blur-xs hidden lg:hidden print:hidden"
-    ></div>
-
-    <!-- Shortcuts HUD Modal overlay -->
-    <ShortcutsModal />
+    <!-- Global Footer -->
+    <Footer />
   </div>
 
-  <!-- ═══════════════════════════════════════════════════════════ -->
-  <!-- SEO CONTENT SECTION — 600+ words, keyword-rich, below the tool -->
-  <!-- ═══════════════════════════════════════════════════════════ -->
-  <section id="seo-content" class="w-full bg-canvas-soft text-ink print:hidden">
-    <div class="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <!-- Inject Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(toolItemsJsonLd)} />
 
-      <!-- Hero Header Section -->
-      <div class="w-full text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-        <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-6 select-none text-ink">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-violet"></span>
-          </span>
-          <span>Product Guide &amp; Documentation</span>
-        </span>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink mb-6 leading-tight">
-          <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">Graph Maker Online</span> <span class="font-bold">— Your Free Interactive Graphing Toolkit &amp; Plotter</span>
-        </h1>
-        <p class="text-base sm:text-lg text-mute leading-relaxed max-w-3xl mx-auto">
-          Create, measure, plot, and print graphs instantly — no downloads, no signup, no cost. Explore our complete guide to coordinate plotting, math visualization, and printable grids.
-        </p>
-      </div>
+  <!-- Dynamic Word Switcher Script -->
+  <script>
+    const words = [
+      "Coordinate Plotter",
+      "Line Graph Maker",
+      "Function Sketcher",
+      "Bar Chart Generator",
+      "Scatter Plot Maker",
+      "Pie Chart Tool",
+      "Engineering Paper",
+      "Histogram Generator"
+    ];
+    let currentIndex = 0;
+    const rotatingEl = document.getElementById('hero-rotating-word');
 
-      <!-- Main Columns Grid -->
-      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        
-        <!-- Left Side: Table of Contents & Feature Chips (Sticky) -->
-        <div class="lg:col-span-4 lg:sticky lg:top-20 space-y-6">
-          
-          <!-- Table of Contents -->
-          <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
-            <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">On-Page Guide</h3>
-            <nav class="flex flex-col gap-3">
-              <a href="#what-is-gmo" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>What is GMO?</span>
-              </a>
-              <a href="#paper-styles" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>Graph Paper Styles</span>
-              </a>
-              <a href="#graph-plotter" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>Coordinate Plotter</span>
-              </a>
-              <a href="#function-plotter" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>Function Plotter</span>
-              </a>
-              <a href="#area-calculator" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>Area &amp; Integration</span>
-              </a>
-              <a href="#who-is-it-for" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>Who is it for?</span>
-              </a>
-              <a href="#print-graph-paper" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>Print Graph Paper</span>
-              </a>
-            </nav>
-          </div>
+    if (rotatingEl) {
+      let intervalId: any = null;
 
-          <!-- Feature Chips Card -->
-          <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
-            <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">Supported Features</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Green Paper</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Cartesian Grid</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Polar Vectors</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Logarithmic</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Definite Integral</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">CSV Coordinates</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Pencil &amp; Pen</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">PDF Export</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Live Stats HUD</span>
-            </div>
-          </div>
+      function switchWord() {
+        if (!rotatingEl) return;
+        // Step 1: Smoothly slide up and fade out
+        rotatingEl.style.transition = 'transform 260ms cubic-bezier(0.4, 0, 0.2, 1), opacity 240ms ease';
+        rotatingEl.style.transform = 'translateY(-40%)';
+        rotatingEl.style.opacity = '0';
 
-          <!-- Site Information Card (SEO & Navigation) -->
-          <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
-            <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">Information</h3>
-            <nav class="flex flex-col gap-3">
-              <a href="/about/" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>About Us</span>
-              </a>
-              <a href="/contact/" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>Contact Us</span>
-              </a>
-              <a href="/privacy/" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>Privacy Policy</span>
-              </a>
-              <a href="/terms/" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
-                <span>Terms & Conditions</span>
-              </a>
-            </nav>
-          </div>
+        setTimeout(() => {
+          // Step 2: Swap word and position below
+          currentIndex = (currentIndex + 1) % words.length;
+          rotatingEl.textContent = words[currentIndex];
+          rotatingEl.style.transition = 'none';
+          rotatingEl.style.transform = 'translateY(40%)';
+          rotatingEl.style.opacity = '0';
 
-        </div>
+          // Force reflow
+          void rotatingEl.offsetWidth;
 
-        <!-- Right Side: Content Cards -->
-        <div class="lg:col-span-8 space-y-6 w-full">
-          
-          <!-- Card 1: What is GMO? -->
-          <div id="what-is-gmo" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
-            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
-              <span class="h-5 w-1 bg-primary rounded-full"></span>
-              What is Graph Maker Online?
-            </h2>
-            <p class="text-body leading-relaxed text-sm sm:text-base">
-              <strong>Graph Maker Online</strong> is a free, browser-based <strong>online graph editor</strong> and <strong>online graph sketcher</strong> that lets you plot coordinates, draw mathematical functions, and create professional-quality graphs in seconds. Whether you need <strong>green graph paper</strong> for a homework assignment, <strong>engineering graph paper</strong> for technical work, or a <strong>Cartesian graph maker</strong> for data visualisation, this tool covers it all. No installation, no registration — simply open the page and start graphing.
-            </p>
-          </div>
+          // Step 3: Glide smoothly into place with spring easing
+          requestAnimationFrame(() => {
+            rotatingEl.style.transition = 'transform 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 340ms ease';
+            rotatingEl.style.transform = 'translateY(0)';
+            rotatingEl.style.opacity = '1';
+          });
+        }, 260);
+      }
 
-          <!-- Card 2: Graph Paper Types -->
-          <div id="paper-styles" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
-            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
-              <span class="h-5 w-1 bg-primary rounded-full"></span>
-              Choose from Multiple Online Graph Paper Styles
-            </h2>
-            <p class="text-body leading-relaxed text-sm sm:text-base">
-              Our <strong>online graph paper</strong> selection includes classic University-style <strong>green graph paper</strong> with fine gridlines, standard Cartesian coordinate grids, polar plot sheets for angular measurements, and logarithmic grids (log-log and semi-log) — also known as <strong>engineering graph paper</strong>. Each style features precise scale markings, snapping guides, and adjustable zoom so your plotted data always stays accurate. Need a hard copy? Every grid layout is fully exportable as <strong>printable graph paper</strong> — just click Print and you're done.
-            </p>
-          </div>
+      function startRotation() {
+        if (intervalId) return;
+        intervalId = setInterval(switchWord, 3600);
+      }
 
-          <!-- Card 3: Graph Plotter Features -->
-          <div id="graph-plotter" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
-            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
-              <span class="h-5 w-1 bg-primary rounded-full"></span>
-              Powerful Online Graph Plotter &amp; Coordinate Plotter
-            </h2>
-            <p class="text-body leading-relaxed text-sm sm:text-base mb-4">
-              At its core, this is an <strong>online graph plotter</strong> built for students, educators, and professionals. Plot individual points as an <strong>xy graph plotter</strong> by clicking directly on the grid or entering coordinates manually. Connect points to create a <strong>line graph maker</strong> workflow, draw spline curves through data, or load an entire dataset from a CSV file. The <strong>graph plotter with points</strong> supports real-time coordinate labels, magnetic snapping, and full undo/redo history so you never lose your work.
-            </p>
-            <p class="text-body leading-relaxed text-sm sm:text-base">
-              Looking to <strong>plot line graph online</strong>? Select the Line tool, click any two plotted points, and a crisp segment appears instantly — with distance and midpoint measurements available at the click of a button. You can also switch to the Polyline or Curve tool to build complex shapes and data connections.
-            </p>
-          </div>
-
-          <!-- Card 4: Function Plotter -->
-          <div id="function-plotter" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
-            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
-              <span class="h-5 w-1 bg-primary rounded-full"></span>
-              Function Graph Plotter — Visualise Any Equation
-            </h2>
-            <p class="text-body leading-relaxed text-sm sm:text-base">
-              Our built-in <strong>function graph plotter</strong> lets you type any mathematical expression and see it rendered on the coordinate plane immediately. Supports polynomials, trigonometric functions (sin, cos, tan), logarithms, exponentials, square roots, absolute values, and more. The expression parser handles common notations like <code>y = x^2 + 3x - 5</code>, <code>sin(2x)</code>, or <code>e^(-x)</code>. A virtual math keyboard is included for mobile users — making it the ideal <strong>online graph sketcher</strong> that works on any device.
-            </p>
-          </div>
-
-          <!-- Card 5: Area Calculator -->
-          <div id="area-calculator" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
-            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
-              <span class="h-5 w-1 bg-primary rounded-full"></span>
-              Area Under Curve Calculator &amp; Graph Statistics
-            </h2>
-            <p class="text-body leading-relaxed text-sm sm:text-base">
-              Beyond basic graphing, Graph Maker Online includes an <strong>area under curve calculator</strong> that uses numerical integration to compute the bounded area between your function curve and the x-axis. Simply define the start and end x-values, and the tool highlights the region and calculates the result. Paired with the live statistics dashboard — showing point count, coordinate ranges, averages, and linear regression coefficients — this <strong>free graph maker</strong> delivers analytical capability that rivals desktop software.
-            </p>
-          </div>
-
-          <!-- Card 6: Who is it for? -->
-          <div id="who-is-it-for" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
-            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
-              <span class="h-5 w-1 bg-primary rounded-full"></span>
-              Free Online Graph Plotter for Everyone
-            </h2>
-            <p class="text-body leading-relaxed text-sm sm:text-base mb-4">
-              Whether you are a student sketching parabolas, an engineer plotting sensor data on <strong>engineering graph paper</strong>, a teacher demonstrating transformations with a <strong>circle graph maker</strong>, or a data analyst building a <strong>bar graph maker</strong> workflow, Graph Maker Online is designed for you. It's a <strong>free online graph plotter</strong>, a <strong>graph sketch online</strong> tool, and a <strong>coordinate graph plotter</strong> — all rolled into one fast, beautiful, responsive web application. Works on desktops, tablets, and smartphones with full touch support, dark mode, and keyboard shortcuts.
-            </p>
-            <p class="text-body leading-relaxed text-sm sm:text-base">
-              Start using the best <strong>online graph maker</strong> today — <strong>graph maker free</strong>, forever. Plot your data, draw your functions, export your graphs, and bring your ideas to life on a precision coordinate grid and graphing canvas.
-            </p>
-          </div>
-
-          <!-- Card 7: Print Graph Paper Generator -->
-          <div id="print-graph-paper" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
-            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
-              <span class="h-5 w-1 bg-primary rounded-full"></span>
-              Print Graph Paper — Free Online Graph Paper Generator
-            </h2>
-            <p class="text-body leading-relaxed text-sm sm:text-base mb-4">
-              Need physical graph paper? Our dedicated <a href="/print-graph-paper/" class="text-link-blue font-semibold hover:underline">Print Graph Paper</a> tool is a <strong>free online graph paper generator</strong> that lets you create and <strong>print graph paper free</strong> in any size. Generate <strong>customizable online graph paper</strong> with precise grid spacing — from <strong>print graph paper 1/4 inch</strong> for US math classes to <strong>print graph paper 1cm</strong> for metric curricula, and <strong>large print graph paper</strong> for accessibility. Choose from A4, Letter, A3, Legal, Tabloid, or define custom dimensions.
-            </p>
-            <p class="text-body leading-relaxed text-sm sm:text-base mb-4">
-              The <strong>custom grid paper generator</strong> supports 11 template types including square grids, green engineering sheets, Cartesian XY coordinate grids, <strong>polar chart generator</strong> layouts, <strong>logarithmic scale graph paper</strong> (semi-log and log-log), isometric grids for 3D sketching, dot grids, hexagonal tiling, and more. Every template is perfect <strong>graph paper for homework</strong>, technical drafting, or creative projects.
-            </p>
-            <p class="text-body leading-relaxed text-sm sm:text-base">
-              <strong>Download graph paper PDF</strong>, SVG, or PNG with one click. All exports render at <strong>print graph paper 100 percent scale</strong> — a 5 mm grid prints as exactly 5 mm on paper. Use the built-in <strong>online graph paper drawing</strong> tools to annotate your sheets before printing. The <strong>standard graph paper size 8.5 x 11</strong> is just one preset away. <a href="/print-graph-paper/" class="text-link-blue font-semibold hover:underline">Try the free graph paper generator now →</a>
-            </p>
-          </div>
-
-          <!-- Card 8: Dedicated Online Chart Makers & Educational Knowledge Hub -->
-          <div id="chart-makers-hub" class="scroll-mt-24 p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs w-full">
-            <h2 class="text-xl sm:text-2xl font-bold text-ink mb-4 flex items-center gap-2">
-              <span class="h-5 w-1 bg-violet rounded-full"></span>
-              Specialized Online Chart Makers &amp; Statistical Tools
-            </h2>
-            <p class="text-body leading-relaxed text-sm sm:text-base mb-6">
-              Looking for specialized statistical visualizations? In addition to our freehand coordinate plotter, explore our dedicated chart generators built for categorical data, frequency distributions, and regression analyses:
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              <a href="/pie-chart-maker/" class="p-4 rounded border border-hairline bg-canvas-soft hover:border-hairline-strong transition-all block group">
-                <h3 class="text-xs font-bold text-ink group-hover:text-violet transition-colors mb-1">Pie &amp; Donut Chart Maker →</h3>
-                <p class="text-[11px] text-mute leading-relaxed">Calculate percentages, customize radial sector angles, and design donut rings.</p>
-              </a>
-              <a href="/bar-graph-maker/" class="p-4 rounded border border-hairline bg-canvas-soft hover:border-hairline-strong transition-all block group">
-                <h3 class="text-xs font-bold text-ink group-hover:text-link-blue transition-colors mb-1">Bar &amp; Column Chart Maker →</h3>
-                <p class="text-[11px] text-mute leading-relaxed">Build vertical column charts, horizontal rankings, and category comparisons.</p>
-              </a>
-              <a href="/scatter-plot-maker/" class="p-4 rounded border border-hairline bg-canvas-soft hover:border-hairline-strong transition-all block group">
-                <h3 class="text-xs font-bold text-ink group-hover:text-highlight-pink transition-colors mb-1">Scatter Plot &amp; Linear Regression →</h3>
-                <p class="text-[11px] text-mute leading-relaxed">Plot bivariate XY coordinates, Pearson r correlations, and best-fit trend lines.</p>
-              </a>
-              <a href="/histogram-maker/" class="p-4 rounded border border-hairline bg-canvas-soft hover:border-hairline-strong transition-all block group">
-                <h3 class="text-xs font-bold text-ink group-hover:text-cyan-deep transition-colors mb-1">Histogram &amp; Frequency Bins →</h3>
-                <p class="text-[11px] text-mute leading-relaxed">Group raw numbers into intervals with Sturges' rule and summary statistics.</p>
-              </a>
-              <a href="/line-graph-maker/" class="p-4 rounded border border-hairline bg-canvas-soft hover:border-hairline-strong transition-all block group">
-                <h3 class="text-xs font-bold text-ink group-hover:text-violet transition-colors mb-1">Line Graph &amp; Trend Plotter →</h3>
-                <p class="text-[11px] text-mute leading-relaxed">Track time series metrics, calculate rates of change, and smooth splines.</p>
-              </a>
-              <a href="/area-chart-maker/" class="p-4 rounded border practical bg-canvas-soft hover:border-hairline-strong transition-all block group">
-                <h3 class="text-xs font-bold text-ink group-hover:text-warning-deep transition-colors mb-1">Area Chart &amp; Volume Plotter →</h3>
-                <p class="text-[11px] text-mute leading-relaxed">Visualize cumulative volumes and calculate definite numerical integrals.</p>
-              </a>
-            </div>
-            <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft flex items-center justify-between gap-4">
-              <div>
-                <h4 class="text-xs font-bold text-ink mb-0.5">Explore our Educational Knowledge Hub</h4>
-                <p class="text-[11px] text-mute">Read in-depth mathematical guides, proofs, and visualization frameworks.</p>
-              </div>
-              <a href="/learn/" class="px-3.5 py-1.5 bg-canvas border border-hairline text-ink hover:bg-canvas-soft-2 text-xs font-semibold rounded shrink-0 transition-colors">
-                View All Guides →
-              </a>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- FAQ Section -->
-      <div class="mt-24 border-t border-hairline pt-16 w-full">
-        <h2 class="text-2xl sm:text-3xl font-bold text-ink mb-10 text-center">Frequently Asked Questions</h2>
-        <div class="w-full max-w-3xl mx-auto space-y-4">
-          
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>What is the best free graph maker?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              Graph Maker Online is widely recognized as one of the best free graph maker tools available. It offers a complete suite of graphing instruments without any registration, downloads, or paywalls. You can plot coordinates, visualize complex functions, calculate regression lines, and export printable graph paper entirely for free.
-            </div>
-          </details>
-
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>Where can I find a good graph maker?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              You can find a premium, browser-based online graph maker right here at graphmakeronline.com. It works on any device (desktop, tablet, mobile) and supports multiple grid styles such as Cartesian coordinate grids, green graph paper, polar sheets, and engineering log-log templates.
-            </div>
-          </details>
-
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>What are the best data graph maker tools?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              The best data graph maker tools allow you to import xy coordinates, draw regressions, and edit layouts easily. While expensive desktop packages exist, Graph Maker Online serves as an excellent free online graph editor that lets you plot data manually, upload CSV files, and compute real-time statistics in one place.
-            </div>
-          </details>
-
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>How to make a graph with AI?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              To make a graph with AI, you can generate coordinate pairs or function equations using large language models and then paste them into a graphing tool. Graph Maker Online features a mathematical function graph plotter and coordinate input board that lets you instantly render any AI-generated mathematical model or CSV table.
-            </div>
-          </details>
-
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>How to find domain and range of a graph?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              To find the domain and range, analyze the set of all input x-values (domain) and output y-values (range) for which the graph is defined. Our built-in graph statistics and calculator panel automatically display the minimum and maximum X and Y ranges for all your plotted coordinate points.
-            </div>
-          </details>
-
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>How to use a graph online?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              Using an online graph plotter is simple. Select your preferred grid type (like green graph paper or Cartesian plane), choose a tool (such as Point Plotter, Pencil, or Pen), and click on the canvas to draw. You can also type equations in the function graph plotter input box to render curves automatically.
-            </div>
-          </details>
-
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>How to make a graph in Google?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              You can make a graph in Google Sheets by selecting your data table and clicking "Insert Chart". For a faster, no-setup alternative that requires no spreadsheet formatting, you can use Graph Maker Online to plot xy coordinates directly on a coordinate graph plotter canvas.
-            </div>
-          </details>
-
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>Can I make university like graph online?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              Yes! Our online graph paper selector includes the signature university-style green graph paper with fine grids, as well as logarithmic engineering graph paper (semi-log and log-log) widely used in academic laboratories and technical coursework.
-            </div>
-          </details>
-
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>Can I make graph without paper online?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              Absolutely. With Graph Maker Online, you can plot coordinates, sketch shapes, and calculate mathematical curves completely paper-free. Once your design is complete, you can download a digital PNG image or export it as a clean PDF layout.
-            </div>
-          </details>
-
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>Can I sketch graph online?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              Yes, you can use our interactive freehand Pencil and Pen instruments to sketch curves, label regions, or draw annotations directly on the graphing canvas, making it a highly flexible online graph sketcher.
-            </div>
-          </details>
-
-          <details class="group w-full rounded-md border border-hairline bg-canvas transition-all duration-200">
-            <summary class="flex justify-between items-center p-5 text-sm sm:text-base font-medium text-ink cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
-              <span>How to edit graph online?</span>
-              <svg class="h-4 w-4 text-mute transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <div class="px-5 pb-5 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-4 bg-canvas-soft/10">
-              To edit a graph online, simply use the interactive Control Panel to add new coordinate points, delete existing nodes from the data table, adjust line thickness and point size, or type in a new equation to update the plot in real time.
-            </div>
-          </details>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Premium Footer -->
-  <Footer />
-
-  <!-- JSON-LD: FAQPage Structured Data -->
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is the best free graph maker?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Graph Maker Online is widely recognized as one of the best free graph maker tools available. It offers a complete suite of graphing instruments without any registration, downloads, or paywalls. You can plot coordinates, visualize complex functions, calculate regression lines, and export printable graph paper entirely for free."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Where can I find a good graph maker?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You can find a premium, browser-based online graph maker right here at graphmakeronline.com. It works on any device (desktop, tablet, mobile) and supports multiple grid styles such as Cartesian coordinate grids, green graph paper, polar sheets, and engineering log-log templates."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What are the best data graph maker tools?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The best data graph maker tools allow you to import xy coordinates, draw regressions, and edit layouts easily. While expensive desktop packages exist, Graph Maker Online serves as an excellent free online graph editor that lets you plot data manually, upload CSV files, and compute real-time statistics in one place."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How to make a graph with AI?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "To make a graph with AI, you can generate coordinate pairs or function equations using large language models and then paste them into a graphing tool. Graph Maker Online features a mathematical function graph plotter and coordinate input board that lets you instantly render any AI-generated mathematical model or CSV table."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How to find domain and range of a graph?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "To find the domain and range, analyze the set of all input x-values (domain) and output y-values (range) for which the graph is defined. Our built-in graph statistics and calculator panel automatically display the minimum and maximum X and Y ranges for all your plotted coordinate points."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How to use a graph online?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Using an online graph plotter is simple. Select your preferred grid type (like green graph paper or Cartesian plane), choose a tool (such as Point Plotter, Pencil, or Pen), and click on the canvas to draw. You can also type equations in the function graph plotter input box to render curves automatically."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How to make a graph in Google?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You can make a graph in Google Sheets by selecting your data table and clicking 'Insert Chart'. For a faster, no-setup alternative that requires no spreadsheet formatting, you can use Graph Maker Online to plot xy coordinates directly on a coordinate graph plotter canvas."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I make university like graph online?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! Our online graph paper selector includes the signature university-style green graph paper with fine grids, as well as logarithmic engineering graph paper (semi-log and log-log) widely used in academic laboratories and technical coursework."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I make graph without paper online?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Absolutely. With Graph Maker Online, you can plot coordinates, sketch shapes, and calculate mathematical curves completely paper-free. Once your design is complete, you can download a digital PNG image or export it as a clean PDF layout."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I sketch graph online?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, you can use our interactive freehand Pencil and Pen instruments to sketch curves, label regions, or draw annotations directly on the graphing canvas, making it a highly flexible online graph sketcher."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How to edit graph online?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "To edit a graph online, simply use the interactive Control Panel to add new coordinate points, delete existing nodes from the data table, adjust line thickness and point size, or type in a new equation to update the plot in real time."
+      function stopRotation() {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
         }
       }
-    ]
-  })} />
+
+      startRotation();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopRotation();
+        } else {
+          startRotation();
+        }
+      });
+    }
+  </script>
 </Layout>
-
-<script>
-  // Mobile Sidebar Drawer Controller
-  const mobileToggle = document.getElementById('mobile-sidebar-toggle-btn');
-  const closeSidebarBtn = document.getElementById('close-sidebar-btn');
-  const controlPanel = document.getElementById('control-panel');
-  const sidebarBackdrop = document.getElementById('sidebar-backdrop');
-
-  function openSidebar() {
-    controlPanel?.classList.remove('-translate-x-full');
-    sidebarBackdrop?.classList.remove('hidden');
-    sidebarBackdrop?.classList.add('block');
-  }
-
-  function closeSidebar() {
-    controlPanel?.classList.add('-translate-x-full');
-    sidebarBackdrop?.classList.add('hidden');
-    sidebarBackdrop?.classList.remove('block');
-  }
-
-  mobileToggle?.addEventListener('click', openSidebar);
-  
-  // Bind close buttons after DOM rendering
-  document.addEventListener('DOMContentLoaded', () => {
-    const closeBtn = document.getElementById('close-sidebar-btn');
-    closeBtn?.addEventListener('click', closeSidebar);
-  });
-  
-  closeSidebarBtn?.addEventListener('click', closeSidebar);
-  sidebarBackdrop?.addEventListener('click', closeSidebar);
-
-  // Close sidebar on tool selection or grid selection on mobile
-  window.addEventListener('gmo-trigger-tool-selection', () => {
-    if (window.innerWidth < 1024) {
-      closeSidebar();
-    }
-  });
-
-  window.addEventListener('gmo-select-grid', () => {
-    if (window.innerWidth < 1024) {
-      closeSidebar();
-    }
-  });
-</script>
-
-<style>
-  /* App wrapper fills the viewport */
-  #app-wrapper {
-    min-height: 100vh;
-  }
-
-  /* Ensure page fits viewport perfectly */
-  main {
-    height: calc(100vh - 56px); /* 56px matches the h-14 Header height */
-  }
-
-  /* SEO Content Section styles */
-  #seo-content {
-    border-top: 1px solid var(--color-hairline, #e5e7eb);
-  }
-
-  #seo-content code {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.85em;
-    background: var(--color-canvas-soft, #f5f5f5);
-    padding: 0.15em 0.4em;
-    border-radius: 4px;
-    border: 1px solid var(--color-hairline, #e5e7eb);
-  }
-
-  #seo-content strong {
-    color: var(--color-ink, #111);
-    font-weight: 600;
-  }
-
-  #seo-content dt {
-    font-size: 0.95rem;
-  }
-
-  #seo-content dd {
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-  
-  @media print {
-    main {
-      height: auto;
-      overflow: visible;
-      flex-direction: column;
-    }
-    #seo-content {
-      display: none;
-    }
-  }
-</style>
