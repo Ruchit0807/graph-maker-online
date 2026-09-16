@@ -49,7 +49,7 @@
       <button 
         id="canvas-lock-btn" 
         class="h-7 w-7 sm:w-auto sm:px-2 flex items-center justify-center rounded-xs text-ink hover:bg-canvas-soft-2 text-[10px] font-mono tracking-tight transition-colors gap-1 border border-hairline/40 bg-canvas/30 cursor-pointer"
-        title="Lock View (Prevent Pan & Zoom)"
+        title="Lock View (Prevent Pan & Zoom) [L]"
       >
         <svg id="lock-icon-unlocked" class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
@@ -58,6 +58,20 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
         <span id="canvas-lock-status-txt" class="hidden sm:inline">Lock</span>
+      </button>
+
+      <div class="h-4 w-px bg-hairline mx-1"></div>
+
+      <!-- Move / Pan Canvas Button -->
+      <button 
+        id="canvas-move-btn" 
+        class="h-7 w-7 sm:w-auto sm:px-2 flex items-center justify-center rounded-xs text-ink hover:bg-canvas-soft-2 text-[10px] font-mono tracking-tight transition-colors gap-1 border border-hairline/40 bg-canvas/30 cursor-pointer"
+        title="Move & Pan Viewport (Click & Hold to Drag) [M]"
+      >
+        <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
+        </svg>
+        <span id="canvas-move-status-txt" class="hidden sm:inline">Move</span>
       </button>
 
       <div class="h-4 w-px bg-hairline mx-1"></div>
@@ -256,12 +270,16 @@
   const canvasSidebarToggleBtn = document.getElementById('mobile-sidebar-toggle-btn');
   const canvasSidebarStatusTxt = document.getElementById('canvas-sidebar-status-txt');
 
+  const canvasMoveBtn = document.getElementById('canvas-move-btn') as HTMLButtonElement;
+  const canvasMoveStatusTxt = document.getElementById('canvas-move-status-txt');
+
   // Application State
   const isDarkInitial = document.documentElement.classList.contains('dark');
   let state = {
     gridType: isDarkInitial ? 'cartesian' : 'green',     // green, cartesian, polar, semilog, loglog, blank
-    tool: 'point',          // pencil, pen, eraser, point, line, polyline, curve, area, distance, midpoint, angle
+    tool: 'point',          // move, point, pencil, pen, eraser, line, polyline, curve, area, distance, midpoint, angle
     snap: true,
+    clickHoldToMove: true,  // click and hold/drag to move across plotter
     scaleType: '1',         // 1, 2, 5, 10, custom
     customScale: 1.0,
     scaleX: 1.0,            // independent X axis scale (value per 1 cm box)
@@ -299,10 +317,60 @@
   // Active inputs
   let isDrawing = false;
   let isPanning = false;
+  let isSpacePressed = false;
   let lastMouseX = 0;
   let lastMouseY = 0;
   let strokeBuffer: Array<{ x: number; y: number }> = [];
   let strokeLastTime = 0;
+
+  // Click & hold tracking for drag-to-pan in point/geometry modes
+  let mouseDownX = 0;
+  let mouseDownY = 0;
+  let mouseDownTime = 0;
+  let isPotentialPan = false;
+  let hasMovedThreshold = false;
+  let pendingAction: (() => void) | null = null;
+  let previousToolBeforeMove = 'point';
+
+  // Dynamic canvas cursor helper
+  function updateCursor() {
+    if (isPanning) {
+      canvas.style.cursor = 'grabbing';
+    } else if (state.tool === 'move' || isSpacePressed) {
+      canvas.style.cursor = 'grab';
+    } else {
+      canvas.style.cursor = 'crosshair';
+    }
+  }
+
+  // Update Move button UI in canvas top toolbar
+  function updateMoveButtonUI() {
+    if (state.tool === 'move') {
+      canvasMoveBtn?.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+      canvasMoveBtn?.classList.remove('bg-canvas/30', 'text-ink');
+      canvasMoveBtn?.querySelector('svg')?.classList.remove('text-mute');
+      canvasMoveBtn?.querySelector('svg')?.classList.add('text-on-primary');
+      if (canvasMoveStatusTxt) canvasMoveStatusTxt.textContent = 'Moving';
+      canvasMoveBtn?.setAttribute('title', 'Move Mode Active (Click to switch back) [M]');
+    } else {
+      canvasMoveBtn?.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+      canvasMoveBtn?.classList.add('bg-canvas/30', 'text-ink');
+      canvasMoveBtn?.querySelector('svg')?.classList.remove('text-on-primary');
+      canvasMoveBtn?.querySelector('svg')?.classList.add('text-mute');
+      if (canvasMoveStatusTxt) canvasMoveStatusTxt.textContent = 'Move';
+      canvasMoveBtn?.setAttribute('title', 'Move & Pan Viewport (Click & Hold to Drag) [M]');
+    }
+  }
+
+  canvasMoveBtn?.addEventListener('click', () => {
+    if (state.tool === 'move') {
+      const nextTool = previousToolBeforeMove || 'point';
+      window.dispatchEvent(new CustomEvent('gmo-trigger-tool-selection', { detail: { tool: nextTool } }));
+    } else {
+      previousToolBeforeMove = state.tool;
+      window.dispatchEvent(new CustomEvent('gmo-trigger-tool-selection', { detail: { tool: 'move' } }));
+    }
+  });
 
   // Touch specific state variables for gestures & mobile support
   let lastTouchDist = 0;
@@ -834,7 +902,7 @@
 
     // Draw magnetic target snap ring (CAD style)
     if (activeMagneticTarget && !isPanning && !isDrawing && 
-        state.tool !== 'pencil' && state.tool !== 'pen' && state.tool !== 'eraser') {
+        state.tool !== 'pencil' && state.tool !== 'pen' && state.tool !== 'eraser' && state.tool !== 'move') {
       
       const snapX = activeMagneticTarget.x;
       const snapY = activeMagneticTarget.y;
@@ -1590,19 +1658,27 @@
   // --- MOUSE & INPUT HANDLERS ---
 
   canvas.addEventListener('mousedown', (e) => {
-    // Left click draws or plots, middle click pans
-    if (e.button === 1 || e.shiftKey) {
-      if (state.isLocked) {
-        return; // Locked: do not pan
-      }
+    if (state.isLocked) return;
+
+    // Middle click, Shift+left click, or Spacebar+left click pans immediately
+    if (e.button === 1 || e.shiftKey || isSpacePressed) {
       isPanning = true;
       lastMouseX = e.clientX;
       lastMouseY = e.clientY;
-      canvas.style.cursor = 'grabbing';
+      updateCursor();
       return;
     }
 
     if (e.button !== 0) return; // Only respond to left clicks
+
+    // Dedicated Move Tool: immediate pan on left click drag
+    if (state.tool === 'move') {
+      isPanning = true;
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      updateCursor();
+      return;
+    }
 
     const rect = canvas.getBoundingClientRect();
     const sx = e.clientX - rect.left;
@@ -1622,29 +1698,73 @@
       // Pen/pencil starting point snaps to intersection if magnetic pull is active
       strokeBuffer = [{ x: targetSx, y: targetSy }];
       strokeLastTime = Date.now();
-    } else if (state.tool === 'point') {
-      // Create a named point
-      saveHistory();
-      const pointName = pointAlphabet[pointCounter % 26] + (pointCounter >= 26 ? Math.floor(pointCounter / 26) : '');
-      points.push({
-        id: crypto.randomUUID(),
-        name: pointName,
-        x: targetX,
-        y: targetY,
-        color: state.drawColor
-      });
-      pointCounter++;
-      notifySidebarUpdates();
-      draw();
-    } else if (state.tool === 'eraser') {
+      return;
+    }
+
+    if (state.tool === 'eraser') {
       // Erase points or drawings clicked near
       saveHistory();
       eraseAtPosition(sx, sy);
+      return;
+    }
+
+    // Point or Geometric tools:
+    // If clickHoldToMove is enabled, defer point placement until mouseup to check if user drags to pan
+    if (state.clickHoldToMove) {
+      isPotentialPan = true;
+      hasMovedThreshold = false;
+      mouseDownX = e.clientX;
+      mouseDownY = e.clientY;
+      mouseDownTime = Date.now();
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+
+      if (state.tool === 'point') {
+        pendingAction = () => {
+          saveHistory();
+          const pointName = pointAlphabet[pointCounter % 26] + (pointCounter >= 26 ? Math.floor(pointCounter / 26) : '');
+          points.push({
+            id: crypto.randomUUID(),
+            name: pointName,
+            x: targetX,
+            y: targetY,
+            color: state.drawColor
+          });
+          pointCounter++;
+          notifySidebarUpdates();
+          draw();
+        };
+      } else {
+        // Geometric tools
+        const clickedPt = findPointNear(targetSx, targetSy);
+        if (clickedPt) {
+          pendingAction = () => {
+            handlePointSelectionForTools(clickedPt.id);
+          };
+        } else {
+          pendingAction = null;
+        }
+      }
     } else {
-      // Interactive geometry tools (require point selections)
-      const clickedPt = findPointNear(targetSx, targetSy);
-      if (clickedPt) {
-        handlePointSelectionForTools(clickedPt.id);
+      // Standard immediate placement if clickHoldToMove is disabled
+      if (state.tool === 'point') {
+        saveHistory();
+        const pointName = pointAlphabet[pointCounter % 26] + (pointCounter >= 26 ? Math.floor(pointCounter / 26) : '');
+        points.push({
+          id: crypto.randomUUID(),
+          name: pointName,
+          x: targetX,
+          y: targetY,
+          color: state.drawColor
+        });
+        pointCounter++;
+        notifySidebarUpdates();
+        draw();
+      } else {
+        const clickedPt = findPointNear(targetSx, targetSy);
+        if (clickedPt) {
+          handlePointSelectionForTools(clickedPt.id);
+        }
       }
     }
   });
@@ -1721,10 +1841,24 @@
                        (prevMagTarget !== null && activeMagneticTarget !== null && 
                         (prevMagTarget.x !== activeMagneticTarget.x || prevMagTarget.y !== activeMagneticTarget.y));
 
+    // If potential pan is active (click & hold to move), detect drag threshold
+    if (isPotentialPan && !isPanning && (e.buttons === 1)) {
+      const dist = Math.hypot(e.clientX - mouseDownX, e.clientY - mouseDownY);
+      if (dist > 4 || (Date.now() - mouseDownTime > 180)) {
+        hasMovedThreshold = true;
+        isPanning = true;
+        isPotentialPan = false;
+        pendingAction = null;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        updateCursor();
+      }
+    }
+
     if (isPanning) {
       if (state.isLocked) {
         isPanning = false;
-        canvas.style.cursor = '';
+        updateCursor();
         return;
       }
       const dx = e.clientX - lastMouseX;
@@ -1747,7 +1881,7 @@
     } else if (e.buttons === 1 && state.tool === 'eraser') {
       // Dragging eraser
       eraseAtPosition(sx, sy);
-    } else if (magChanged) {
+    } else if (magChanged && state.tool !== 'move') {
       // Trigger canvas redrawing to display the new snap CAD ring indicator
       draw();
     }
@@ -1763,7 +1897,16 @@
   window.addEventListener('mouseup', () => {
     if (isPanning) {
       isPanning = false;
-      canvas.style.cursor = '';
+      updateCursor();
+    }
+
+    if (isPotentialPan) {
+      isPotentialPan = false;
+      if (!hasMovedThreshold && pendingAction) {
+        pendingAction();
+      }
+      pendingAction = null;
+      updateCursor();
     }
 
     if (isDrawing) {
@@ -1802,7 +1945,19 @@
       // Update magnetic target immediately at the touch start position (using touch snap radius)
       updateMagneticTarget(sx, sy, true);
 
-      // If the tool is pencil, pen, or eraser, we want to start drawing/erasing immediately!
+      // Dedicated Move Tool on touch: start panning immediately!
+      if (state.tool === 'move') {
+        if (!state.isLocked) {
+          isPanning = true;
+          lastMouseX = touch.clientX;
+          lastMouseY = touch.clientY;
+          updateCursor();
+        }
+        e.preventDefault();
+        return;
+      }
+
+      // If the tool is pencil, pen, or eraser, start drawing/erasing immediately!
       if (state.tool === 'pencil' || state.tool === 'pen' || state.tool === 'eraser') {
         touchCanceled = true; // Skip tap detection for drawing tools
         const mouseEvent = new MouseEvent('mousedown', {
@@ -1811,6 +1966,9 @@
           button: 0
         });
         canvas.dispatchEvent(mouseEvent);
+      } else if (state.clickHoldToMove) {
+        lastMouseX = touch.clientX;
+        lastMouseY = touch.clientY;
       }
       
       if (state.tool !== 'none') {
@@ -1846,8 +2004,41 @@
       // Update magnetic target
       updateMagneticTarget(sx, sy, true);
 
-      // If they move too far, cancel the tap/point placement (unless it's drawing)
       const dist = Math.hypot(touch.clientX - touchStartX, touch.clientY - touchStartY);
+
+      // In Move mode on touch: pan canvas directly
+      if (state.tool === 'move' && isPanning) {
+        if (!state.isLocked) {
+          const dx = touch.clientX - lastMouseX;
+          const dy = touch.clientY - lastMouseY;
+          state.offsetX += dx;
+          state.offsetY += dy;
+          lastMouseX = touch.clientX;
+          lastMouseY = touch.clientY;
+          draw();
+        }
+        e.preventDefault();
+        return;
+      }
+
+      // If clickHoldToMove is active and single touch drags > 8px in point/geometric mode:
+      if (state.clickHoldToMove && dist > 8 && state.tool !== 'pencil' && state.tool !== 'pen' && state.tool !== 'eraser') {
+        touchCanceled = true; // Prevents placing point on tap release
+        if (!state.isLocked) {
+          isPanning = true;
+          const dx = touch.clientX - lastMouseX;
+          const dy = touch.clientY - lastMouseY;
+          state.offsetX += dx;
+          state.offsetY += dy;
+          lastMouseX = touch.clientX;
+          lastMouseY = touch.clientY;
+          draw();
+        }
+        e.preventDefault();
+        return;
+      }
+
+      // If they move too far, cancel the tap/point placement (unless it's drawing)
       if (dist > 10) {
         if (state.tool !== 'pencil' && state.tool !== 'pen' && state.tool !== 'eraser') {
           touchCanceled = true;
@@ -1907,7 +2098,7 @@
   }, { passive: false });
 
   canvas.addEventListener('touchend', (e) => {
-    if (e.touches.length === 0 && !touchCanceled) {
+    if (e.touches.length === 0 && !touchCanceled && state.tool !== 'move') {
       // Verify it was a short tap
       const duration = Date.now() - touchStartTime;
       if (duration < 400) {
@@ -1930,6 +2121,7 @@
       canvas.dispatchEvent(mouseEvent);
     }
     isPanning = false;
+    updateCursor();
   });
 
   // Zooming via Scroll Wheel
@@ -2143,12 +2335,16 @@
 
   // Listen to tool change
   window.addEventListener('gmo-select-tool', (e: any) => {
+    if (state.tool !== 'move') {
+      previousToolBeforeMove = state.tool;
+    }
     state.tool = e.detail.tool;
     selectedPointIdsForTools = [];
     areaSelectionPhase = 0;
     
     // Update bottom status bar labels
     const toolNames: Record<string, string> = {
+      move: 'Move / Pan Canvas',
       pencil: 'Pencil', pen: 'Pen', eraser: 'Eraser',
       point: 'Point Plotter', line: 'Straight Line Connector',
       polyline: 'Polyline Connector', curve: 'Smooth Curve Spline',
@@ -2157,15 +2353,18 @@
     };
     toolLabel.textContent = `Tool: ${toolNames[state.tool] || state.tool}`;
     updateTipLabel();
+    updateMoveButtonUI();
+    updateCursor();
     draw();
   });
 
   function updateTipLabel() {
     const tips: Record<string, string> = {
+      move: 'Click and hold anywhere to drag and move across the graph sheet. Use mouse wheel to zoom.',
       pencil: 'Drag mouse or touch screen to draw natural handwriting-style pencil sketches.',
       pen: 'Drag mouse or touch screen to draw smooth lines.',
       eraser: 'Drag over drawings or click near plotted points to erase them.',
-      point: 'Click anywhere on the paper to place a named point. (Grid snap applies if active)',
+      point: 'Click anywhere on the paper to place a named point. (Click & hold to pan if enabled)',
       line: 'Select two points in sequence to connect them with a straight line.',
       polyline: 'Click consecutive points to chain them with segment lines.',
       curve: 'Select three or more points in sequence to generate a smooth Catmull-Rom spline.',
@@ -2176,6 +2375,11 @@
     };
     tipLabel.textContent = tips[state.tool] || '';
   }
+
+  // Listen to Click & Hold to Move toggle
+  window.addEventListener('gmo-toggle-click-hold-move', (e: any) => {
+    state.clickHoldToMove = Boolean(e.detail.enabled);
+  });
 
   // Listen to draw color changes
   window.addEventListener('gmo-change-draw-color', (e: any) => {
@@ -2578,6 +2782,13 @@
       return;
     }
 
+    // Hold Spacebar to temporarily enter Pan / Move mode
+    if (e.code === 'Space' && !isSpacePressed) {
+      e.preventDefault();
+      isSpacePressed = true;
+      updateCursor();
+    }
+
     if (e.ctrlKey && e.key.toLowerCase() === 'z') {
       e.preventDefault();
       undo();
@@ -2589,7 +2800,9 @@
 
     // Single keys
     const key = e.key.toLowerCase();
-    if (key === 'p') {
+    if (key === 'm' || key === 'h') {
+      window.dispatchEvent(new CustomEvent('gmo-trigger-tool-selection', { detail: { tool: 'move' } }));
+    } else if (key === 'p') {
       window.dispatchEvent(new CustomEvent('gmo-trigger-tool-selection', { detail: { tool: 'pencil' } }));
     } else if (key === 'w') {
       window.dispatchEvent(new CustomEvent('gmo-trigger-tool-selection', { detail: { tool: 'pen' } }));
@@ -2616,6 +2829,14 @@
       if (state.isLocked) return;
       state.zoom = Math.max(0.1, state.zoom / 1.1);
       draw();
+    }
+  });
+
+  // Release Spacebar returns to regular tool cursor
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space') {
+      isSpacePressed = false;
+      updateCursor();
     }
   });
 

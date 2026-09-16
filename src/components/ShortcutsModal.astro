@@ -46,6 +46,17 @@
           </div>
           <div class="flex flex-col gap-2.5 mt-1">
             <div class="flex items-center justify-between text-xs">
+              <span class="text-body font-sans">Move / Pan Canvas</span>
+              <div class="flex gap-1">
+                <kbd class="px-1.5 py-0.5 text-[9px] font-sans font-semibold text-ink bg-canvas border border-hairline border-b-2 rounded shadow-xs">M</kbd>
+                <kbd class="px-1.5 py-0.5 text-[9px] font-sans font-semibold text-ink bg-canvas border border-hairline border-b-2 rounded shadow-xs">H</kbd>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-body font-sans">Point Plotter</span>
+              <kbd class="px-1.5 py-0.5 text-[9px] font-sans font-semibold text-ink bg-canvas border border-hairline border-b-2 rounded shadow-xs">D</kbd>
+            </div>
+            <div class="flex items-center justify-between text-xs">
               <span class="text-body font-sans">Pencil Tool</span>
               <kbd class="px-1.5 py-0.5 text-[9px] font-sans font-semibold text-ink bg-canvas border border-hairline border-b-2 rounded shadow-xs">P</kbd>
             </div>
@@ -57,10 +68,6 @@
               <span class="text-body font-sans">Eraser Tool</span>
               <kbd class="px-1.5 py-0.5 text-[9px] font-sans font-semibold text-ink bg-canvas border border-hairline border-b-2 rounded shadow-xs">E</kbd>
             </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-body font-sans">Point Plotter</span>
-              <kbd class="px-1.5 py-0.5 text-[9px] font-sans font-semibold text-ink bg-canvas border border-hairline border-b-2 rounded shadow-xs">D</kbd>
-            </div>
           </div>
         </div>
 
@@ -70,6 +77,10 @@
             <span class="font-mono text-[9px] uppercase tracking-wider text-mute font-semibold">View & Controls</span>
           </div>
           <div class="flex flex-col gap-2.5 mt-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-body font-sans">Pan / Move Plotter</span>
+              <span class="text-[9px] text-mute font-mono">Hold Space / Drag</span>
+            </div>
             <div class="flex items-center justify-between text-xs">
               <span class="text-body font-sans">Zoom In / Out</span>
               <div class="flex gap-1">
@@ -115,7 +126,7 @@
           <svg class="h-4 w-4 text-mute shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>Hold <kbd class="px-1.5 py-0.5 font-sans font-semibold text-ink bg-canvas border border-hairline border-b rounded">Shift</kbd> or click-drag mouse wheel to pan the sheet.</span>
+          <span>Select <kbd class="px-1 py-0.5 font-sans font-semibold text-ink bg-canvas border border-hairline border-b rounded">Move (M)</kbd>, hold <kbd class="px-1 py-0.5 font-sans font-semibold text-ink bg-canvas border border-hairline border-b rounded">Space</kbd>, or click &amp; hold anywhere to pan the sheet.</span>
         </div>
       </div>
 
