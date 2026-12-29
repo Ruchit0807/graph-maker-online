@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
 import PaperGenerator from '../components/PaperGenerator.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -7,10 +8,13 @@ import Footer from '../components/Footer.astro';
 <Layout 
   title="Free Printable Engineering Graph Paper – Custom Grid Sheets"
   description="Generate and print engineering graph paper online for free. Custom university-style green sheets, log-log grids, and Cartesian templates. Download vector PDF."
+  includeAppSchema={true}
 >
-  <PaperGenerator initialGridType="green" />
+  <Header activeTab="generator" />
+  <main>
+    <PaperGenerator initialGridType="green" />
 
-  <section id="seo-content" class="w-full bg-canvas-soft text-ink print:hidden border-t border-hairline">
+    <section id="seo-content" class="w-full bg-canvas-soft text-ink print:hidden border-t border-hairline">
     <div class="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
 
       <!-- Hero Header Section -->
@@ -36,7 +40,7 @@ import Footer from '../components/Footer.astro';
         <!-- Left Side: Table of Contents & Feature Chips (Sticky) -->
         <div class="lg:col-span-4 lg:sticky lg:top-20 space-y-6">
           <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
-            <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">On-Page Guide</h3>
+            <h2 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">On-Page Guide</h2>
             <nav class="flex flex-col gap-3">
               <a href="#what-is-engineering" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
@@ -54,7 +58,7 @@ import Footer from '../components/Footer.astro';
           </div>
 
           <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
-            <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">Quick Links</h3>
+            <h2 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">Quick Links</h2>
             <nav class="flex flex-col gap-3">
               <a href="/plotter/" class="text-xs sm:text-sm font-medium text-mute hover:text-ink hover:underline transition-all flex items-center gap-2.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
@@ -146,9 +150,10 @@ import Footer from '../components/Footer.astro';
       </div>
 
     </div>
+    </section>
+  </main>
 
-    <Footer />
-  </section>
+  <Footer />
 </Layout>
 
 <!-- JSON-LD: FAQPage Structured Data -->

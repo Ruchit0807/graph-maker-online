@@ -22,6 +22,7 @@
       <!-- Undo -->
       <button 
         id="canvas-undo-btn" 
+        aria-label="Undo"
         class="h-7 w-7 flex items-center justify-center rounded-xs text-ink hover:bg-canvas-soft-2 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
         title="Undo (Ctrl+Z)"
         disabled
@@ -34,6 +35,7 @@
       <!-- Redo -->
       <button 
         id="canvas-redo-btn" 
+        aria-label="Redo"
         class="h-7 w-7 flex items-center justify-center rounded-xs text-ink hover:bg-canvas-soft-2 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
         title="Redo (Ctrl+Y)"
         disabled
@@ -54,7 +56,7 @@
         <svg id="lock-icon-unlocked" class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
         </svg>
-        <svg id="lock-icon-locked" class="h-3.5 w-3.5 text-warning hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg id="lock-icon-locked" class="h-3.5 w-3.5 text-warning-deep hidden" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
         <span id="canvas-lock-status-txt" class="hidden sm:inline">Lock</span>
@@ -79,6 +81,7 @@
       <!-- Zoom In -->
       <button 
         id="canvas-zoomin-btn" 
+        aria-label="Zoom In"
         class="h-7 w-7 flex items-center justify-center rounded-xs text-ink hover:bg-canvas-soft-2 transition-colors"
         title="Zoom In"
       >
@@ -90,6 +93,7 @@
       <!-- Zoom Out -->
       <button 
         id="canvas-zoomout-btn" 
+        aria-label="Zoom Out"
         class="h-7 w-7 flex items-center justify-center rounded-xs text-ink hover:bg-canvas-soft-2 transition-colors"
         title="Zoom Out"
       >
@@ -215,14 +219,14 @@
       <span class="h-2.5 w-px bg-hairline"></span>
       <a href="/contact/" class="hover:text-ink hover:underline transition-colors">Contact Us</a>
       <span class="h-2.5 w-px bg-hairline"></span>
-      <a href="/privacy/" class="hover:text-ink hover:underline transition-colors">Privacy Policy</a>
+      <a href="/privacy-policy/" class="hover:text-ink hover:underline transition-colors">Privacy Policy</a>
       <span class="h-2.5 w-px bg-hairline"></span>
-      <a href="/terms/" class="hover:text-ink hover:underline transition-colors">Terms & Conditions</a>
+      <a href="/terms-of-service/" class="hover:text-ink hover:underline transition-colors">Terms & Conditions</a>
     </div>
 
     <!-- Active Coordinates Display & Lock status -->
     <div class="flex items-center gap-3 font-mono font-medium text-ink bg-canvas-soft-2 px-3 py-1 rounded-sm border border-hairline shrink-0">
-      <div id="canvas-lock-badge" class="hidden items-center gap-1 text-[10px] text-warning font-semibold">
+      <div id="canvas-lock-badge" class="hidden items-center gap-1 text-[10px] text-warning-deep font-semibold">
         <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
@@ -2634,7 +2638,7 @@
     
     // Update toolbar button UI
     if (state.isLocked) {
-      canvasLockBtn?.classList.add('bg-warning/20', 'text-warning', 'border-warning/40');
+      canvasLockBtn?.classList.add('bg-warning/20', 'text-warning-deep', 'border-warning/40');
       canvasLockBtn?.classList.remove('bg-canvas/30', 'text-ink');
       lockIconUnlocked?.classList.add('hidden');
       lockIconLocked?.classList.remove('hidden');
@@ -2649,7 +2653,7 @@
       resetViewBtn?.setAttribute('disabled', 'true');
       resetViewBtn?.classList.add('opacity-40', 'cursor-not-allowed');
     } else {
-      canvasLockBtn?.classList.remove('bg-warning/20', 'text-warning', 'border-warning/40');
+      canvasLockBtn?.classList.remove('bg-warning/20', 'text-warning-deep', 'border-warning/40');
       canvasLockBtn?.classList.add('bg-canvas/30', 'text-ink');
       lockIconUnlocked?.classList.remove('hidden');
       lockIconLocked?.classList.add('hidden');

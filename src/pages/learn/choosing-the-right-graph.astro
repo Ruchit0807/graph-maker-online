@@ -8,9 +8,11 @@ import Footer from '../../components/Footer.astro';
   title="The Complete Guide to Choosing the Right Graph for Your Data – Graph Maker Online"
   description="Learn how to choose the best chart for your dataset. Step-by-step decision framework covering comparisons, compositions, distributions, and relationships."
   keywords="choosing right graph, which chart to use, data visualization guide, chart selection framework, bar vs line vs pie, how to choose graph type"
+  ogType="article"
+  publishedTime="2026-08-01"
 >
   <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
-    <Header activeTab="none" />
+    <Header activeTab="learn" />
 
     <main class="flex-1 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
       <!-- Article Header -->
@@ -126,7 +128,7 @@ import Footer from '../../components/Footer.astro';
                 <tr>
                   <td class="p-3 font-medium text-ink">Two continuous quantitative variables</td>
                   <td class="p-3"><a href="/scatter-plot-maker/" class="text-highlight-pink font-semibold hover:underline">Scatter Plot</a></td>
-                  <td class="p-3 text-mute">Reveals correlation ($r$), outliers, clustering, and best-fit regression slopes ($y = mx + b$).</td>
+                  <td class="p-3 text-mute">Reveals correlation (<i>r</i>), outliers, clustering, and best-fit regression slopes (<i>y</i> = <i>mx</i> + <i>b</i>).</td>
                 </tr>
                 <tr>
                   <td class="p-3 font-medium text-ink">Single continuous variable frequency spread</td>
@@ -159,7 +161,7 @@ import Footer from '../../components/Footer.astro';
             <div class="p-4 rounded border-l-2 border-error bg-canvas-soft">
               <h3 class="font-bold text-ink mb-1">Mistake 2: Truncating the Y-Axis on Bar Charts</h3>
               <p class="text-mute">
-                Bar charts encode value through height. Starting a bar chart at $Y = 80$ instead of $0$ visually magnifies tiny 2% variations into huge visual differences, deceiving the audience.
+                Bar charts encode value through height. Starting a bar chart at <i>Y</i> = 80 instead of 0 visually magnifies tiny 2% variations into huge visual differences, deceiving the audience.
               </p>
             </div>
             <div class="p-4 rounded border-l-2 border-error bg-canvas-soft">
@@ -193,6 +195,9 @@ import Footer from '../../components/Footer.astro';
     "@type": "Article",
     "headline": "The Complete Guide to Choosing the Right Graph for Your Data",
     "description": "Learn how to select the ideal chart type for categorical, continuous, time-series, and multidimensional data with our decision framework.",
+    "image": "https://graphmakeronline.com/og-image.jpg",
+    "datePublished": "2026-08-01",
+    "dateModified": "2026-08-01",
     "author": {
       "@type": "Organization",
       "name": "Graph Maker Online Editorial Team"

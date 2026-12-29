@@ -1,4 +1,10 @@
 ---
+import LanguagePicker from './LanguagePicker.astro';
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
 ---
 <footer class="w-full border-t border-hairline bg-canvas transition-colors duration-150 ease-in-out print:hidden">
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -6,139 +12,151 @@
       
       <!-- Brand & Description -->
       <div class="space-y-4 md:col-span-1 col-span-full">
-        <a href="/" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
-          <img src="/icon.png" alt="Graph Maker Online Logo" class="h-6 w-6 rounded-xs object-contain transition-transform duration-200 group-hover:scale-105" />
-          <span class="font-sans text-sm font-semibold tracking-tight text-ink">Graph Maker Online</span>
+        <a href={translatePath('/')} class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+          <img src="/favicon-96x96.png" width="24" height="24" alt="Graph Maker Online Logo" class="h-6 w-6 rounded-xs object-contain transition-transform duration-200 group-hover:scale-105" />
+          <span class="font-sans text-sm font-semibold tracking-tight text-ink">{t('site.title')}</span>
         </a>
         <p class="text-xs text-body leading-relaxed max-w-xs">
-          Free browser-based graphing tools, mathematical function sketchers, dedicated chart makers, and customizable engineering graph paper generators.
+          {t('footer.description')}
         </p>
       </div>
 
       <!-- Column 1: Chart Makers -->
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Chart Makers</h3>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">{t('footer.chartMakers')}</h3>
         <ul role="list" class="mt-4 space-y-2">
           <li>
-            <a href="/bar-graph-maker/" class="text-xs text-body hover:text-ink transition-colors">Bar Graph Maker</a>
+            <a href={translatePath('/bar-chart-maker/')} class="text-xs text-body hover:text-ink transition-colors font-medium">Bar Chart Maker</a>
           </li>
           <li>
-            <a href="/pie-chart-maker/" class="text-xs text-body hover:text-ink transition-colors font-medium text-violet">Pie Chart Maker</a>
+            <a href={translatePath('/bar-graph-maker/')} class="text-xs text-body hover:text-ink transition-colors">{t('nav.barGraph')}</a>
           </li>
           <li>
-            <a href="/line-graph-maker/" class="text-xs text-body hover:text-ink transition-colors">Line Graph Maker</a>
+            <a href={translatePath('/pie-chart-maker/')} class="text-xs font-medium text-violet hover:text-ink transition-colors">{t('nav.pieChart')}</a>
           </li>
           <li>
-            <a href="/scatter-plot-maker/" class="text-xs text-body hover:text-ink transition-colors">Scatter Plot Maker</a>
+            <a href={translatePath('/line-graph-maker/')} class="text-xs text-body hover:text-ink transition-colors">{t('nav.lineGraph')}</a>
           </li>
           <li>
-            <a href="/histogram-maker/" class="text-xs text-body hover:text-ink transition-colors">Histogram Maker</a>
+            <a href={translatePath('/scatter-plot-maker/')} class="text-xs text-body hover:text-ink transition-colors">{t('nav.scatterPlot')}</a>
           </li>
           <li>
-            <a href="/area-chart-maker/" class="text-xs text-body hover:text-ink transition-colors">Area Chart Maker</a>
+            <a href={translatePath('/histogram-maker/')} class="text-xs text-body hover:text-ink transition-colors">{t('nav.histogram')}</a>
+          </li>
+          <li>
+            <a href={translatePath('/area-chart-maker/')} class="text-xs text-body hover:text-ink transition-colors">{t('nav.areaChart')}</a>
           </li>
         </ul>
       </div>
 
       <!-- Column 2: Graph Paper Tools -->
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Graph Paper &amp; Grids</h3>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">{t('footer.paperGrids')}</h3>
         <ul role="list" class="mt-4 space-y-2">
           <li>
-            <a href="/print-graph-paper/" class="text-xs text-body hover:text-ink transition-colors font-medium text-link-blue">Graph Paper Generator</a>
+            <a href={translatePath('/print-graph-paper/')} class="text-xs font-medium text-link-blue hover:text-ink transition-colors">{t('nav.paperGenerator')}</a>
           </li>
           <li>
-            <a href="/engineering-graph-paper/" class="text-xs text-body hover:text-ink transition-colors">Engineering Graph Paper</a>
+            <a href={translatePath('/engineering-graph-paper/')} class="text-xs text-body hover:text-ink transition-colors">Engineering Graph Paper</a>
           </li>
           <li>
-            <a href="/plotter/" class="text-xs text-body hover:text-ink transition-colors">Interactive Coordinate Plotter</a>
+            <a href={translatePath('/plotter/')} class="text-xs text-body hover:text-ink transition-colors">{t('nav.plotter')}</a>
           </li>
           <li>
-            <a href="/circle-graph-maker/" class="text-xs text-body hover:text-ink transition-colors">Circle Graph Generator</a>
+            <a href={translatePath('/circle-graph-maker/')} class="text-xs text-body hover:text-ink transition-colors">Circle Graph Generator</a>
           </li>
         </ul>
       </div>
 
-      <!-- Column 3: Learning Center -->
+      <!-- Column 3: Learning Center & Blog -->
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Learning Center</h3>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">{t('footer.learning')}</h3>
         <ul role="list" class="mt-4 space-y-2">
           <li>
-            <a href="/learn/" class="text-xs text-body hover:text-ink transition-colors font-semibold text-violet">All Guides &amp; Tutorials</a>
+            <a href={translatePath('/blog/')} class="text-xs font-semibold text-link-blue hover:text-ink transition-colors">{t('nav.blog')}</a>
           </li>
           <li>
-            <a href="/learn/choosing-the-right-graph/" class="text-xs text-body hover:text-ink transition-colors">Choosing the Right Chart</a>
+            <a href={translatePath('/learn/')} class="text-xs font-semibold text-violet hover:text-ink transition-colors">{t('nav.learn')}</a>
           </li>
           <li>
-            <a href="/learn/how-to-calculate-slope-and-regression/" class="text-xs text-body hover:text-ink transition-colors">Slope &amp; Regression Guide</a>
+            <a href={translatePath('/learn/choosing-the-right-graph/')} class="text-xs text-body hover:text-ink transition-colors">Choosing the Right Chart</a>
           </li>
           <li>
-            <a href="/learn/bar-chart-vs-histogram/" class="text-xs text-body hover:text-ink transition-colors">Bar Chart vs Histogram</a>
+            <a href={translatePath('/learn/how-to-calculate-slope-and-regression/')} class="text-xs text-body hover:text-ink transition-colors">Slope &amp; Regression Guide</a>
           </li>
           <li>
-            <a href="/learn/area-under-curve-explained/" class="text-xs text-body hover:text-ink transition-colors">Area Under the Curve</a>
+            <a href={translatePath('/learn/bar-chart-vs-histogram/')} class="text-xs text-body hover:text-ink transition-colors">Bar Chart vs Histogram</a>
           </li>
           <li>
-            <a href="/learn/logarithmic-graph-paper-guide/" class="text-xs text-body hover:text-ink transition-colors">Logarithmic Grid Guide</a>
+            <a href={translatePath('/learn/area-under-curve-explained/')} class="text-xs text-body hover:text-ink transition-colors">Area Under the Curve</a>
           </li>
           <li>
-            <a href="/learn/cartesian-coordinates-math-guide/" class="text-xs text-body hover:text-ink transition-colors">Cartesian Coordinate Math</a>
+            <a href={translatePath('/learn/logarithmic-graph-paper-guide/')} class="text-xs text-body hover:text-ink transition-colors">Logarithmic Grid Guide</a>
+          </li>
+          <li>
+            <a href={translatePath('/learn/cartesian-coordinates-math-guide/')} class="text-xs text-body hover:text-ink transition-colors">Cartesian Coordinate Math</a>
           </li>
         </ul>
       </div>
 
       <!-- Column 4: Company & Legal -->
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Company &amp; Legal</h3>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">{t('footer.company')}</h3>
         <ul role="list" class="mt-4 space-y-2">
           <li>
-            <a href="/how-to-use/" class="text-xs text-body hover:text-ink transition-colors">How to Use (Guides)</a>
+            <a href={translatePath('/how-to-use/')} class="text-xs text-body hover:text-ink transition-colors">{t('nav.howToUse')}</a>
           </li>
           <li>
-            <a href="/about/" class="text-xs text-body hover:text-ink transition-colors">About Us</a>
+            <a href={translatePath('/about/')} class="text-xs text-body hover:text-ink transition-colors">{t('nav.about')}</a>
           </li>
           <li>
-            <a href="/contact/" class="text-xs text-body hover:text-ink transition-colors">Contact Support</a>
+            <a href={translatePath('/contact/')} class="text-xs text-body hover:text-ink transition-colors">{t('nav.contact')}</a>
           </li>
           <li>
-            <a href="/privacy-policy/" class="text-xs text-body hover:text-ink transition-colors">Privacy Policy</a>
+            <a href={translatePath('/privacy-policy/')} class="text-xs text-body hover:text-ink transition-colors">Privacy Policy</a>
           </li>
           <li>
-            <a href="/terms-of-service/" class="text-xs text-body hover:text-ink transition-colors">Terms of Service</a>
+            <a href={translatePath('/terms-of-service/')} class="text-xs text-body hover:text-ink transition-colors">Terms of Service</a>
           </li>
           <li>
-            <a href="/disclaimer/" class="text-xs text-body hover:text-ink transition-colors font-medium">Disclaimer</a>
+            <a href={translatePath('/disclaimer/')} class="text-xs text-body hover:text-ink transition-colors font-medium">Disclaimer</a>
           </li>
         </ul>
       </div>
     </div>
 
+    <!-- International / Languages Section -->
+    <LanguagePicker variant="footer" class="mt-10 border-t border-hairline pt-8" />
+
     <!-- Copyright & Navigation Bottom Links -->
-    <div class="mt-12 border-t border-hairline pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="mt-8 border-t border-hairline pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <p class="text-[10px] text-mute font-mono uppercase tracking-wider">
-        &copy; {new Date().getFullYear()} Graph Maker Online. All rights reserved.
+        &copy; {new Date().getFullYear()} Graph Maker Online. {t('footer.rights')}
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3 text-[10px] font-medium text-mute">
-        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <a href={translatePath('/')} class="hover:text-ink transition-colors">Home</a>
         <span class="h-3 w-px bg-hairline"></span>
-        <a href="/plotter/" class="hover:text-ink transition-colors">Plotter</a>
+        <a href={translatePath('/plotter/')} class="hover:text-ink transition-colors">{t('nav.plotter')}</a>
         <span class="h-3 w-px bg-hairline"></span>
-        <a href="/print-graph-paper/" class="hover:text-ink transition-colors">Printable Paper</a>
+        <a href={translatePath('/print-graph-paper/')} class="hover:text-ink transition-colors">{t('nav.paperGenerator')}</a>
         <span class="h-3 w-px bg-hairline"></span>
-        <a href="/learn/" class="hover:text-ink transition-colors">Learning Hub</a>
+        <a href={translatePath('/learn/')} class="hover:text-ink transition-colors">{t('nav.learn')}</a>
         <span class="h-3 w-px bg-hairline"></span>
-        <a href="/how-to-use/" class="hover:text-ink transition-colors">How to Use</a>
+        <a href={translatePath('/blog/')} class="hover:text-ink transition-colors">{t('nav.blog')}</a>
         <span class="h-3 w-px bg-hairline"></span>
-        <a href="/about/" class="hover:text-ink transition-colors">About</a>
+        <a href={translatePath('/how-to-use/')} class="hover:text-ink transition-colors">{t('nav.howToUse')}</a>
         <span class="h-3 w-px bg-hairline"></span>
-        <a href="/privacy-policy/" class="hover:text-ink transition-colors">Privacy Policy</a>
+        <a href={translatePath('/about/')} class="hover:text-ink transition-colors">{t('nav.about')}</a>
         <span class="h-3 w-px bg-hairline"></span>
-        <a href="/terms-of-service/" class="hover:text-ink transition-colors">Terms of Service</a>
+        <a href={translatePath('/privacy-policy/')} class="hover:text-ink transition-colors">Privacy Policy</a>
         <span class="h-3 w-px bg-hairline"></span>
-        <a href="/disclaimer/" class="hover:text-ink transition-colors">Disclaimer</a>
+        <a href={translatePath('/terms-of-service/')} class="hover:text-ink transition-colors">Terms of Service</a>
         <span class="h-3 w-px bg-hairline"></span>
-        <a href="/contact/" class="hover:text-ink transition-colors">Contact</a>
+        <a href={translatePath('/disclaimer/')} class="hover:text-ink transition-colors">Disclaimer</a>
+        <span class="h-3 w-px bg-hairline"></span>
+        <a href={translatePath('/contact/')} class="hover:text-ink transition-colors">{t('nav.contact')}</a>
       </div>
     </div>
   </div>
 </footer>
+

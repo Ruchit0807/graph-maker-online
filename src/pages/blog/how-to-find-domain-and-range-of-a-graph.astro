@@ -1,0 +1,479 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { blogPosts } from '../../data/blogPosts';
+
+const post = blogPosts.find((p) => p.slug === 'how-to-find-domain-and-range-of-a-graph')!;
+
+const faqs = [
+  {
+    q: "What is the simplest way to find the domain of a graph?",
+    a: "Scan the graph horizontally from left to right along the X-axis. Find the leftmost x-value where the graph begins and the rightmost x-value where it ends, noting whether endpoints are solid dots (included), open dots (excluded), or arrows (infinity)."
+  },
+  {
+    q: "What is the simplest way to find the range of a graph?",
+    a: "Scan the graph vertically from bottom to top along the Y-axis. Identify the lowest y-value (minimum) and the highest y-value (maximum). Always write range from the smallest number to the largest number."
+  },
+  {
+    q: "When do you use brackets vs parentheses in interval notation?",
+    a: "Use square brackets [ or ] when the endpoint is included (represented by a solid dot or a continuous line). Use parentheses ( or ) when the endpoint is excluded (represented by an open circle, a hole, or infinity / negative infinity)."
+  },
+  {
+    q: "Can infinity ever have a square bracket in interval notation?",
+    a: "No. Infinity (∞) and negative infinity (-∞) represent boundless directions rather than specific numbers, so they always take parentheses: (-∞, ∞)."
+  },
+  {
+    q: "How do you find the domain and range of a parabola?",
+    a: "For any vertical parabola f(x) = ax² + bx + c, the domain is all real numbers, (-∞, ∞). The range depends on the vertex: if it opens upward with vertex at (h, k), the range is [k, ∞); if it opens downward, the range is (-∞, k]."
+  }
+];
+---
+
+<Layout 
+  title={`${post.title} – Graph Maker Online`}
+  description={post.description}
+  keywords="how to find domain and range of a graph, domain and range of graph, find domain and range, interval notation, domain and range steps, open vs closed circles on graph"
+  ogType="article"
+  publishedTime={post.publishDate}
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="blog" />
+
+    <main class="flex-1 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/blog/" class="hover:text-ink transition-colors">Blog</a>
+        <span>/</span>
+        <span class="text-ink truncate max-w-xs sm:max-w-md">{post.title}</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="mb-12 border-b border-hairline pb-10">
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span class="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold bg-cyan-deep/10 text-cyan-deep border border-cyan-deep/20 font-mono">
+            {post.category}
+          </span>
+          <span class="text-xs text-mute font-mono">•</span>
+          <time datetime={post.publishDate} class="text-xs text-mute font-mono">{post.formattedDate}</time>
+          <span class="text-xs text-mute font-mono">•</span>
+          <span class="text-xs text-mute font-mono">{post.readTime}</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight text-ink">
+          How to Find Domain and Range of a Graph: <span class="bg-gradient-to-r from-cyan-deep via-link-blue to-violet bg-clip-text text-transparent">The Complete Step-by-Step Guide</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-body leading-relaxed mb-6">
+          Understanding the domain and range of a graph is an essential milestone in algebra, precalculus, and data analysis. If you have ever been confused by open circles, solid dots, arrows, or interval brackets, this guide gives you a foolproof visual scanning system to get them right every single time.
+        </p>
+
+        <!-- Author Byline & CTA -->
+        <div class="flex items-center justify-between pt-4 border-t border-hairline/60">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-linear-to-tr from-cyan-deep to-link-blue flex items-center justify-center text-white font-bold text-sm shadow-xs">
+              GMO
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-ink">{post.author.name}</p>
+              <p class="text-[11px] text-mute">{post.author.role}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a 
+              href="/plotter/" 
+              class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs"
+            >
+              <span>Explore on Coordinate Plotter</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Quick Summary Box -->
+      <div class="mb-12 p-6 rounded-md border border-cyan-deep/30 bg-cyan-deep/5 dark:bg-cyan-deep/10 space-y-3">
+        <div class="flex items-center gap-2 text-cyan-deep font-semibold text-sm">
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>The Golden Rule of Domain &amp; Range</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-body pt-1">
+          <div class="p-3 bg-canvas rounded border border-hairline space-y-1">
+            <span class="font-bold text-ink block font-mono text-xs text-link-blue">Domain = X-Values (Horizontal)</span>
+            <span>Scan from <strong>LEFT to RIGHT</strong>. Look at the horizontal span of the graph along the X-axis.</span>
+          </div>
+          <div class="p-3 bg-canvas rounded border border-hairline space-y-1">
+            <span class="font-bold text-ink block font-mono text-xs text-violet">Range = Y-Values (Vertical)</span>
+            <span>Scan from <strong>BOTTOM to TOP</strong>. Look at the vertical span from lowest point to highest point along the Y-axis.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article Content Sections -->
+      <article class="space-y-12 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1: Definitions -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            1. What Are Domain and Range?
+          </h2>
+          <p>
+            Every mathematical graph on a Cartesian plane is a collection of coordinate pairs <i>(x, y)</i>.
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-mute">
+            <li><strong class="text-ink">Domain:</strong> The set of all possible input values (all <i>x</i>-coordinates) for which the graph exists. Visually, this is the total horizontal width or span of the curve.</li>
+            <li><strong class="text-ink">Range:</strong> The set of all resulting output values (all <i>y</i>-coordinates) produced by the function. Visually, this is the total vertical height from bottom to top.</li>
+          </ul>
+          <p>
+            A simple memory trick: <strong>D</strong> comes before <strong>R</strong> in the alphabet, just like <strong>X</strong> comes before <strong>Y</strong>. Therefore, <em>Domain = X</em> and <em>Range = Y</em>.
+          </p>
+        </section>
+
+        <!-- Section 2: Endpoints, Dots, and Arrows -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            2. Decoding Graph Endpoints: Dots, Circles, &amp; Arrows
+          </h2>
+          <p>
+            When inspecting a graph, the endpoints tell you whether boundaries are included or excluded:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+            <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="h-3.5 w-3.5 rounded-full bg-ink shrink-0"></span>
+                <h3 class="font-bold text-ink text-sm">Solid Dot (&bull;)</h3>
+              </div>
+              <p class="text-xs text-mute">
+                <strong>Included.</strong> The graph reaches this exact coordinate.
+              </p>
+              <div class="text-[11px] font-mono text-ink bg-canvas p-2 rounded border border-hairline">
+                Bracket: [ or ]<br />
+                Inequality: &le; or &ge;
+              </div>
+            </div>
+
+            <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="h-3.5 w-3.5 rounded-full border-2 border-ink bg-canvas shrink-0"></span>
+                <h3 class="font-bold text-ink text-sm">Open Circle (&cir;)</h3>
+              </div>
+              <p class="text-xs text-mute">
+                <strong>Excluded.</strong> A hole or open boundary. The graph gets infinitely close but never touches it.
+              </p>
+              <div class="text-[11px] font-mono text-ink bg-canvas p-2 rounded border border-hairline">
+                Parenthesis: ( or )<br />
+                Inequality: &lt; or &gt;
+              </div>
+            </div>
+
+            <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono font-bold text-ink shrink-0">&larr; / &rarr;</span>
+                <h3 class="font-bold text-ink text-sm">Arrows (&infin;)</h3>
+              </div>
+              <p class="text-xs text-mute">
+                <strong>Infinite.</strong> The graph continues without bound toward positive or negative infinity.
+              </p>
+              <div class="text-[11px] font-mono text-ink bg-canvas p-2 rounded border border-hairline">
+                Always Parenthesis:<br />
+                (-&infin;, &infin;)
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: The 2-Scan Method -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            3. The 2-Scan Visual Technique
+          </h2>
+          <p>
+            You do not need complicated formulas to find domain and range from a graph. Use this two-step physical scan with your finger or a ruler:
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded border-l-2 border-link-blue bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink text-sm">Scan 1: The Left-to-Right Horizontal Scan (For Domain)</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Hold a ruler vertically and slide it across the page from far left to far right. Note the very first <i>x</i>-value where your ruler touches the graph (the lower domain bound) and the very last <i>x</i>-value where it leaves the graph (the upper domain bound). If the graph has an arrow pointing left, it starts at -&infin;. If it has an arrow pointing right, it ends at +&infin;. Check for any open circles or holes along the way!
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink text-sm">Scan 2: The Bottom-to-Top Vertical Scan (For Range)</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Hold your ruler horizontally and slide it upwards from the bottom of the grid toward the top. Note the lowest point on the graph (the minimum <i>y</i>-value) and the highest point on the graph (the maximum <i>y</i>-value). Always write the lowest number first! If an arrow points downward, the range begins at -&infin;; if it points upward, it ends at +&infin;.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Notations Comparison Table -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            4. Writing Your Answer: Interval vs. Inequality Notation
+          </h2>
+          <p>
+            Teachers and textbooks use different mathematical formats. Here is how the three main notations translate:
+          </p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse border border-hairline">
+              <thead class="bg-canvas-soft border-b border-hairline">
+                <tr>
+                  <th class="p-3 font-semibold text-ink">Graph Description</th>
+                  <th class="p-3 font-semibold text-link-blue">Interval Notation</th>
+                  <th class="p-3 font-semibold text-violet">Inequality Notation</th>
+                  <th class="p-3 font-semibold text-ink">Set-Builder Notation</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">
+                <tr>
+                  <td class="p-3 font-medium text-ink">From -3 (included) to 5 (included)</td>
+                  <td class="p-3 font-mono text-link-blue">[-3, 5]</td>
+                  <td class="p-3 font-mono text-violet">-3 &le; x &le; 5</td>
+                  <td class="p-3 font-mono">&#123;x | -3 &le; x &le; 5&#125;</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">From -2 (excluded) to 4 (included)</td>
+                  <td class="p-3 font-mono text-link-blue">(-2, 4]</td>
+                  <td class="p-3 font-mono text-violet">-2 &lt; x &le; 4</td>
+                  <td class="p-3 font-mono">&#123;x | -2 &lt; x &le; 4&#125;</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">All numbers greater than or equal to 0</td>
+                  <td class="p-3 font-mono text-link-blue">[0, &infin;)</td>
+                  <td class="p-3 font-mono text-violet">x &ge; 0</td>
+                  <td class="p-3 font-mono">&#123;x | x &ge; 0&#125;</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Continues infinitely in both directions</td>
+                  <td class="p-3 font-mono text-link-blue">(-&infin;, &infin;)</td>
+                  <td class="p-3 font-mono text-violet">-&infin; &lt; x &lt; &infin;</td>
+                  <td class="p-3 font-mono">&#123;x | x &isin; &reals;&#125;</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 5: Worked Examples -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            5. Step-by-Step Worked Examples
+          </h2>
+
+          <!-- Example 1 -->
+          <div class="p-5 rounded-md border border-hairline bg-canvas space-y-3">
+            <h3 class="font-bold text-ink text-sm flex items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-mono bg-link-blue/10 text-link-blue rounded">Example 1</span>
+              Line Segment with Solid and Open Endpoints
+            </h3>
+            <p class="text-xs text-mute">
+              Suppose a line segment starts at solid dot <strong>(-4, -2)</strong> and ends at open dot <strong>(3, 5)</strong>.
+            </p>
+            <div class="space-y-1.5 text-xs font-mono bg-canvas-soft p-3 rounded border border-hairline">
+              <p><strong>Domain (X):</strong> Leftmost x is -4 (solid &rarr; bracket [). Rightmost x is 3 (open &rarr; parenthesis )).</p>
+              <p class="text-link-blue font-bold">&rarr; Domain: [-4, 3) or -4 &le; x &lt; 3</p>
+              <div class="border-t border-hairline my-1.5"></div>
+              <p><strong>Range (Y):</strong> Lowest y is -2 (solid &rarr; bracket [). Highest y is 5 (open &rarr; parenthesis )).</p>
+              <p class="text-violet font-bold">&rarr; Range: [-2, 5) or -2 &le; y &lt; 5</p>
+            </div>
+          </div>
+
+          <!-- Example 2 -->
+          <div class="p-5 rounded-md border border-hairline bg-canvas space-y-3">
+            <h3 class="font-bold text-ink text-sm flex items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-mono bg-violet/10 text-violet rounded">Example 2</span>
+              Parabola Opening Upwards
+            </h3>
+            <p class="text-xs text-mute">
+              Consider a standard quadratic curve <i>f(x) = x<sup>2</sup> - 3</i> with vertex at <strong>(0, -3)</strong> and arrows extending upwards on both sides.
+            </p>
+            <div class="space-y-1.5 text-xs font-mono bg-canvas-soft p-3 rounded border border-hairline">
+              <p><strong>Domain (X):</strong> The curve extends left and right forever with arrows.</p>
+              <p class="text-link-blue font-bold">&rarr; Domain: (-&infin;, &infin;) (All Real Numbers)</p>
+              <div class="border-t border-hairline my-1.5"></div>
+              <p><strong>Range (Y):</strong> The lowest point is the vertex at y = -3 (included &rarr; [). The curve goes upward forever (&infin;).</p>
+              <p class="text-violet font-bold">&rarr; Range: [-3, &infin;) or y &ge; -3</p>
+            </div>
+          </div>
+
+          <!-- Example 3 -->
+          <div class="p-5 rounded-md border border-hairline bg-canvas space-y-3">
+            <h3 class="font-bold text-ink text-sm flex items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-mono bg-cyan-deep/10 text-cyan-deep rounded">Example 3</span>
+              Circle of Radius 5
+            </h3>
+            <p class="text-xs text-mute">
+              A circle centered at the origin (0, 0) with a radius of 5 units.
+            </p>
+            <div class="space-y-1.5 text-xs font-mono bg-canvas-soft p-3 rounded border border-hairline">
+              <p><strong>Domain (X):</strong> Leftmost edge is x = -5, rightmost edge is x = 5.</p>
+              <p class="text-link-blue font-bold">&rarr; Domain: [-5, 5] or -5 &le; x &le; 5</p>
+              <div class="border-t border-hairline my-1.5"></div>
+              <p><strong>Range (Y):</strong> Lowest edge is y = -5, highest edge is y = 5.</p>
+              <p class="text-violet font-bold">&rarr; Range: [-5, 5] or -5 &le; y &le; 5</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: Common Pitfalls -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            6. Top 4 Mistakes to Avoid
+          </h2>
+          
+          <div class="space-y-3 pt-2 text-xs sm:text-sm">
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">1. Writing Range from Top to Bottom</h3>
+              <p class="text-mute">
+                Interval notation MUST always be written from lowest to highest: <code>[min, max]</code>. Writing <code>[5, -2]</code> is invalid notation. Always write <code>[-2, 5]</code>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">2. Putting a Square Bracket on Infinity</h3>
+              <p class="text-mute">
+                Infinity is an endless concept, not a reachable number. Writing <code>[0, &infin;]</code> is incorrect. Always use parentheses on infinity: <code>[0, &infin;)</code>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">3. Mixing Up X and Y</h3>
+              <p class="text-mute">
+                Accidentally writing domain bounds using y-values, or range bounds using x-values. Remember: Domain is horizontal (X), Range is vertical (Y).
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">4. Overlooking Internal Holes</h3>
+              <p class="text-mute">
+                If a continuous line has an open circle in the middle at x = 2, you must split your domain into two intervals joined by a union symbol (&cup;): <code>(-&infin;, 2) &cup; (2, &infin;)</code>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 7: FAQ -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-cyan-deep rounded-full"></span>
+            7. Frequently Asked Questions (FAQ)
+          </h2>
+          <div class="space-y-4">
+            {faqs.map((faq) => (
+              <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-1.5">
+                <h3 class="font-bold text-ink text-sm sm:text-base">{faq.q}</h3>
+                <p class="text-xs sm:text-sm text-mute leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+      </article>
+
+      <!-- Bottom Interactive Tools Banner -->
+      <section class="mt-14 p-8 rounded-md border border-hairline bg-linear-to-b from-canvas-soft to-canvas text-center space-y-4 shadow-sm">
+        <span class="inline-block text-[11px] font-mono uppercase tracking-widest text-cyan-deep font-semibold">Interactive Practice</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Visualize Functions &amp; Grids Online</h2>
+        <p class="text-xs sm:text-sm text-mute max-w-xl mx-auto leading-relaxed">
+          Open Graph Maker Online's interactive coordinate plotter to graph functions, drop coordinates, and verify your domain and range visually on Cartesian grids.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/plotter/" class="px-5 py-2.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs flex items-center gap-2">
+            <span>Launch Coordinate Plotter</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a href="/blog/domain-and-range-discrete-vs-continuous-graphs/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Discrete vs Continuous Guide
+          </a>
+          <a href="/blog/how-to-find-domain-and-range-of-functions/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Asymptotes &amp; Radicals Guide
+          </a>
+        </div>
+      </section>
+
+      <!-- Related Learning Articles -->
+      <section class="mt-12 pt-8 border-t border-hairline">
+        <h3 class="text-base font-bold text-ink mb-4">Related Blog Posts &amp; Guides</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="/blog/domain-and-range-discrete-vs-continuous-graphs/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-link-blue block mb-1">Set Theory</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-link-blue transition-colors leading-snug">
+              Domain &amp; Range of Discrete vs Continuous Graphs &rarr;
+            </h4>
+          </a>
+          <a href="/blog/how-to-find-domain-and-range-of-functions/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-violet block mb-1">Advanced Functions</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-violet transition-colors leading-snug">
+              Domain &amp; Range of Rational &amp; Radical Curves &rarr;
+            </h4>
+          </a>
+          <a href="/blog/how-to-find-slope-on-a-graph/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-cyan-deep block mb-1">Linear Algebra</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-cyan-deep transition-colors leading-snug">
+              How to Find Slope on a Graph: Step-by-Step Guide &rarr;
+            </h4>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD Structured Data: BlogPosting & FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": post.title,
+      "description": post.description,
+      "datePublished": post.publishDate,
+      "dateModified": post.publishDate,
+      "author": {
+        "@type": "Organization",
+        "name": post.author.name
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Graph Maker Online",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://graphmakeronline.com/icon.png"
+        }
+      },
+      "mainEntityOfPage": "https://graphmakeronline.com/blog/how-to-find-domain-and-range-of-a-graph/",
+      "image": "https://graphmakeronline.com/og-image.jpg"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.a
+        }
+      }))
+    }
+  ])} />
+</Layout>

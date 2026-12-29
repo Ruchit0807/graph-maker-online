@@ -7,6 +7,8 @@ import Footer from '../components/Footer.astro';
 <Layout 
   title="Internal Server Error (500) – Graph Maker Online"
   description="The mathematical server encountered an unexpected calculation error. Try resetting the graph editor workspace."
+  noindex={true}
+  disableAds={true}
 >
   <div class="flex flex-col min-h-screen bg-canvas-soft text-ink transition-colors duration-150">
     <Header />
@@ -50,7 +52,7 @@ import Footer from '../components/Footer.astro';
 
       <!-- Text Section -->
       <div class="max-w-md mx-auto space-y-4">
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-f5a623 via-error to-[#ff0080] bg-clip-text text-transparent">
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-[#f5a623] via-error to-[#ff0080] bg-clip-text text-transparent">
           500 Error
         </h1>
         <h2 class="text-xl sm:text-2xl font-bold text-ink">

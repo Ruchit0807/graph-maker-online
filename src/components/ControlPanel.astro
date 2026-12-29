@@ -35,9 +35,11 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
 
         <!-- Close button on mobile -->
         <button 
+          type="button"
           id="close-sidebar-btn" 
           class="lg:hidden h-5 w-5 rounded-full flex items-center justify-center text-mute hover:bg-canvas-soft-2 hover:text-ink focus:outline-none transition-colors border border-hairline bg-canvas"
           title="Close Panel"
+          aria-label="Close workspace panel"
         >
           <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -56,7 +58,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
 
     <!-- Section: Paper Selection -->
     <div class="flex flex-col gap-2">
-      <h4 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">1. Grid Paper Template</h4>
+      <p class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">1. Grid Paper Template</p>
       <div class="grid grid-cols-2 gap-2">
         <!-- University Green (Default) -->
         <button 
@@ -129,7 +131,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
     <!-- Section: Drawing & Plotting Tools -->
     <div class="flex flex-col gap-2">
       <div class="flex items-center justify-between">
-        <h4 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">2. Canvas Instruments</h4>
+        <p class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">2. Canvas Instruments</p>
         <span class="text-[9px] font-mono text-mute">Shortcuts: M (Move), D (Point)</span>
       </div>
 
@@ -318,7 +320,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
       <div class="mt-2.5 flex flex-col gap-2 rounded-sm border border-hairline bg-canvas/30 p-2.5">
         <div class="flex flex-col gap-1">
           <div class="flex justify-between text-[9px] font-mono uppercase tracking-wider text-mute">
-            <span>Point Size</span>
+            <label for="point-size-slider">Point Size</label>
             <span id="point-size-value">4px</span>
           </div>
           <input 
@@ -332,7 +334,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
         </div>
         <div class="flex flex-col gap-1 mt-1">
           <div class="flex justify-between text-[9px] font-mono uppercase tracking-wider text-mute">
-            <span>Line/Pen Thickness</span>
+            <label for="line-width-slider">Line/Pen Thickness</label>
             <span id="line-width-value">2px</span>
           </div>
           <input 
@@ -362,7 +364,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
 
     <!-- Section: Scale Settings & Snapping -->
     <div class="flex flex-col gap-2.5 rounded-md border border-hairline bg-canvas p-4 shadow-sm">
-      <h4 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">3. Scale & Grid Rules</h4>
+      <p class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">3. Scale &amp; Grid Rules</p>
       
       <!-- Grid Snap -->
       <div class="flex items-center justify-between border-b border-hairline pb-2.5">
@@ -406,7 +408,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
       <div class="flex items-center justify-between border-b border-hairline pb-2.5">
         <div class="flex flex-col">
           <label for="lock-graph-toggle" class="text-xs font-semibold text-ink cursor-pointer flex items-center gap-1.5">
-            <svg class="h-3.5 w-3.5 text-warning" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="h-3.5 w-3.5 text-warning-deep" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
             <span>Lock Graph View</span>
@@ -544,13 +546,14 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
     <!-- Section: Equation Plotter -->
     <div class="flex flex-col gap-2.5 rounded-md border border-hairline bg-canvas p-4 shadow-sm">
       <div class="flex justify-between items-center">
-        <h4 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">4. Mathematical Functions</h4>
+        <p class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">4. Mathematical Functions</p>
       </div>
       <form id="equation-form" class="flex gap-2">
         <div class="relative flex-1">
           <input 
             type="text" 
             id="equation-input" 
+            aria-label="Mathematical equation"
             placeholder="Enter equation (e.g. y = x^2)" 
             required 
             class="w-full h-8 rounded-sm border border-hairline bg-canvas px-2.5 text-xs text-ink font-mono focus:outline-none focus:border-hairline-strong"
@@ -650,7 +653,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
                 <button type="button" class="kb-key text-[10px] font-mono py-1 rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft text-ink focus:outline-none flex items-center justify-center" data-action="left">&larr;</button>
                 <button type="button" class="kb-key text-[10px] font-mono py-1 rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft text-ink focus:outline-none flex items-center justify-center" data-action="right">&rarr;</button>
                 <button type="button" class="kb-key text-[10px] font-mono py-1 rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 text-error focus:outline-none flex items-center justify-center" data-action="backspace">⌫</button>
-                <button type="button" class="kb-key text-[10px] font-mono py-1 rounded-sm bg-primary text-white hover:bg-primary/90 focus:outline-none flex items-center justify-center font-bold" data-action="enter">↵</button>
+                <button type="button" class="kb-key text-[10px] font-mono py-1 rounded-sm bg-primary text-on-primary hover:bg-primary/90 focus:outline-none flex items-center justify-center font-bold" data-action="enter" aria-label="Plot equation">↵</button>
               </div>
             </div>
           </div>
@@ -745,7 +748,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
         
         <!-- Enter button -->
         <div class="flex border-t border-hairline bg-canvas-soft divide-x divide-hairline shrink-0">
-          <button type="button" id="kb-enter-btn" class="flex-1 py-1.5 text-center text-xs font-semibold text-white bg-primary hover:bg-primary/90 focus:outline-none">Plot Equation</button>
+          <button type="button" id="kb-enter-btn" class="flex-1 py-1.5 text-center text-xs font-semibold text-on-primary bg-primary hover:bg-primary/90 focus:outline-none">Plot Equation</button>
         </div>
       </div>
 
@@ -756,8 +759,8 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
       <div id="integration-panel" class="hidden flex-col gap-2 border-t border-hairline pt-3 mt-1 bg-canvas-soft-2/30 p-2 rounded-sm">
         <span class="font-mono text-[9px] uppercase tracking-wider text-mute">Numerical Integration</span>
         <div class="grid grid-cols-2 gap-2">
-          <input type="number" id="integrate-start" placeholder="X Start" class="h-7 border border-hairline bg-canvas text-xs px-2 rounded-sm" />
-          <input type="number" id="integrate-end" placeholder="X End" class="h-7 border border-hairline bg-canvas text-xs px-2 rounded-sm" />
+          <input type="number" id="integrate-start" aria-label="Integration lower bound X Start" placeholder="X Start" class="h-7 border border-hairline bg-canvas text-xs px-2 rounded-sm" />
+          <input type="number" id="integrate-end" aria-label="Integration upper bound X End" placeholder="X End" class="h-7 border border-hairline bg-canvas text-xs px-2 rounded-sm" />
         </div>
         <button id="integrate-btn" class="h-7 w-full bg-success text-on-primary text-[10px] font-semibold rounded-sm hover:bg-success/90">
           Find Definite Integral (Area)
@@ -768,7 +771,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
     <!-- Section: Table to Graph & CSV Import -->
     <div class="flex flex-col gap-2.5 rounded-md border border-hairline bg-canvas p-4 shadow-sm">
       <div class="flex justify-between items-center">
-        <h4 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">5. Data Coordinates</h4>
+        <p class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">5. Data Coordinates</p>
         <label 
           for="csv-file-input" 
           class="text-[9.5px] font-mono uppercase text-link-blue hover:underline cursor-pointer flex items-center gap-1"
@@ -789,7 +792,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
       <!-- Add point fields -->
       <form id="add-point-form" class="grid grid-cols-3 gap-1.5 items-end">
         <div>
-          <label class="text-[8px] uppercase tracking-wider text-mute mb-1 block">X Value</label>
+          <label for="pt-x-input" class="text-[8px] uppercase tracking-wider text-mute mb-1 block">X Value</label>
           <input 
             type="number" 
             id="pt-x-input" 
@@ -800,7 +803,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
           />
         </div>
         <div>
-          <label class="text-[8px] uppercase tracking-wider text-mute mb-1 block">Y Value</label>
+          <label for="pt-y-input" class="text-[8px] uppercase tracking-wider text-mute mb-1 block">Y Value</label>
           <input 
             type="number" 
             id="pt-y-input" 
@@ -820,11 +823,11 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
 
       <!-- Toggle point coordinates visibility -->
       <div class="flex items-center justify-between text-[10px] text-body mt-1 bg-canvas-soft-2/40 p-2 border border-hairline rounded-sm">
-        <span class="font-sans font-medium text-mute uppercase tracking-wider text-[8.5px]">Show coordinates on graph</span>
-        <label class="relative inline-flex items-center cursor-pointer select-none">
-          <input type="checkbox" id="show-coordinates-toggle" class="sr-only peer" checked />
+        <label for="show-coordinates-toggle" class="font-sans font-medium text-mute uppercase tracking-wider text-[8.5px] cursor-pointer">Show coordinates on graph</label>
+        <div class="relative inline-flex items-center cursor-pointer select-none">
+          <input type="checkbox" id="show-coordinates-toggle" aria-label="Show coordinates on graph" class="sr-only peer" checked />
           <div class="w-7 h-4 bg-hairline rounded-full peer peer-focus:ring-0 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-hairline after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-primary"></div>
-        </label>
+        </div>
       </div>
 
       <!-- Plotted Points Table -->
@@ -849,7 +852,7 @@ const { initialGridType = 'green', initialTool = 'point' } = Astro.props;
 
     <!-- Section: Statistics -->
     <div class="flex flex-col gap-2.5 rounded-md border border-hairline bg-canvas p-4 shadow-sm">
-      <h4 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">6. Graph Statistics</h4>
+      <p class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute">6. Graph Statistics</p>
       <div class="grid grid-cols-2 gap-2 mt-0.5">
         <!-- Card 1: Points Plotted -->
         <div class="flex flex-col p-2.5 rounded-sm border border-hairline bg-canvas-soft-2/30">

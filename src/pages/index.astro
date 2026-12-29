@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BuyMeACoffee from '../components/BuyMeACoffee.astro';
 
 // FAQ Schema Data for SEO & Rich Snippets
 const faqs = [
@@ -75,6 +76,7 @@ const toolItemsJsonLd = {
   title="Graph Maker Online – Free Online Graph Paper, Plotter & Chart Maker"
   description="Free online graph maker and coordinate plotter. Plot coordinates on laboratory green paper, Cartesian grids & polar plots. Create bar, line, pie & scatter charts instantly — 100% free, no signup."
   keywords="graph maker online, free online graph maker, online graph plotter, coordinate graph plotter, green graph paper online, line graph maker, bar graph maker, pie chart maker, scatter plot maker, histogram maker, area chart maker, printable graph paper, engineering graph paper"
+  includeAppSchema={true}
 >
   <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150 relative">
     
@@ -99,7 +101,7 @@ const toolItemsJsonLd = {
           <!-- Main H1 Headline with Clean Typography & Fluid Word Switcher -->
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink mb-10 sm:mb-12 max-w-4xl mx-auto leading-[1.15] sm:leading-[1.2]">
             Free Online Graph Maker &amp; <br class="hidden sm:inline" />
-            <span class="inline-flex items-center justify-center relative overflow-hidden align-bottom h-[1.3em] min-w-[280px] sm:min-w-[400px] lg:min-w-[480px] text-center" aria-live="polite">
+            <span class="inline-flex items-center justify-center relative overflow-hidden align-bottom h-[1.3em] min-w-[280px] sm:min-w-[400px] lg:min-w-[480px] text-center">
               <span id="hero-rotating-word" class="inline-block font-bold text-univ-green will-change-transform transition-all duration-300 transform translate-y-0 opacity-100">
                 Coordinate Plotter
               </span>
@@ -328,7 +330,7 @@ const toolItemsJsonLd = {
                   </li>
                   <li class="flex items-center gap-2">
                     <span class="h-1.5 w-1.5 rounded-full bg-violet"></span>
-                    <span>Best-fit regression formula ($y=mx+b$)</span>
+                    <span>Best-fit regression formula (<i>y</i> = <i>mx</i> + <i>b</i>)</span>
                   </li>
                   <li class="flex items-center gap-2">
                     <span class="h-1.5 w-1.5 rounded-full bg-violet"></span>
@@ -443,7 +445,7 @@ const toolItemsJsonLd = {
                   </li>
                   <li class="flex items-center gap-2">
                     <span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span>
-                    <span>Linear regression slope ($y=mx+b$)</span>
+                    <span>Linear regression slope (<i>y</i> = <i>mx</i> + <i>b</i>)</span>
                   </li>
                   <li class="flex items-center gap-2">
                     <span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span>
@@ -787,7 +789,7 @@ const toolItemsJsonLd = {
               <div>
                 <span class="text-[10px] font-mono uppercase tracking-wider text-violet font-semibold mb-2 block">Linear Regression</span>
                 <h3 class="text-base font-bold text-ink mb-2 group-hover:text-primary transition-colors">
-                  How to Calculate Slope and Linear Regression ($y = mx + b$)
+                  How to Calculate Slope and Linear Regression (<i>y</i> = <i>mx</i> + <i>b</i>)
                 </h3>
                 <p class="text-xs text-mute leading-relaxed">
                   Understand the least-squares formula, rise-over-run calculation, and practical laboratory steps for fitting regression lines.
@@ -889,7 +891,7 @@ const toolItemsJsonLd = {
               </div>
 
               <div class="lg:col-span-4 p-5 rounded-md border border-hairline bg-canvas-soft text-center space-y-3">
-                <img src="/icon.png" alt="Graph Maker Online" class="h-12 w-12 mx-auto rounded-sm object-contain" />
+                <img src="/favicon-96x96.png" width="48" height="48" alt="Graph Maker Online" class="h-12 w-12 mx-auto rounded-sm object-contain" />
                 <h4 class="font-bold text-xs uppercase tracking-wider text-ink">Have a Feature Request?</h4>
                 <p class="text-[11px] text-mute leading-relaxed">
                   We actively review feedback from teachers, students, and lab researchers worldwide.
@@ -897,6 +899,19 @@ const toolItemsJsonLd = {
                 <a href="mailto:graphmakeronline@gmail.com" class="inline-block text-xs font-mono font-semibold text-link-blue hover:underline">
                   graphmakeronline@gmail.com
                 </a>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div class="space-y-1 text-center sm:text-left">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-univ-green font-semibold">Support This Free Project</span>
+                <h4 class="text-base font-bold text-ink">Enjoying Graph Maker Online?</h4>
+                <p class="text-xs text-mute max-w-xl leading-relaxed">
+                  Our plotting and graph paper tools are 100% free with zero paywalls or signups. If they saved you time in class, the lab, or at work, consider buying us a coffee.
+                </p>
+              </div>
+              <div class="shrink-0">
+                <BuyMeACoffee />
               </div>
             </div>
           </div>
@@ -927,8 +942,9 @@ const toolItemsJsonLd = {
     ];
     let currentIndex = 0;
     const rotatingEl = document.getElementById('hero-rotating-word');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (rotatingEl) {
+    if (rotatingEl && !prefersReducedMotion) {
       let intervalId: any = null;
 
       function switchWord() {
@@ -946,14 +962,13 @@ const toolItemsJsonLd = {
           rotatingEl.style.transform = 'translateY(40%)';
           rotatingEl.style.opacity = '0';
 
-          // Force reflow
-          void rotatingEl.offsetWidth;
-
-          // Step 3: Glide smoothly into place with spring easing
+          // Step 3: Glide smoothly into place on next animation frames without forced reflow
           requestAnimationFrame(() => {
-            rotatingEl.style.transition = 'transform 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 340ms ease';
-            rotatingEl.style.transform = 'translateY(0)';
-            rotatingEl.style.opacity = '1';
+            requestAnimationFrame(() => {
+              rotatingEl.style.transition = 'transform 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 340ms ease';
+              rotatingEl.style.transform = 'translateY(0)';
+              rotatingEl.style.opacity = '1';
+            });
           });
         }, 260);
       }

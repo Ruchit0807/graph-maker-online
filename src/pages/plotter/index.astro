@@ -11,36 +11,37 @@ import Footer from '../../components/Footer.astro';
   title="Interactive Coordinate Plotter & Online Graph Paper – Free, No Signup"
   description="Plot coordinates, sketch equations, and calculate slope or area under curve on interactive green graph paper, Cartesian planes, and polar grids. Free, zero signup."
   keywords="online graph plotter, coordinate graph plotter, interactive graph maker, green graph paper online, xy graph plotter, function graph plotter, plot line graph online, cartesian graph maker, polar graph plotter, engineering graph paper plotter"
+  includeAppSchema={true}
 >
-  <!-- App Wrapper (full viewport) -->
-  <div class="flex flex-col h-screen w-screen overflow-hidden bg-canvas text-ink transition-colors duration-150" id="app-wrapper">
-    
-    <!-- Premium Header -->
-    <Header activeTab="plotter" isEditor={true} />
+  <!-- Premium Header -->
+  <Header activeTab="plotter" isEditor={true} />
 
-    <!-- Split Screen Dashboard Workspace -->
-    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
-      <!-- Left Controls Panel Console -->
-      <ControlPanel />
+  <main>
+    <!-- App Wrapper (workspace viewport) -->
+    <div class="flex flex-col h-[calc(100vh-56px)] w-full overflow-hidden bg-canvas text-ink transition-colors duration-150 print:h-auto print:overflow-visible" id="app-wrapper">
+      <!-- Split Screen Dashboard Workspace -->
+      <div id="workspace-stage" class="flex-1 flex flex-col lg:flex-row overflow-hidden relative print:h-auto print:overflow-visible">
+        <!-- Left Controls Panel Console -->
+        <ControlPanel />
 
-      <!-- Interactive Canvas plotting board -->
-      <GraphCanvas />
-    </main>
+        <!-- Interactive Canvas plotting board -->
+        <GraphCanvas />
+      </div>
 
-    <!-- Sidebar Drawer Backdrop (Mobile only) -->
-    <div 
-      id="sidebar-backdrop" 
-      class="fixed inset-0 z-30 bg-primary/30 backdrop-blur-xs hidden lg:hidden print:hidden"
-    ></div>
+      <!-- Sidebar Drawer Backdrop (Mobile only) -->
+      <div 
+        id="sidebar-backdrop" 
+        class="fixed inset-0 z-30 bg-primary/30 backdrop-blur-xs hidden lg:hidden print:hidden"
+      ></div>
 
-    <!-- Shortcuts HUD Modal overlay -->
-    <ShortcutsModal />
-  </div>
+      <!-- Shortcuts HUD Modal overlay -->
+      <ShortcutsModal />
+    </div>
 
-  <!-- ═══════════════════════════════════════════════════════════ -->
-  <!-- SEO CONTENT SECTION — Documentation below the tool -->
-  <!-- ═══════════════════════════════════════════════════════════ -->
-  <section id="seo-content" class="w-full bg-canvas-soft text-ink print:hidden">
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- SEO CONTENT SECTION — Documentation below the tool -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section id="seo-content" class="w-full bg-canvas-soft text-ink print:hidden">
     <div class="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
 
       <!-- Hero Header Section -->
@@ -68,7 +69,7 @@ import Footer from '../../components/Footer.astro';
           
           <!-- Table of Contents -->
           <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
-            <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">On-Page Guide</h3>
+            <h2 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">On-Page Guide</h2>
             <nav class="flex flex-col gap-3">
               <a href="#what-is-gmo" class="text-xs sm:text-sm font-medium text-mute hover:text-primary transition-colors flex items-center gap-2.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-hairline-strong"></span>
@@ -103,7 +104,7 @@ import Footer from '../../components/Footer.astro';
 
           <!-- Feature Chips Card -->
           <div class="rounded-md border border-hairline bg-canvas p-5 shadow-xs">
-            <h3 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">Supported Capabilities</h3>
+            <h2 class="font-sans text-[11px] font-semibold uppercase tracking-wider text-mute mb-4">Supported Capabilities</h2>
             <div class="flex flex-wrap gap-2">
               <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Green Paper</span>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded-sm border border-hairline bg-canvas-soft text-body">Cartesian Grid</span>
@@ -204,7 +205,7 @@ import Footer from '../../components/Footer.astro';
               Plot individual (x,y) points by clicking directly on the canvas or entering exact values in the Point Input form. The magnetic snap engine automatically locks points to the nearest 1 mm grid intersection, ensuring classroom-grade precision. Connect points using straight lines, multi-segment polylines, or smooth Catmull-Rom interpolation splines.
             </p>
             <p>
-              Bulk-uploading datasets is simple: use the <strong>Import CSV</strong> button to load hundreds of data pairs at once. The live statistics HUD immediately computes minimum, maximum, mean values, and linear regression slope ($y = mx + b$).
+              Bulk-uploading datasets is simple: use the <strong>Import CSV</strong> button to load hundreds of data pairs at once. The live statistics HUD immediately computes minimum, maximum, mean values, and linear regression slope (<i>y</i> = <i>mx</i> + <i>b</i>).
             </p>
           </div>
 
@@ -226,7 +227,7 @@ import Footer from '../../components/Footer.astro';
               Definite Integral &amp; Area Under Curve
             </h2>
             <p class="mb-4">
-              Select any plotted curve or equation, specify integration bounds [a, b], and calculate the shaded definite integral $\int_a^b f(x)\,dx$ using composite trapezoidal numerical quadrature. The area is visually shaded on the paper with real-time numerical readout.
+              Select any plotted curve or equation, specify integration bounds [a, b], and calculate the shaded definite integral <i>&int;</i><sub>a</sub><sup>b</sup> <i>f</i>(<i>x</i>)&thinsp;d<i>x</i> using composite trapezoidal numerical quadrature. The area is visually shaded on the paper with real-time numerical readout.
             </p>
           </div>
 
@@ -268,118 +269,20 @@ import Footer from '../../components/Footer.astro';
         </div>
       </div>
     </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Site Footer -->
   <Footer />
 </Layout>
 
 <script>
-  // Mobile drawer and Desktop Minimize controllers
-  const controlPanel = document.getElementById('control-panel');
-  const mobileToggle = document.getElementById('mobile-sidebar-toggle-btn');
-  const closeSidebarBtn = document.getElementById('close-sidebar-btn');
-  const sidebarBackdrop = document.getElementById('sidebar-backdrop');
-  let isDesktopMinimized = false;
-
-  function triggerCanvasResize() {
-    window.dispatchEvent(new Event('resize'));
-    setTimeout(() => {
-      window.dispatchEvent(new Event('resize'));
-    }, 150);
-  }
-
-  function openMobileSidebar() {
-    controlPanel?.classList.remove('-translate-x-full');
-    sidebarBackdrop?.classList.remove('hidden');
-    sidebarBackdrop?.classList.add('block');
-  }
-
-  function closeMobileSidebar() {
-    controlPanel?.classList.add('-translate-x-full');
-    sidebarBackdrop?.classList.add('hidden');
-    sidebarBackdrop?.classList.remove('block');
-  }
-
-  function setDesktopMinimized(minimized: boolean) {
-    isDesktopMinimized = minimized;
-    if (isDesktopMinimized) {
-      controlPanel?.classList.add('lg:-ml-[360px]', 'lg:opacity-0', 'lg:pointer-events-none');
-    } else {
-      controlPanel?.classList.remove('lg:-ml-[360px]', 'lg:opacity-0', 'lg:pointer-events-none');
-    }
-
-    window.dispatchEvent(new CustomEvent('gmo-sidebar-minimized-state', {
-      detail: { minimized: isDesktopMinimized }
-    }));
-
-    triggerCanvasResize();
-  }
-
-  function toggleDesktopSidebar() {
-    setDesktopMinimized(!isDesktopMinimized);
-  }
-
-  // Combined toggle button behavior (Mobile drawer on mobile, Minimize toolkit on desktop)
-  mobileToggle?.addEventListener('click', () => {
-    if (window.innerWidth < 1024) {
-      const isMobileClosed = controlPanel?.classList.contains('-translate-x-full');
-      if (isMobileClosed) {
-        openMobileSidebar();
-      } else {
-        closeMobileSidebar();
-      }
-    } else {
-      toggleDesktopSidebar();
-    }
-  });
-  
-  // Bind close buttons
-  document.addEventListener('DOMContentLoaded', () => {
-    const closeBtn = document.getElementById('close-sidebar-btn');
-    closeBtn?.addEventListener('click', closeMobileSidebar);
-  });
-  
-  closeSidebarBtn?.addEventListener('click', closeMobileSidebar);
-  sidebarBackdrop?.addEventListener('click', closeMobileSidebar);
-
-  // Custom events from ControlPanel and GraphCanvas
-  window.addEventListener('gmo-toggle-sidebar-minimize', () => {
-    if (window.innerWidth < 1024) {
-      closeMobileSidebar();
-    } else {
-      toggleDesktopSidebar();
-    }
-  });
-
-  window.addEventListener('gmo-set-sidebar-minimized', (e: any) => {
-    if (window.innerWidth < 1024) {
-      closeMobileSidebar();
-    } else {
-      setDesktopMinimized(Boolean(e.detail.minimize));
-    }
-  });
-
-  // Close sidebar on tool selection or grid selection on mobile
-  window.addEventListener('gmo-trigger-tool-selection', () => {
-    if (window.innerWidth < 1024) {
-      closeMobileSidebar();
-    }
-  });
-
-  window.addEventListener('gmo-select-grid', () => {
-    if (window.innerWidth < 1024) {
-      closeMobileSidebar();
-    }
-  });
+  import { initPlotterShell } from '../../scripts/plotterShell';
+  initPlotterShell();
 </script>
 
 <style>
-  #app-wrapper {
-    min-height: 100vh;
-  }
-
-  main {
+  #workspace-stage {
     height: calc(100vh - 56px);
   }
 
@@ -402,7 +305,7 @@ import Footer from '../../components/Footer.astro';
   }
 
   @media print {
-    main {
+    #workspace-stage {
       height: auto;
       overflow: visible;
       flex-direction: column;

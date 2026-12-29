@@ -1,9 +1,13 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
 interface Props {
   initialTitle?: string;
 }
 
 const { initialTitle = "My Pie Chart" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <div class="w-full bg-canvas text-ink border-b border-hairline transition-colors duration-150" id="pie-chart-app">
@@ -27,25 +31,25 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
       <!-- Export Buttons -->
       <div class="flex items-center gap-2 flex-wrap">
         <button id="pie-export-png" class="h-8 px-3 text-xs font-semibold rounded-sm bg-primary text-on-primary hover:bg-primary/90 transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer">
-          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="h-3.5 w-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
-          <span>Download PNG</span>
+          <span>{t('tool.downloadPng')}</span>
         </button>
         <button id="pie-export-svg" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
-          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="h-3.5 w-3.5 text-mute" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
           </svg>
-          <span>Export SVG</span>
+          <span>{t('tool.exportSvg')}</span>
         </button>
         <button id="pie-print" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
-          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="h-3.5 w-3.5 text-mute" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
           </svg>
-          <span>Print</span>
+          <span>{t('tool.print')}</span>
         </button>
         <button id="pie-sample-data" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 transition-colors flex items-center gap-1 text-violet cursor-pointer">
-          <span>Load Example</span>
+          <span>{t('tool.loadExample')}</span>
         </button>
       </div>
     </div>
@@ -60,11 +64,11 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
         <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-3">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Chart Header</h3>
           <div>
-            <label class="block text-[11px] font-medium text-mute mb-1">Chart Title</label>
+            <label for="pie-title-input" class="block text-[11px] font-medium text-mute mb-1">{t('tool.chartTitle')}</label>
             <input type="text" id="pie-title-input" value={initialTitle} class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Monthly Budget Allocation" />
           </div>
           <div>
-            <label class="block text-[11px] font-medium text-mute mb-1">Subtitle / Source (Optional)</label>
+            <label for="pie-subtitle-input" class="block text-[11px] font-medium text-mute mb-1">Subtitle / Source (Optional)</label>
             <input type="text" id="pie-subtitle-input" value="Data distribution in percentage" class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Source: Q2 Financial Report" />
           </div>
         </div>
@@ -84,7 +88,7 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
                   <th class="p-2 text-[10px] font-medium text-mute uppercase">Category / Label</th>
                   <th class="p-2 text-[10px] font-medium text-mute uppercase w-20">Value</th>
                   <th class="p-2 text-[10px] font-medium text-mute uppercase w-14 text-right">%</th>
-                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8"></th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8"><span class="sr-only">Actions</span></th>
                 </tr>
               </thead>
               <tbody id="pie-table-body" class="divide-y divide-hairline">
@@ -113,7 +117,7 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
           <!-- Donut Hole Slider -->
           <div>
             <div class="flex justify-between text-[11px] font-medium mb-1">
-              <span class="text-mute">Donut Hole Radius</span>
+              <label for="donut-hole-range" class="text-mute">Donut Hole Radius</label>
               <span id="donut-hole-val" class="font-mono text-ink">0% (Solid Pie)</span>
             </div>
             <input type="range" id="donut-hole-range" min="0" max="75" value="0" step="5" class="w-full accent-violet cursor-pointer" />
@@ -122,7 +126,7 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
           <!-- Explode / Slice Gap -->
           <div>
             <div class="flex justify-between text-[11px] font-medium mb-1">
-              <span class="text-mute">Slice Spacing / Gap</span>
+              <label for="slice-gap-range" class="text-mute">Slice Spacing / Gap</label>
               <span id="slice-gap-val" class="font-mono text-ink">1px</span>
             </div>
             <input type="range" id="slice-gap-range" min="0" max="8" value="1" step="1" class="w-full accent-violet cursor-pointer" />
@@ -131,7 +135,7 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
           <!-- Label Display Options -->
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-medium text-mute mb-1">Slice Labels</label>
+              <label for="pie-label-mode" class="block text-[11px] font-medium text-mute mb-1">Slice Labels</label>
               <select id="pie-label-mode" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
                 <option value="both">Label + %</option>
                 <option value="percent">Percentage Only</option>
@@ -140,7 +144,7 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-mute mb-1">Legend Position</label>
+              <label for="pie-legend-pos" class="block text-[11px] font-medium text-mute mb-1">Legend Position</label>
               <select id="pie-legend-pos" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
                 <option value="right">Right Side</option>
                 <option value="bottom">Bottom</option>
@@ -191,6 +195,8 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
 </div>
 
 <script>
+  import { escapeXml, exportChartSvg, exportChartPng, printChart } from '../../scripts/chartUtils';
+
   // Default Data Palette
   const DEFAULT_COLORS = [
     '#7928ca', '#0070f3', '#50e3c2', '#f5a623', '#ff0080',
@@ -240,20 +246,20 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
       tr.className = 'hover:bg-canvas-soft/60 transition-colors';
       tr.innerHTML = `
         <td class="p-2">
-          <input type="color" value="${slice.color}" data-idx="${idx}" class="color-picker h-6 w-6 rounded border border-hairline cursor-pointer bg-transparent" />
+          <input type="color" value="${escapeXml(slice.color)}" data-idx="${idx}" aria-label="Slice ${idx + 1} Color" class="color-picker h-6 w-6 rounded border border-hairline cursor-pointer bg-transparent" />
         </td>
         <td class="p-2">
-          <input type="text" value="${slice.label}" data-idx="${idx}" class="label-input w-full h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs" />
+          <input type="text" value="${escapeXml(slice.label)}" data-idx="${idx}" aria-label="Slice ${idx + 1} Category Label" class="label-input w-full h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs" />
         </td>
         <td class="p-2">
-          <input type="number" step="any" min="0" value="${slice.value}" data-idx="${idx}" class="value-input w-20 h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs font-mono" />
+          <input type="number" step="any" min="0" value="${slice.value}" data-idx="${idx}" aria-label="Slice ${idx + 1} Value" class="value-input w-20 h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs font-mono" />
         </td>
         <td class="p-2 text-right font-mono text-[11px] text-mute">
           ${pct}%
         </td>
         <td class="p-2 text-center">
-          <button data-idx="${idx}" class="delete-btn text-mute hover:text-error transition-colors p-1 cursor-pointer" title="Remove slice">
-            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <button data-idx="${idx}" aria-label="Remove slice ${idx + 1}" class="delete-btn text-mute hover:text-error transition-colors p-1 cursor-pointer" title="Remove slice">
+            <svg class="h-3.5 w-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
             </svg>
           </button>
@@ -350,10 +356,10 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
     let svgContent = `
       <style>
         .pie-title { font-family: 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: currentColor; }
-        .pie-subtitle { font-family: 'Inter', system-ui, sans-serif; font-size: 11px; fill: #888888; }
+        .pie-subtitle { font-family: 'Inter', system-ui, sans-serif; font-size: 11px; fill: #757575; }
         .pie-label { font-family: 'Inter', system-ui, sans-serif; font-size: 10px; font-weight: 600; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
         .pie-legend-text { font-family: 'Inter', system-ui, sans-serif; font-size: 11px; fill: currentColor; }
-        .pie-legend-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #888888; }
+        .pie-legend-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #757575; }
       </style>
       <!-- Background -->
       <rect width="${width}" height="${height}" fill="transparent" />
@@ -457,19 +463,6 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
     svgElem.innerHTML = svgContent;
   }
 
-  function escapeXml(str: string) {
-    return str.replace(/[<>&'"]/g, (c) => {
-      switch (c) {
-        case '<': return '&lt;';
-        case '>': return '&gt;';
-        case '&': return '&amp;';
-        case '\'': return '&apos;';
-        case '"': return '&quot;';
-        default: return c;
-      }
-    });
-  }
-
   // Event Listeners
   titleInput?.addEventListener('input', renderSVG);
   subtitleInput?.addEventListener('input', renderSVG);
@@ -515,47 +508,15 @@ const { initialTitle = "My Pie Chart" } = Astro.props;
 
   // Export functions
   document.getElementById('pie-export-svg')?.addEventListener('click', () => {
-    if (!svgElem) return;
-    const svgData = new XMLSerializer().serializeToString(svgElem);
-    const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'pie-chart'}.svg`;
-    a.click();
-    URL.revokeObjectURL(url);
+    exportChartSvg(svgElem, titleInput?.value, 'pie-chart', 'pie');
   });
 
   document.getElementById('pie-export-png')?.addEventListener('click', () => {
-    if (!svgElem) return;
-    const svgData = new XMLSerializer().serializeToString(svgElem);
-    const canvas = document.createElement('canvas');
-    const scale = 2; // 2x high-resolution retina export
-    canvas.width = 600 * scale;
-    canvas.height = 420 * scale;
-    const ctx = canvas.getContext('2d');
-    const img = new Image();
-    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(svgBlob);
-
-    img.onload = () => {
-      if (ctx) {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const pngUrl = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = pngUrl;
-        a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'pie-chart'}.png`;
-        a.click();
-        URL.revokeObjectURL(url);
-      }
-    };
-    img.src = url;
+    exportChartPng(svgElem, titleInput?.value, 'pie-chart', 'pie', 600, 420);
   });
 
   document.getElementById('pie-print')?.addEventListener('click', () => {
-    window.print();
+    printChart('pie');
   });
 
   // Initial table render

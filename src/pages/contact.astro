@@ -9,7 +9,7 @@ import Footer from '../components/Footer.astro';
   description="Get in touch with the Graph Maker Online support team. Send feature requests, bug reports, partnership inquiries, or general feedback about our online graphing application."
 >
   <div class="flex flex-col min-h-screen bg-canvas-soft text-ink transition-colors duration-150">
-    <Header isEditor={false} />
+    <Header isEditor={false} activeTab="contact" />
 
     <main class="flex-1 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
       <!-- Title Section -->
@@ -30,7 +30,7 @@ import Footer from '../components/Footer.astro';
         <!-- Support Details Column -->
         <div class="lg:col-span-5 space-y-6">
           <div class="rounded-md border border-hairline bg-canvas p-6 shadow-xs">
-            <h3 class="text-sm font-bold text-ink mb-3">Direct Support Email</h3>
+            <h2 class="text-sm font-bold text-ink mb-3">Direct Support Email</h2>
             <p class="text-xs text-mute leading-relaxed mb-4">
               For direct assistance, bug submissions, educational licensing, or media inquiries, email our support team directly:
             </p>
@@ -40,14 +40,14 @@ import Footer from '../components/Footer.astro';
           </div>
 
           <div class="rounded-md border border-hairline bg-canvas p-6 shadow-xs">
-            <h3 class="text-sm font-bold text-ink mb-3">Expected Response Time</h3>
+            <h2 class="text-sm font-bold text-ink mb-3">Expected Response Time</h2>
             <p class="text-xs text-mute leading-relaxed">
               We review incoming messages regularly. You can typically expect a reply from our engineering team within 24 to 48 business hours.
             </p>
           </div>
 
           <div class="rounded-md border border-hairline bg-canvas p-6 shadow-xs">
-            <h3 class="text-sm font-bold text-ink mb-3 font-sans">Client-Side Architecture &amp; Security</h3>
+            <h2 class="text-sm font-bold text-ink mb-3 font-sans">Client-Side Architecture &amp; Security</h2>
             <p class="text-xs text-mute leading-relaxed">
               Graph Maker Online operates entirely client-side inside your browser. If you encounter rendering issues or file export problems, please let us know your browser version and device OS for faster resolution.
             </p>
@@ -58,22 +58,39 @@ import Footer from '../components/Footer.astro';
         <div class="lg:col-span-7">
           <div class="rounded-md border border-hairline bg-canvas p-6 sm:p-8 shadow-xs relative overflow-hidden" id="form-container">
             
-            <!-- Success Overlay (hidden initially) -->
-            <div id="success-overlay" class="absolute inset-0 bg-canvas/95 backdrop-blur-xs z-10 flex flex-col items-center justify-center p-6 text-center transition-all duration-300 transform translate-y-full opacity-0">
+            <!-- Dispatch / Email Client Overlay (hidden initially) -->
+            <div id="success-overlay" class="hidden absolute inset-0 bg-canvas/95 backdrop-blur-xs z-10 flex flex-col items-center justify-center p-6 text-center transition-all duration-300" aria-hidden="true">
               <div class="h-12 w-12 rounded-full bg-success/10 text-success flex items-center justify-center mb-4">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <h3 class="text-lg font-bold text-ink mb-2">Message Sent Successfully!</h3>
-              <p class="text-xs text-mute max-w-xs leading-relaxed mb-6">
-                Thank you for reaching out to Graph Maker Online. Our team has received your message and will respond shortly.
+              <h2 id="overlay-title" class="text-lg font-bold text-ink mb-2">Open Your Email Client to Send</h2>
+              <p id="overlay-desc" class="text-xs text-body max-w-sm leading-relaxed mb-5">
+                Your pre-filled inquiry has been prepared for <strong>graphmakeronline@gmail.com</strong>. If your mail app did not open automatically, use the buttons below.
               </p>
+              <div class="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+                <a
+                  id="mailto-fallback-link"
+                  href="mailto:graphmakeronline@gmail.com"
+                  class="px-4 py-2 bg-primary text-on-primary rounded-sm text-xs font-semibold hover:bg-primary/90 transition-colors"
+                >
+                  Open Email App
+                </a>
+                <button
+                  type="button"
+                  id="copy-message-btn"
+                  class="px-4 py-2 bg-canvas-soft border border-hairline hover:bg-canvas-soft-2 rounded-sm text-xs font-semibold text-ink transition-colors cursor-pointer"
+                >
+                  Copy Message Details
+                </button>
+              </div>
               <button 
+                type="button"
                 id="reset-form-btn"
-                class="px-4 py-2 bg-canvas-soft border border-hairline hover:bg-canvas-soft-2 rounded-sm text-xs font-semibold text-ink transition-colors"
+                class="text-xs text-mute hover:text-ink underline transition-colors cursor-pointer"
               >
-                Send Another Message
+                Edit Message / Start Over
               </button>
             </div>
 
@@ -87,7 +104,7 @@ import Footer from '../components/Footer.astro';
                   name="name" 
                   required
                   placeholder="e.g. Alex Johnson"
-                  class="w-full h-10 px-3 text-xs bg-canvas-soft border border-hairline hover:border-hairline-strong focus:border-primary focus:outline-none rounded-sm transition-colors text-ink placeholder:text-mute/50"
+                  class="w-full h-10 px-3 text-xs bg-canvas-soft border border-hairline hover:border-hairline-strong focus:border-primary focus:outline-none rounded-sm transition-colors text-ink placeholder:text-mute"
                 />
               </div>
 
@@ -100,7 +117,7 @@ import Footer from '../components/Footer.astro';
                   name="email" 
                   required
                   placeholder="alex@example.com"
-                  class="w-full h-10 px-3 text-xs bg-canvas-soft border border-hairline hover:border-hairline-strong focus:border-primary focus:outline-none rounded-sm transition-colors text-ink placeholder:text-mute/50"
+                  class="w-full h-10 px-3 text-xs bg-canvas-soft border border-hairline hover:border-hairline-strong focus:border-primary focus:outline-none rounded-sm transition-colors text-ink placeholder:text-mute"
                 />
               </div>
 
@@ -131,7 +148,7 @@ import Footer from '../components/Footer.astro';
                   required
                   rows="5"
                   placeholder="Please describe your question, feedback, or suggestion in detail..."
-                  class="w-full p-3 text-xs bg-canvas-soft border border-hairline hover:border-hairline-strong focus:border-primary focus:outline-none rounded-sm transition-colors text-ink placeholder:text-mute/50 resize-none"
+                  class="w-full p-3 text-xs bg-canvas-soft border border-hairline hover:border-hairline-strong focus:border-primary focus:outline-none rounded-sm transition-colors text-ink placeholder:text-mute resize-none"
                 ></textarea>
               </div>
 
@@ -159,43 +176,119 @@ import Footer from '../components/Footer.astro';
 </Layout>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const SUPPORT_EMAIL = 'graphmakeronline@gmail.com';
+  const CONTACT_ENDPOINT = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const submitBtn = document.getElementById('submit-btn');
   const btnText = document.getElementById('btn-text');
   const spinner = document.getElementById('loading-spinner');
   const successOverlay = document.getElementById('success-overlay');
+  const overlayTitle = document.getElementById('overlay-title');
+  const overlayDesc = document.getElementById('overlay-desc');
+  const mailtoLink = document.getElementById('mailto-fallback-link') as HTMLAnchorElement | null;
+  const copyBtn = document.getElementById('copy-message-btn');
   const resetBtn = document.getElementById('reset-form-btn');
 
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
+  let lastFormattedMessage = '';
 
-    // Disable button & show loading state
-    submitBtn?.setAttribute('disabled', 'true');
-    submitBtn?.classList.add('opacity-80', 'cursor-not-allowed');
-    btnText?.classList.add('hidden');
-    spinner?.classList.remove('hidden');
+  function showOverlay() {
+    successOverlay?.classList.remove('hidden');
+    successOverlay?.setAttribute('aria-hidden', 'false');
+  }
 
-    setTimeout(() => {
-      // Track contact event
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'contact_form_submitted');
-      }
+  function hideOverlay() {
+    successOverlay?.classList.add('hidden');
+    successOverlay?.setAttribute('aria-hidden', 'true');
+  }
 
-      // Show success modal overlay
-      successOverlay?.classList.remove('translate-y-full', 'opacity-0');
-      successOverlay?.classList.add('translate-y-0', 'opacity-100');
-
-      // Reset form
+  function setLoading(loading: boolean) {
+    if (loading) {
+      submitBtn?.setAttribute('disabled', 'true');
+      submitBtn?.classList.add('opacity-80', 'cursor-not-allowed');
+      btnText?.classList.add('hidden');
+      spinner?.classList.remove('hidden');
+    } else {
       submitBtn?.removeAttribute('disabled');
       submitBtn?.classList.remove('opacity-80', 'cursor-not-allowed');
       btnText?.classList.remove('hidden');
       spinner?.classList.add('hidden');
-      form.reset();
-    }, 1000);
+    }
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const subject = String(formData.get('subject') || 'General Feedback').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    const formattedBody = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Topic: ${subject}`,
+      '',
+      message
+    ].join('\n');
+    lastFormattedMessage = `To: ${SUPPORT_EMAIL}\nSubject: [Graph Maker Online] ${subject}\n\n${formattedBody}`;
+
+    const mailtoHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`[Graph Maker Online] ${subject}`)}&body=${encodeURIComponent(formattedBody)}`;
+    if (mailtoLink) mailtoLink.href = mailtoHref;
+
+    if (CONTACT_ENDPOINT) {
+      setLoading(true);
+      try {
+        const res = await fetch(CONTACT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name, email, subject, message })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        if (overlayTitle) overlayTitle.textContent = 'Message Sent Successfully!';
+        if (overlayDesc) overlayDesc.textContent = 'Thank you for reaching out to Graph Maker Online. Our team has received your inquiry and will respond shortly.';
+        mailtoLink?.classList.add('hidden');
+        if (typeof gtag !== 'undefined') gtag('event', 'contact_form_submitted', { topic: subject, method: 'api' });
+        form.reset();
+        showOverlay();
+      } catch {
+        if (overlayTitle) overlayTitle.textContent = 'Direct Delivery Unavailable — Use Email App';
+        if (overlayDesc) overlayDesc.textContent = `We could not submit directly right now. Click Open Email App or Copy Message Details to send directly to ${SUPPORT_EMAIL}.`;
+        mailtoLink?.classList.remove('hidden');
+        showOverlay();
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
+    // Static hosting flow: never fake server success; open user's email client and offer 1-click copy fallback
+    if (overlayTitle) overlayTitle.textContent = 'Open Your Email Client to Send';
+    if (overlayDesc) overlayDesc.textContent = `Your pre-filled message is ready for ${SUPPORT_EMAIL}. If your mail client did not open automatically, click Open Email App or Copy Message Details below.`;
+    mailtoLink?.classList.remove('hidden');
+    if (typeof gtag !== 'undefined') gtag('event', 'contact_form_email_opened', { topic: subject });
+    showOverlay();
+    window.location.href = mailtoHref;
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!lastFormattedMessage) return;
+    try {
+      await navigator.clipboard.writeText(lastFormattedMessage);
+      const original = copyBtn.textContent;
+      copyBtn.textContent = 'Copied to Clipboard';
+      setTimeout(() => {
+        if (copyBtn) copyBtn.textContent = original || 'Copy Message Details';
+      }, 2500);
+    } catch {
+      window.prompt(`Copy message for ${SUPPORT_EMAIL}:`, lastFormattedMessage);
+    }
   });
 
   resetBtn?.addEventListener('click', () => {
-    successOverlay?.classList.remove('translate-y-0', 'opacity-100');
-    successOverlay?.classList.add('translate-y-full', 'opacity-0');
+    hideOverlay();
   });
 </script>

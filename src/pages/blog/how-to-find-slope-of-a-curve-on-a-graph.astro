@@ -1,0 +1,352 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { blogPosts } from '../../data/blogPosts';
+
+const post = blogPosts.find((p) => p.slug === 'how-to-find-slope-of-a-curve-on-a-graph')!;
+
+const faqs = [
+  {
+    q: "Can a curved line have a single constant slope?",
+    a: "No. A curve has a continuously changing slope at every single point along its path. To find the slope of a curve, you must specify the exact point (x, y) where you want to measure it."
+  },
+  {
+    q: "What is the difference between a secant line and a tangent line?",
+    a: "A secant line passes through two distinct points on a curve and represents the average rate of change between them. A tangent line touches the curve at exactly one specific point without crossing through it locally, representing the instantaneous slope."
+  },
+  {
+    q: "How do you estimate the slope of a curve without calculus?",
+    a: "Draw a straight tangent line with a transparent ruler that glances against the curve at your target point. Then, pick two clean grid points along that tangent line and compute the standard rise over run: m = (y₂ - y₁) / (x₂ - x₁)."
+  },
+  {
+    q: "What does the slope of a curve represent in physics?",
+    a: "On a position-time graph (displacement vs time), the slope of the curve at any instant represents instantaneous velocity. On a velocity-time graph, the slope represents instantaneous acceleration."
+  },
+  {
+    q: "How does calculus calculate the exact slope of a curve?",
+    a: "Calculus uses the derivative, f'(x) = lim (h → 0) [f(x + h) - f(x)] / h. For instance, for the quadratic curve f(x) = x², the derivative is f'(x) = 2x, so the slope at x = 3 is exactly 2(3) = 6."
+  }
+];
+---
+
+<Layout 
+  title={`${post.title} – Graph Maker Online`}
+  description={post.description}
+  keywords="how to find slope of a curve, slope of a curved graph, tangent line slope, instantaneous rate of change, secant line slope, calculus slope of curve"
+  ogType="article"
+  publishedTime={post.publishDate}
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="blog" />
+
+    <main class="flex-1 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/blog/" class="hover:text-ink transition-colors">Blog</a>
+        <span>/</span>
+        <span class="text-ink truncate max-w-xs sm:max-w-md">{post.title}</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="mb-12 border-b border-hairline pb-10">
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span class="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold bg-violet-soft/30 dark:bg-violet-deep/30 text-violet border border-violet/20 font-mono">
+            {post.category}
+          </span>
+          <span class="text-xs text-mute font-mono">•</span>
+          <time datetime={post.publishDate} class="text-xs text-mute font-mono">{post.formattedDate}</time>
+          <span class="text-xs text-mute font-mono">•</span>
+          <span class="text-xs text-mute font-mono">{post.readTime}</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight text-ink">
+          How to Find the Slope of a Curve on a Graph: <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">Tangent Lines &amp; Rates of Change</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-body leading-relaxed mb-6">
+          Unlike straight lines where the steepness is identical everywhere, a curved line bends and turns, meaning its slope changes from one coordinate to the next. Discover the two primary ways to find the slope of any curve: the geometric tangent line method and the algebraic derivative approach.
+        </p>
+
+        <!-- Author Byline -->
+        <div class="flex items-center justify-between pt-4 border-t border-hairline/60">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-linear-to-tr from-violet to-highlight-pink flex items-center justify-center text-white font-bold text-sm shadow-xs">
+              GMO
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-ink">{post.author.name}</p>
+              <p class="text-[11px] text-mute">{post.author.role}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a 
+              href="/plotter/" 
+              class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs"
+            >
+              <span>Plot Curves in Browser</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Key Concepts Callout Box -->
+      <div class="mb-12 p-6 rounded-md border border-violet/30 bg-violet-soft/10 dark:bg-violet-deep/10 space-y-3">
+        <div class="flex items-center gap-2 text-violet font-semibold text-sm">
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>The Core Rule of Curved Slopes</span>
+        </div>
+        <p class="text-xs sm:text-sm text-body leading-relaxed">
+          The slope of a curved line at any given point <i>P</i> is defined as the slope of the <strong>tangent line</strong> that grazes the curve at that exact point. To find the slope at point <i>P</i>, you find the slope of its tangent line.
+        </p>
+      </div>
+
+      <!-- Article Content Sections -->
+      <article class="space-y-12 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1: Average vs Instantaneous -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            1. Average vs. Instantaneous Rate of Change
+          </h2>
+          <p>
+            When dealing with curves, we must distinguish between two different measurements:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-2">
+              <span class="text-xs font-mono font-bold text-link-blue uppercase">Secant Line</span>
+              <h3 class="text-sm font-bold text-ink">Average Rate of Change</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Connects two separate points <i>(x<sub>1</sub>, y<sub>1</sub>)</i> and <i>(x<sub>2</sub>, y<sub>2</sub>)</i> on the curve with a straight line. Tells you the overall average trend across an interval, but ignores dips and peaks in between.
+              </p>
+              <div class="p-2 rounded bg-canvas font-mono text-[11px] text-ink border border-hairline">
+                m<sub>avg</sub> = (y<sub>2</sub> - y<sub>1</sub>) / (x<sub>2</sub> - x<sub>1</sub>)
+              </div>
+            </div>
+
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-2">
+              <span class="text-xs font-mono font-bold text-violet uppercase">Tangent Line</span>
+              <h3 class="text-sm font-bold text-ink">Instantaneous Rate of Change</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                Touches the curve at a single instantaneous point <i>(x<sub>0</sub>, y<sub>0</sub>)</i>. Tells you the exact speed or direction of growth at that single split-second.
+              </p>
+              <div class="p-2 rounded bg-canvas font-mono text-[11px] text-ink border border-hairline">
+                m<sub>instant</sub> = f'(x<sub>0</sub>) = Slope of Tangent
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Method 1 - The Tangent Line Method -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            2. Method 1: The Geometric Tangent Line Method (Without Calculus)
+          </h2>
+          <p>
+            If you are looking at an experimental graph or taking an exam where calculus is not required, use this proven 4-step ruler method:
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink text-sm">Step 1: Mark Your Target Point Clearly</h3>
+              <p class="text-xs text-mute">
+                Identify the exact coordinate <i>P(x, y)</i> where you need the slope. Place a small, distinct dot on the curve.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink text-sm">Step 2: Draw the Tangent Line with a Ruler</h3>
+              <p class="text-xs text-mute">
+                Align a straightedge or transparent ruler so that it touches the curve at point <i>P</i> and shares the exact tilt of the curve at that point. Ensure the line is balanced—it should not cross into the curve on either side of <i>P</i>. Extend this straight line across the grid.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink text-sm">Step 3: Select Two Far-Apart Points on the Tangent Line</h3>
+              <p class="text-xs text-mute">
+                Pick two points on your tangent line that intersect clean grid lines. <em>Note:</em> These points lie on the tangent line itself, not necessarily on the original curve! Choosing points that are farther apart minimizes human reading error.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink text-sm">Step 4: Compute Rise Over Run</h3>
+              <p class="text-xs text-mute">
+                Calculate the slope using: <code>m = (y<sub>2</sub> - y<sub>1</sub>) / (x<sub>2</sub> - x<sub>1</sub>)</code>. This yields the slope of the curve at point <i>P</i>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Method 2 - Calculus & The Derivative -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            3. Method 2: Finding the Exact Slope Using Calculus (Derivatives)
+          </h2>
+          <p>
+            If you know the algebraic equation for the curve <i>f(x)</i>, calculus gives you the 100% exact slope with zero estimation error:
+          </p>
+
+          <div class="p-6 rounded-md bg-canvas-soft border border-hairline text-center space-y-2 font-mono">
+            <span class="text-xs text-mute uppercase font-semibold">Definition of the Derivative</span>
+            <div class="text-xl sm:text-2xl font-bold text-violet">
+              f'(x) = lim <sub>h &rarr; 0</sub> [f(x + h) - f(x)] / h
+            </div>
+            <p class="text-xs text-mute">The derivative function f'(x) outputs the slope of the curve at any input x.</p>
+          </div>
+
+          <div class="p-5 rounded-md border border-hairline bg-canvas space-y-3">
+            <h3 class="font-bold text-ink text-sm flex items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-mono bg-success/10 text-success rounded">Quick Example</span>
+              Finding Slope of the Parabola f(x) = x<sup>2</sup> at x = 3
+            </h3>
+            <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm font-mono text-body">
+              <li>Take the derivative using the power rule: <strong>f'(x) = 2x</strong></li>
+              <li>Substitute the target point x = 3: <strong>f'(3) = 2(3) = 6</strong></li>
+              <li>The slope of the curve at x = 3 is exactly <strong>m = 6</strong>.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Section 4: Real-World Applications -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            4. Real-World Applications of Curved Slopes
+          </h2>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-1.5">
+              <span class="font-bold text-ink block text-sm">Physics &amp; Kinematics</span>
+              <p class="text-mute">On a position vs. time graph, the slope of the curve is instantaneous velocity. On a velocity curve, the slope is acceleration.</p>
+            </div>
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-1.5">
+              <span class="font-bold text-ink block text-sm">Economics &amp; Finance</span>
+              <p class="text-mute">On a nonlinear total cost curve, the slope at any production volume represents marginal cost (cost of producing one additional unit).</p>
+            </div>
+            <div class="p-4 rounded border border-hairline bg-canvas-soft space-y-1.5">
+              <span class="font-bold text-ink block text-sm">Chemistry &amp; Biology</span>
+              <p class="text-mute">On an enzymatic reaction or bacterial growth curve, the slope measures instantaneous reaction rate or population reproduction speed.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5: FAQ -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            5. Frequently Asked Questions (FAQ)
+          </h2>
+          <div class="space-y-4">
+            {faqs.map((faq) => (
+              <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-1.5">
+                <h3 class="font-bold text-ink text-sm sm:text-base">{faq.q}</h3>
+                <p class="text-xs sm:text-sm text-mute leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+      </article>
+
+      <!-- Bottom Interactive Tools Banner -->
+      <section class="mt-14 p-8 rounded-md border border-hairline bg-linear-to-b from-canvas-soft to-canvas text-center space-y-4 shadow-sm">
+        <span class="inline-block text-[11px] font-mono uppercase tracking-widest text-violet font-semibold">Plot Functions Online</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Plot Any Mathematical Curve in Seconds</h2>
+        <p class="text-xs sm:text-sm text-mute max-w-xl mx-auto leading-relaxed">
+          Open Graph Maker Online's function plotter to visualize equations like parabolas, sine waves, and exponential growth with area integration and slope inspection.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/plotter/" class="px-5 py-2.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs flex items-center gap-2">
+            <span>Open Function Plotter</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a href="/blog/how-to-find-slope-on-a-graph/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Linear Slope Guide (Rise / Run)
+          </a>
+          <a href="/learn/area-under-curve-explained/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Area Under the Curve Guide
+          </a>
+        </div>
+      </section>
+
+      <!-- Related Learning Articles -->
+      <section class="mt-12 pt-8 border-t border-hairline">
+        <h3 class="text-base font-bold text-ink mb-4">Related Math Guides &amp; Articles</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="/blog/how-to-find-slope-on-a-graph/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-link-blue block mb-1">Algebra &amp; Geometry</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-link-blue transition-colors leading-snug">
+              How to Find Slope on a Graph: Step-by-Step Rise over Run &rarr;
+            </h4>
+          </a>
+          <a href="/learn/area-under-curve-explained/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-warning-deep block mb-1">Calculus &amp; Integrals</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-warning-deep transition-colors leading-snug">
+              Understanding Area Under the Curve: Calculus &amp; Integrals &rarr;
+            </h4>
+          </a>
+          <a href="/learn/how-to-calculate-slope-and-regression/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-violet block mb-1">Regression</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-violet transition-colors leading-snug">
+              How to Calculate Slope, Y-Intercept &amp; Linear Regression &rarr;
+            </h4>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD Structured Data: BlogPosting & FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": post.title,
+      "description": post.description,
+      "datePublished": post.publishDate,
+      "dateModified": post.publishDate,
+      "author": {
+        "@type": "Organization",
+        "name": post.author.name
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Graph Maker Online",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://graphmakeronline.com/icon.png"
+        }
+      },
+      "mainEntityOfPage": "https://graphmakeronline.com/blog/how-to-find-slope-of-a-curve-on-a-graph/",
+      "image": "https://graphmakeronline.com/og-image.jpg"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.a
+        }
+      }))
+    }
+  ])} />
+</Layout>

@@ -1,0 +1,369 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { blogPosts } from '../../data/blogPosts';
+
+const post = blogPosts.find((p) => p.slug === 'how-to-find-domain-and-range-of-functions')!;
+
+const faqs = [
+  {
+    q: "How do you find the domain of a rational function with an asymptote?",
+    a: "Look for the vertical asymptote where the curve splits and shoots off toward positive or negative infinity. If a vertical asymptote is at x = c, x cannot equal c. In interval notation, the domain is written as (-∞, c) ∪ (c, ∞)."
+  },
+  {
+    q: "Why does a square root function have a restricted domain and range?",
+    a: "In real numbers, you cannot take the square root of a negative value. Therefore, the expression inside the radical must be greater than or equal to zero. Similarly, principal square roots produce non-negative outputs, restricting the range to values above the curve's starting vertex."
+  },
+  {
+    q: "What is the difference between an asymptote and a hole in a graph?",
+    a: "An asymptote occurs when a factor in the denominator cannot be cancelled, causing the function to explode to infinity as x approaches that value. A hole (removable discontinuity) occurs when a common factor cancels from both numerator and denominator, leaving an isolated open circle at that single point."
+  },
+  {
+    q: "What is the domain and range of an exponential function like f(x) = 2^x?",
+    a: "The domain is all real numbers (-∞, ∞) because you can raise 2 to any positive, negative, or zero power. The range is (0, ∞) because positive bases raised to any real power always produce strictly positive outputs, bounded below by a horizontal asymptote at y = 0."
+  },
+  {
+    q: "Can you verify domain and range algebraically after looking at a graph?",
+    a: "Yes. Always check the two primary algebraic red flags: set any denominators equal to zero to find vertical asymptotes (domain exclusions), and set any expressions inside even radicals greater than or equal to zero."
+  }
+];
+---
+
+<Layout 
+  title={`${post.title} – Graph Maker Online`}
+  description={post.description}
+  keywords="domain and range of rational functions, domain and range of radicals, asymptotes domain and range, parent functions domain, radical function range, rational function graph"
+  ogType="article"
+  publishedTime={post.publishDate}
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="blog" />
+
+    <main class="flex-1 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/blog/" class="hover:text-ink transition-colors">Blog</a>
+        <span>/</span>
+        <span class="text-ink truncate max-w-xs sm:max-w-md">{post.title}</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="mb-12 border-b border-hairline pb-10">
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span class="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold bg-violet-soft/30 dark:bg-violet-deep/30 text-violet border border-violet/20 font-mono">
+            {post.category}
+          </span>
+          <span class="text-xs text-mute font-mono">•</span>
+          <time datetime={post.publishDate} class="text-xs text-mute font-mono">{post.formattedDate}</time>
+          <span class="text-xs text-mute font-mono">•</span>
+          <span class="text-xs text-mute font-mono">{post.readTime}</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight text-ink">
+          How to Find Domain and Range of Functions: <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">Fractions, Radicals &amp; Asymptotes</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-body leading-relaxed mb-6">
+          While basic linear graphs often span all real numbers, advanced curves like rational functions, square roots, and exponential graphs feature asymptotes, holes, and restricted domains. Learn how to diagnose these restrictions visually on a graph and verify them algebraically.
+        </p>
+
+        <!-- Author Byline -->
+        <div class="flex items-center justify-between pt-4 border-t border-hairline/60">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-linear-to-tr from-violet to-highlight-pink flex items-center justify-center text-white font-bold text-sm shadow-xs">
+              GMO
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-ink">{post.author.name}</p>
+              <p class="text-[11px] text-mute">{post.author.role}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a 
+              href="/plotter/" 
+              class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs"
+            >
+              <span>Graph Equations in Plotter</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Key Concept Box -->
+      <div class="mb-12 p-6 rounded-md border border-violet/30 bg-violet-soft/10 dark:bg-violet-deep/10 space-y-3">
+        <div class="flex items-center gap-2 text-violet font-semibold text-sm">
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>The Two Cardinal Rules of Real-Valued Functions</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-body pt-1">
+          <div class="p-3 bg-canvas rounded border border-hairline space-y-1">
+            <span class="font-bold text-ink block font-mono text-xs text-error">Rule 1: Never Divide by Zero</span>
+            <span>Any x-value that makes a denominator zero creates an asymptote or hole. Exclude it from the domain!</span>
+          </div>
+          <div class="p-3 bg-canvas rounded border border-hairline space-y-1">
+            <span class="font-bold text-ink block font-mono text-xs text-link-blue">Rule 2: No Negative Radicands</span>
+            <span>The expression under an even radical (square root) must satisfy: <code>Radicand &ge; 0</code>.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article Content Sections -->
+      <article class="space-y-12 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1: Rational Functions and Asymptotes -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            1. Rational Functions: Spotting Asymptotes &amp; Discontinuities
+          </h2>
+          <p>
+            A <strong>rational function</strong> is formed by dividing two polynomials: <i>f(x) = P(x) / Q(x)</i>. When looking at its graph:
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft space-y-1.5">
+              <h3 class="font-bold text-ink text-sm">Vertical Asymptotes (Domain Gaps)</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                A vertical dotted line where the graph explodes toward +&infin; or -&infin;. The graph will never touch or cross a vertical asymptote.
+              </p>
+              <div class="text-[11px] font-mono text-ink bg-canvas p-2 rounded border border-hairline">
+                Example: <i>f(x) = 1 / (x - 3)</i> &rarr; Vertical asymptote at x = 3.<br />
+                Domain: (-&infin;, 3) &cup; (3, &infin;)
+              </div>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-link-blue bg-canvas-soft space-y-1.5">
+              <h3 class="font-bold text-ink text-sm">Horizontal Asymptotes (Range Boundaries)</h3>
+              <p class="text-xs text-mute leading-relaxed">
+                A horizontal line that the graph approaches as <i>x</i> heads toward +&infin; or -&infin;. Tells you what <i>y</i>-values are unreachable in the long run.
+              </p>
+              <div class="text-[11px] font-mono text-ink bg-canvas p-2 rounded border border-hairline">
+                Example: For <i>f(x) = 1 / (x - 3)</i>, y approaches 0 as x grows large.<br />
+                Range: (-&infin;, 0) &cup; (0, &infin;)
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Radical Functions -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            2. Square Root &amp; Radical Functions
+          </h2>
+          <p>
+            Graphs of square root functions look like half-parabolas tipped on their side. They start at a single solid endpoint (vertex) and curve off in one direction:
+          </p>
+
+          <div class="p-5 rounded-md border border-hairline bg-canvas space-y-3">
+            <h3 class="font-bold text-ink text-sm flex items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-mono bg-success/10 text-success rounded">Worked Example</span>
+              Analyzing <i>f(x) = &radic;(x - 4) + 2</i>
+            </h3>
+            
+            <div class="space-y-2 text-xs sm:text-sm font-mono bg-canvas-soft p-3 rounded border border-hairline">
+              <p><strong>1. Starting Point on Graph:</strong> The curve begins at solid point (4, 2) and bends upward and rightward.</p>
+              <p><strong>2. Domain Condition:</strong> Radicand x - 4 &ge; 0 &implies; x &ge; 4.</p>
+              <p class="text-link-blue font-bold">&rarr; Domain: [4, &infin;)</p>
+              <div class="border-t border-hairline my-1.5"></div>
+              <p><strong>3. Range Condition:</strong> Since &radic;(x - 4) &ge; 0, adding 2 gives y &ge; 2.</p>
+              <p class="text-violet font-bold">&rarr; Range: [2, &infin;)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Summary Matrix of Common Functions -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            3. Master Reference: Parent Function Domains &amp; Ranges
+          </h2>
+          <p>
+            Bookmark this reference table of standard parent functions:
+          </p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse border border-hairline">
+              <thead class="bg-canvas-soft border-b border-hairline">
+                <tr>
+                  <th class="p-3 font-semibold text-ink">Parent Function</th>
+                  <th class="p-3 font-semibold text-ink">Graph Shape</th>
+                  <th class="p-3 font-semibold text-link-blue">Domain</th>
+                  <th class="p-3 font-semibold text-violet">Range</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">
+                <tr>
+                  <td class="p-3 font-mono text-ink">f(x) = x</td>
+                  <td class="p-3 text-mute">Straight diagonal line</td>
+                  <td class="p-3 font-mono text-link-blue">(-&infin;, &infin;)</td>
+                  <td class="p-3 font-mono text-violet">(-&infin;, &infin;)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-mono text-ink">f(x) = x<sup>2</sup></td>
+                  <td class="p-3 text-mute">Parabola opening up</td>
+                  <td class="p-3 font-mono text-link-blue">(-&infin;, &infin;)</td>
+                  <td class="p-3 font-mono text-violet">[0, &infin;)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-mono text-ink">f(x) = |x|</td>
+                  <td class="p-3 text-mute">V-shaped graph</td>
+                  <td class="p-3 font-mono text-link-blue">(-&infin;, &infin;)</td>
+                  <td class="p-3 font-mono text-violet">[0, &infin;)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-mono text-ink">f(x) = &radic;x</td>
+                  <td class="p-3 text-mute">Half-parabola curve</td>
+                  <td class="p-3 font-mono text-link-blue">[0, &infin;)</td>
+                  <td class="p-3 font-mono text-violet">[0, &infin;)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-mono text-ink">f(x) = 1/x</td>
+                  <td class="p-3 text-mute">Hyperbola with asymptotes</td>
+                  <td class="p-3 font-mono text-link-blue">(-&infin;, 0) &cup; (0, &infin;)</td>
+                  <td class="p-3 font-mono text-violet">(-&infin;, 0) &cup; (0, &infin;)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-mono text-ink">f(x) = 2<sup>x</sup></td>
+                  <td class="p-3 text-mute">Exponential curve</td>
+                  <td class="p-3 font-mono text-link-blue">(-&infin;, &infin;)</td>
+                  <td class="p-3 font-mono text-violet">(0, &infin;)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 4: Piecewise Graphs -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            4. Handling Piecewise Function Graphs
+          </h2>
+          <p>
+            Piecewise graphs stitch different equations across different sections of the domain. When reading domain and range on a piecewise graph:
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-mute">
+            <li><strong>Check where the pieces meet:</strong> If one piece ends with a solid dot (&bull;) and the other begins with an open circle (&cir;) at the same x-value, that x-value IS included in the domain!</li>
+            <li><strong>Watch for empty jumps:</strong> If there is a horizontal gap between two pieces where no graph exists, use a union symbol <code>&cup;</code> to skip the gap: <code>[-5, -1) &cup; [2, 7]</code>.</li>
+            <li><strong>Trace overlapping vertical ranges:</strong> Even if there is a jump discontinuity, the outputs of the two pieces might overlap in y-values, creating a continuous single range interval.</li>
+          </ul>
+        </section>
+
+        <!-- Section 5: FAQ -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            5. Frequently Asked Questions (FAQ)
+          </h2>
+          <div class="space-y-4">
+            {faqs.map((faq) => (
+              <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-1.5">
+                <h3 class="font-bold text-ink text-sm sm:text-base">{faq.q}</h3>
+                <p class="text-xs sm:text-sm text-mute leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+      </article>
+
+      <!-- Bottom Interactive Tools Banner -->
+      <section class="mt-14 p-8 rounded-md border border-hairline bg-linear-to-b from-canvas-soft to-canvas text-center space-y-4 shadow-sm">
+        <span class="inline-block text-[11px] font-mono uppercase tracking-widest text-violet font-semibold">Test Any Equation</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Plot Mathematical Equations Online</h2>
+        <p class="text-xs sm:text-sm text-mute max-w-xl mx-auto leading-relaxed">
+          Open Graph Maker Online's function plotter to visualize rational asymptotes, parabolas, radicals, and trigonometric equations in real time.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/plotter/" class="px-5 py-2.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs flex items-center gap-2">
+            <span>Launch Function Plotter</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a href="/blog/how-to-find-domain-and-range-of-a-graph/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Master Domain &amp; Range Guide
+          </a>
+          <a href="/blog/how-to-find-slope-of-a-curve-on-a-graph/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Slope of a Curve Guide
+          </a>
+        </div>
+      </section>
+
+      <!-- Related Learning Articles -->
+      <section class="mt-12 pt-8 border-t border-hairline">
+        <h3 class="text-base font-bold text-ink mb-4">Related Blog Posts &amp; Guides</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="/blog/how-to-find-domain-and-range-of-a-graph/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-cyan-deep block mb-1">Foundations</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-cyan-deep transition-colors leading-snug">
+              How to Find Domain and Range of a Graph: Step-by-Step &rarr;
+            </h4>
+          </a>
+          <a href="/blog/domain-and-range-discrete-vs-continuous-graphs/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-link-blue block mb-1">Set Theory</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-link-blue transition-colors leading-snug">
+              Domain &amp; Range of Discrete vs Continuous Graphs &rarr;
+            </h4>
+          </a>
+          <a href="/learn/cartesian-coordinates-math-guide/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-violet block mb-1">Geometry</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-violet transition-colors leading-snug">
+              The Cartesian Coordinate System: History &amp; Math &rarr;
+            </h4>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD Structured Data: BlogPosting & FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": post.title,
+      "description": post.description,
+      "datePublished": post.publishDate,
+      "dateModified": post.publishDate,
+      "author": {
+        "@type": "Organization",
+        "name": post.author.name
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Graph Maker Online",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://graphmakeronline.com/icon.png"
+        }
+      },
+      "mainEntityOfPage": "https://graphmakeronline.com/blog/how-to-find-domain-and-range-of-functions/",
+      "image": "https://graphmakeronline.com/og-image.jpg"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.a
+        }
+      }))
+    }
+  ])} />
+</Layout>

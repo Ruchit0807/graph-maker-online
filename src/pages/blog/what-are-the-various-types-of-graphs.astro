@@ -1,0 +1,545 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { blogPosts } from '../../data/blogPosts';
+
+const post = blogPosts.find((p) => p.slug === 'what-are-the-various-types-of-graphs')!;
+
+const faqs = [
+  {
+    q: "What are the most common types of graphs used in everyday life?",
+    a: "The most universally used graphs are bar graphs (for comparing distinct categories), line graphs (for tracking changes over time), pie charts (for showing proportions of a whole), scatter plots (for showing correlations), and histograms (for displaying frequency distributions)."
+  },
+  {
+    q: "What is the difference between a bar graph and a histogram?",
+    a: "A bar graph compares discrete, separate categories (such as brand names or departments) with visible spaces between the bars. A histogram displays the frequency distribution of a single continuous numerical variable (such as exam scores or ages), grouped into continuous numerical bins with touching bars."
+  },
+  {
+    q: "When should I use a line graph instead of a scatter plot?",
+    a: "Use a line graph when you have sequential, chronological, or continuous data (like stock prices over days or temperature over hours) where adjacent points are logically connected. Use a scatter plot when you have pairs of independent observations (like height vs. shoe size) and you want to investigate whether a relationship or correlation exists."
+  },
+  {
+    q: "Why do data experts advise against using pie charts with many slices?",
+    a: "The human eye struggles to accurately judge small differences in 2D circular angles and wedge areas. When a pie chart has more than 5 to 7 slices, it becomes cluttered and hard to read. A horizontal bar chart is far superior for comparing many categories."
+  },
+  {
+    q: "Where can I make all these various types of graphs for free?",
+    a: "Graph Maker Online (graphmakeronline.com) offers free, browser-based dedicated makers for bar graphs, line graphs, pie charts, scatter plots, histograms, area charts, mathematical coordinate plotting, and printable millimeter engineering paper with zero signup."
+  }
+];
+---
+
+<Layout 
+  title={`${post.title} – Graph Maker Online`}
+  description={post.description}
+  keywords="various types of graphs, types of graphs, all types of graphs, different types of charts, bar graph vs line graph, scatter plot vs histogram, graph classification guide"
+  ogType="article"
+  publishedTime={post.publishDate}
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="blog" />
+
+    <main class="flex-1 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/blog/" class="hover:text-ink transition-colors">Blog</a>
+        <span>/</span>
+        <span class="text-ink truncate max-w-xs sm:max-w-md">{post.title}</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="mb-12 border-b border-hairline pb-10">
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span class="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold bg-violet-soft/30 dark:bg-violet-deep/30 text-violet border border-violet/20 font-mono">
+            {post.category}
+          </span>
+          <span class="text-xs text-mute font-mono">•</span>
+          <time datetime={post.publishDate} class="text-xs text-mute font-mono">{post.formattedDate}</time>
+          <span class="text-xs text-mute font-mono">•</span>
+          <span class="text-xs text-mute font-mono">{post.readTime}</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight text-ink">
+          What Are the Various Types of Graphs? <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">The Complete Visual Guide</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-body leading-relaxed mb-6">
+          Graphs are humanity's most powerful visual language for translating raw numbers into intuitive understanding. But with dozens of chart formats available—from simple bar graphs to logarithmic coordinate grids—how do you know what each graph represents and when to use it? Here is your complete guide to the various types of graphs.
+        </p>
+
+        <!-- Author Byline & Quick CTA -->
+        <div class="flex items-center justify-between pt-4 border-t border-hairline/60">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-linear-to-tr from-violet to-link-blue flex items-center justify-center text-white font-bold text-sm shadow-xs">
+              GMO
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-ink">{post.author.name}</p>
+              <p class="text-[11px] text-mute">{post.author.role}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a 
+              href="/plotter/" 
+              class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs"
+            >
+              <span>Explore Graph Tools</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Key Takeaway Box -->
+      <div class="mb-12 p-6 rounded-md border border-violet/30 bg-violet-soft/10 dark:bg-violet-deep/10 space-y-3">
+        <div class="flex items-center gap-2 text-violet font-semibold text-sm">
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>The 4 Primary Goals of Any Graph</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-body pt-1">
+          <div class="p-3 bg-canvas rounded border border-hairline space-y-1">
+            <span class="font-bold text-ink block font-mono text-xs text-link-blue">1. Comparison (Ranking &amp; Change)</span>
+            <span>Comparing values across distinct categories (Bar Chart) or over time (Line Graph).</span>
+          </div>
+          <div class="p-3 bg-canvas rounded border border-hairline space-y-1">
+            <span class="font-bold text-ink block font-mono text-xs text-violet">2. Composition (Part-to-Whole)</span>
+            <span>Visualizing how parts contribute to a 100% total (Pie Chart, Stacked Bar, Area Chart).</span>
+          </div>
+          <div class="p-3 bg-canvas rounded border border-hairline space-y-1">
+            <span class="font-bold text-ink block font-mono text-xs text-cyan-deep">3. Distribution (Spread &amp; Frequency)</span>
+            <span>Showing how values cluster, spread, or skew across numerical intervals (Histogram, Box Plot).</span>
+          </div>
+          <div class="p-3 bg-canvas rounded border border-hairline space-y-1">
+            <span class="font-bold text-ink block font-mono text-xs text-highlight-pink">4. Relationship (Correlation &amp; Trends)</span>
+            <span>Examining connections between two continuous numerical variables (Scatter Plot, Regression).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article Content Sections -->
+      <article class="space-y-12 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1: Detailed Breakdown of the 9 Main Types of Graphs -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-8">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+              <span class="h-5 w-1 bg-violet rounded-full"></span>
+              1. The 9 Most Important Types of Graphs Explained
+            </h2>
+            <p class="text-sm text-mute mt-2">
+              Here is an in-depth breakdown of each graph type, how it visually encodes data, and its ideal use cases.
+            </p>
+          </div>
+
+          <!-- Type 1: Bar Graph -->
+          <div class="space-y-3 border-l-2 border-link-blue pl-4 sm:pl-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink flex items-center gap-2">
+                <span class="text-xs font-mono text-link-blue bg-link-blue/10 px-2 py-0.5 rounded">Type 1</span>
+                Bar Graphs &amp; Column Charts
+              </h3>
+              <a href="/bar-graph-maker/" class="text-xs font-semibold text-link-blue hover:underline">Use Bar Maker &rarr;</a>
+            </div>
+            <p class="text-xs sm:text-sm text-mute">
+              <strong>Best For:</strong> Comparing discrete, non-continuous categories.
+            </p>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">
+              Bar graphs represent categorical values through the lengths or heights of rectangular bars originating from a common zero baseline. They can be oriented vertically (column chart) or horizontally (horizontal bar graph).
+            </p>
+            <div class="p-3 bg-canvas-soft rounded border border-hairline text-xs space-y-1">
+              <p><strong>Variations:</strong> Grouped bar charts (for comparing multi-series categories side-by-side) and Stacked bar charts (for showing sub-component contributions).</p>
+              <p><strong>Real-World Example:</strong> Comparing quarterly revenue across five product lines, or counting votes for political candidates.</p>
+            </div>
+          </div>
+
+          <!-- Type 2: Line Graph -->
+          <div class="space-y-3 border-l-2 border-cyan-deep pl-4 sm:pl-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink flex items-center gap-2">
+                <span class="text-xs font-mono text-cyan-deep bg-cyan-deep/10 px-2 py-0.5 rounded">Type 2</span>
+                Line Graphs (Time-Series)
+              </h3>
+              <a href="/line-graph-maker/" class="text-xs font-semibold text-cyan-deep hover:underline">Use Line Maker &rarr;</a>
+            </div>
+            <p class="text-xs sm:text-sm text-mute">
+              <strong>Best For:</strong> Tracking continuous progression and rate of change over time.
+            </p>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">
+              Line graphs connect sequential data points with continuous line segments. The slope between points communicates the speed and direction of change.
+            </p>
+            <div class="p-3 bg-canvas-soft rounded border border-hairline text-xs space-y-1">
+              <p><strong>Key Advantage:</strong> Makes trends, cycles, spikes, and seasonal drops immediately visible at a glance.</p>
+              <p><strong>Real-World Example:</strong> Tracking daily stock prices, measuring temperature fluctuation over 24 hours, or monitoring heart rate.</p>
+            </div>
+          </div>
+
+          <!-- Type 3: Scatter Plot -->
+          <div class="space-y-3 border-l-2 border-highlight-pink pl-4 sm:pl-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink flex items-center gap-2">
+                <span class="text-xs font-mono text-highlight-pink bg-highlight-pink/10 px-2 py-0.5 rounded">Type 3</span>
+                Scatter Plots &amp; Trendlines
+              </h3>
+              <a href="/scatter-plot-maker/" class="text-xs font-semibold text-highlight-pink hover:underline">Use Scatter Maker &rarr;</a>
+            </div>
+            <p class="text-xs sm:text-sm text-mute">
+              <strong>Best For:</strong> Investigating relationships, correlations, and clusters between two continuous variables.
+            </p>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">
+              Each point on a scatter plot represents an individual observation with coordinates <i>(x, y)</i>. Unlike a line graph, points are not joined by sequential line segments. Instead, an algebraic line of best fit (linear regression) is fitted through the cloud of points.
+            </p>
+            <div class="p-3 bg-canvas-soft rounded border border-hairline text-xs space-y-1">
+              <p><strong>Mathematical Metric:</strong> Pearson correlation coefficient (<i>r</i>) and coefficient of determination (<i>R²</i>).</p>
+              <p><strong>Real-World Example:</strong> Studying the correlation between study hours and exam scores, or engine horsepower and fuel efficiency.</p>
+            </div>
+          </div>
+
+          <!-- Type 4: Pie Chart -->
+          <div class="space-y-3 border-l-2 border-warning-deep pl-4 sm:pl-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink flex items-center gap-2">
+                <span class="text-xs font-mono text-warning-deep bg-warning-deep/10 px-2 py-0.5 rounded">Type 4</span>
+                Pie Charts &amp; Donut Charts
+              </h3>
+              <a href="/pie-chart-maker/" class="text-xs font-semibold text-warning-deep hover:underline">Use Pie Maker &rarr;</a>
+            </div>
+            <p class="text-xs sm:text-sm text-mute">
+              <strong>Best For:</strong> Visualizing static part-to-whole percentage compositions (summing to 100%).
+            </p>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">
+              A circular graph divided into proportional radial slices. The arc length and central angle of each slice correspond directly to its proportion of the total pie.
+            </p>
+            <div class="p-3 bg-canvas-soft rounded border border-hairline text-xs space-y-1">
+              <p><strong>Golden Rule:</strong> Keep slices between 2 and 6. For 7+ categories, switch to a horizontal bar chart for superior legibility.</p>
+              <p><strong>Real-World Example:</strong> Budget allocation breakdown, market share percentages among top 4 competitors.</p>
+            </div>
+          </div>
+
+          <!-- Type 5: Histogram -->
+          <div class="space-y-3 border-l-2 border-violet pl-4 sm:pl-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink flex items-center gap-2">
+                <span class="text-xs font-mono text-violet bg-violet/10 px-2 py-0.5 rounded">Type 5</span>
+                Histograms (Frequency Distributions)
+              </h3>
+              <a href="/histogram-maker/" class="text-xs font-semibold text-violet hover:underline">Use Histogram Maker &rarr;</a>
+            </div>
+            <p class="text-xs sm:text-sm text-mute">
+              <strong>Best For:</strong> Analyzing the shape, central tendency, and spread of continuous numerical data.
+            </p>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">
+              While a histogram resembles a vertical bar chart, it groups a single continuous variable into adjacent numerical ranges called <strong>bins</strong> (e.g. 0–10, 10–20, 20–30). The bars touch each other to indicate continuous intervals.
+            </p>
+            <div class="p-3 bg-canvas-soft rounded border border-hairline text-xs space-y-1">
+              <p><strong>Identifies:</strong> Normal bell curves, right-skewness, left-skewness, outliers, and bimodal distributions.</p>
+              <p><strong>Real-World Example:</strong> Age distribution of a hospital patient population, distribution of test scores across 500 students.</p>
+            </div>
+          </div>
+
+          <!-- Type 6: Area Chart -->
+          <div class="space-y-3 border-l-2 border-link-blue pl-4 sm:pl-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink flex items-center gap-2">
+                <span class="text-xs font-mono text-link-blue bg-link-blue/10 px-2 py-0.5 rounded">Type 6</span>
+                Area Charts &amp; Stacked Area Graphs
+              </h3>
+              <a href="/area-chart-maker/" class="text-xs font-semibold text-link-blue hover:underline">Use Area Maker &rarr;</a>
+            </div>
+            <p class="text-xs sm:text-sm text-mute">
+              <strong>Best For:</strong> Displaying cumulative volume over time and part-to-whole evolution.
+            </p>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">
+              An area chart is essentially a line graph where the region between the line and the horizontal axis is shaded with color. In mathematics, this shaded region represents the <strong>definite integral</strong> (area under the curve).
+            </p>
+            <div class="p-3 bg-canvas-soft rounded border border-hairline text-xs space-y-1">
+              <p><strong>Real-World Example:</strong> Total website traffic over a year, broken down into stacked channels (organic search, direct, social, paid).</p>
+            </div>
+          </div>
+
+          <!-- Type 7: Cartesian Coordinate Graph -->
+          <div class="space-y-3 border-l-2 border-cyan-deep pl-4 sm:pl-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink flex items-center gap-2">
+                <span class="text-xs font-mono text-cyan-deep bg-cyan-deep/10 px-2 py-0.5 rounded">Type 7</span>
+                Cartesian Coordinate Graphs (X, Y Plane)
+              </h3>
+              <a href="/plotter/" class="text-xs font-semibold text-cyan-deep hover:underline">Open Plotter &rarr;</a>
+            </div>
+            <p class="text-xs sm:text-sm text-mute">
+              <strong>Best For:</strong> Geometry, calculus curves, algebraic equations, and scientific vector plotting.
+            </p>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">
+              Consists of two perpendicular axes—the horizontal X-axis and the vertical Y-axis—intersecting at the origin (0, 0) and dividing space into four quadrants (I, II, III, IV).
+            </p>
+            <div class="p-3 bg-canvas-soft rounded border border-hairline text-xs space-y-1">
+              <p><strong>Function Plotting:</strong> Plotting parabolas, cubic curves, trigonometry waves like <i>y = sin(x)</i>, and vector arrows.</p>
+              <p><strong>Real-World Example:</strong> High school and college algebra, kinematics velocity-displacement trajectories, engineering modeling.</p>
+            </div>
+          </div>
+
+          <!-- Type 8: Polar Coordinate Graph -->
+          <div class="space-y-3 border-l-2 border-highlight-pink pl-4 sm:pl-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink flex items-center gap-2">
+                <span class="text-xs font-mono text-highlight-pink bg-highlight-pink/10 px-2 py-0.5 rounded">Type 8</span>
+                Polar Coordinate Graphs (r, &theta;)
+              </h3>
+              <a href="/print-graph-paper/" class="text-xs font-semibold text-highlight-pink hover:underline">View Polar Grids &rarr;</a>
+            </div>
+            <p class="text-xs sm:text-sm text-mute">
+              <strong>Best For:</strong> Angular direction, rotational dynamics, navigation, and periodic circular motion.
+            </p>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">
+              Instead of horizontal and vertical distances, points are defined by a radius <i>r</i> (distance from center) and an angle &theta; (measured in degrees or radians from the positive horizontal axis).
+            </p>
+            <div class="p-3 bg-canvas-soft rounded border border-hairline text-xs space-y-1">
+              <p><strong>Real-World Example:</strong> Radar tracking, microphone audio pickup patterns, acoustic dispersion, radio antenna directional gain.</p>
+            </div>
+          </div>
+
+          <!-- Type 9: Logarithmic Graph Paper -->
+          <div class="space-y-3 border-l-2 border-warning-deep pl-4 sm:pl-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink flex items-center gap-2">
+                <span class="text-xs font-mono text-warning-deep bg-warning-deep/10 px-2 py-0.5 rounded">Type 9</span>
+                Logarithmic &amp; Semi-Log Graphs
+              </h3>
+              <a href="/engineering-graph-paper/" class="text-xs font-semibold text-warning-deep hover:underline">Engineering Grids &rarr;</a>
+            </div>
+            <p class="text-xs sm:text-sm text-mute">
+              <strong>Best For:</strong> Power-law phenomena, exponential growth, and datasets spanning multiple orders of magnitude.
+            </p>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">
+              Uses logarithmic decade scaling (1, 10, 100, 1000) along one axis (semi-log) or both axes (log-log). This transforms sharp exponential curves into straight lines for easy slope analysis.
+            </p>
+            <div class="p-3 bg-canvas-soft rounded border border-hairline text-xs space-y-1">
+              <p><strong>Real-World Example:</strong> Sound decibels, earthquake Richter scale, radioactive decay half-life, viral infection exponential growth.</p>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Section 2: Master Decision Matrix -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            2. Master Graph Selection Decision Matrix
+          </h2>
+          <p>
+            Use this cheat sheet to instantly match your data format to the optimal graph:
+          </p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse border border-hairline">
+              <thead class="bg-canvas-soft border-b border-hairline">
+                <tr>
+                  <th class="p-3 font-semibold text-ink">Graph Type</th>
+                  <th class="p-3 font-semibold text-link-blue">Data Type</th>
+                  <th class="p-3 font-semibold text-ink">Analytical Goal</th>
+                  <th class="p-3 font-semibold text-ink">Recommended Tool</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">
+                <tr>
+                  <td class="p-3 font-bold text-ink">Bar Graph</td>
+                  <td class="p-3 text-mute">1 Categorical + 1 Numerical</td>
+                  <td class="p-3 text-mute">Compare discrete items</td>
+                  <td class="p-3"><a href="/bar-graph-maker/" class="text-link-blue font-semibold hover:underline">Bar Graph Maker</a></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-ink">Line Graph</td>
+                  <td class="p-3 text-mute">Continuous Numerical vs Time</td>
+                  <td class="p-3 text-mute">Track rate of change &amp; trends</td>
+                  <td class="p-3"><a href="/line-graph-maker/" class="text-link-blue font-semibold hover:underline">Line Graph Maker</a></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-ink">Scatter Plot</td>
+                  <td class="p-3 text-mute">2 Continuous Numerical Variables</td>
+                  <td class="p-3 text-mute">Measure correlation &amp; regression</td>
+                  <td class="p-3"><a href="/scatter-plot-maker/" class="text-link-blue font-semibold hover:underline">Scatter Plot Maker</a></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-ink">Pie Chart</td>
+                  <td class="p-3 text-mute">Categorical Proportions (&le; 6)</td>
+                  <td class="p-3 text-mute">Part-to-whole percentage share</td>
+                  <td class="p-3"><a href="/pie-chart-maker/" class="text-link-blue font-semibold hover:underline">Pie Chart Maker</a></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-ink">Histogram</td>
+                  <td class="p-3 text-mute">1 Continuous Numerical Variable</td>
+                  <td class="p-3 text-mute">Evaluate spread, shape &amp; skew</td>
+                  <td class="p-3"><a href="/histogram-maker/" class="text-link-blue font-semibold hover:underline">Histogram Maker</a></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-ink">Area Chart</td>
+                  <td class="p-3 text-mute">Numerical Variable vs Time</td>
+                  <td class="p-3 text-mute">Show volume &amp; area under curve</td>
+                  <td class="p-3"><a href="/area-chart-maker/" class="text-link-blue font-semibold hover:underline">Area Chart Maker</a></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-ink">Cartesian Coordinate</td>
+                  <td class="p-3 text-mute">(X, Y) Pairs &amp; Math Equations</td>
+                  <td class="p-3 text-mute">Geometry, slope &amp; functions</td>
+                  <td class="p-3"><a href="/plotter/" class="text-link-blue font-semibold hover:underline">Interactive Plotter</a></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-ink">Logarithmic Grid</td>
+                  <td class="p-3 text-mute">Exponential / Decibel Data</td>
+                  <td class="p-3 text-mute">Linearize exponential growth</td>
+                  <td class="p-3"><a href="/engineering-graph-paper/" class="text-link-blue font-semibold hover:underline">Engineering Paper</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 3: The 3-Step Selection Framework -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            3. How to Choose the Right Graph in 3 Steps
+          </h2>
+          
+          <div class="space-y-3 pt-2 text-xs sm:text-sm">
+            <div class="p-4 rounded border-l-2 border-link-blue bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">Step 1: Check Your Data Types</h3>
+              <p class="text-mute">
+                Is your independent variable discrete text categories (e.g. car models) or continuous numbers (e.g. time in seconds)? Discrete data calls for bar graphs; continuous data calls for line graphs or scatter plots.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">Step 2: Define the Core Question</h3>
+              <p class="text-mute">
+                Do you want to show ranking (bar), trends over time (line), correlation (scatter), frequency distribution (histogram), or proportions of a total (pie)?
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-cyan-deep bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">Step 3: Keep It Simple</h3>
+              <p class="text-mute">
+                Never use a complex or 3D graph when a clean, 2D bar chart or line plot answers the question with zero confusion.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: FAQ -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            4. Frequently Asked Questions (FAQ)
+          </h2>
+          <div class="space-y-4">
+            {faqs.map((faq) => (
+              <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-1.5">
+                <h3 class="font-bold text-ink text-sm sm:text-base">{faq.q}</h3>
+                <p class="text-xs sm:text-sm text-mute leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+      </article>
+
+      <!-- Bottom Interactive Tools Banner -->
+      <section class="mt-14 p-8 rounded-md border border-hairline bg-linear-to-b from-canvas-soft to-canvas text-center space-y-4 shadow-sm">
+        <span class="inline-block text-[11px] font-mono uppercase tracking-widest text-violet font-semibold">Make Any Graph Online</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Create Your Graph for Free Today</h2>
+        <p class="text-xs sm:text-sm text-mute max-w-xl mx-auto leading-relaxed">
+          No signup, no subscriptions, and no watermarks. Open any of our dedicated chart makers or the interactive coordinate plotter now.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/plotter/" class="px-5 py-2.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs flex items-center gap-2">
+            <span>Interactive Coordinate Plotter</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a href="/bar-graph-maker/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Bar Graph Maker
+          </a>
+          <a href="/line-graph-maker/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Line Graph Maker
+          </a>
+          <a href="/pie-chart-maker/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Pie Chart Maker
+          </a>
+        </div>
+      </section>
+
+      <!-- Related Learning Articles -->
+      <section class="mt-12 pt-8 border-t border-hairline">
+        <h3 class="text-base font-bold text-ink mb-4">Related Guides &amp; Tutorials</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="/learn/choosing-the-right-graph/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-link-blue block mb-1">Knowledge Hub</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-link-blue transition-colors leading-snug">
+              Complete Guide to Choosing the Right Graph for Your Data &rarr;
+            </h4>
+          </a>
+          <a href="/blog/where-can-i-find-a-good-graph-maker/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-violet block mb-1">Tool Reviews</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-violet transition-colors leading-snug">
+              Where Can I Find a Good Graph Maker? (Top Free Tools) &rarr;
+            </h4>
+          </a>
+          <a href="/learn/bar-chart-vs-histogram/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-cyan-deep block mb-1">Statistics</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-cyan-deep transition-colors leading-snug">
+              Bar Chart vs. Histogram: Key Differences &amp; Use Cases &rarr;
+            </h4>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD Structured Data: BlogPosting & FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": post.title,
+      "description": post.description,
+      "datePublished": post.publishDate,
+      "dateModified": post.publishDate,
+      "author": {
+        "@type": "Organization",
+        "name": post.author.name
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Graph Maker Online",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://graphmakeronline.com/icon.png"
+        }
+      },
+      "mainEntityOfPage": "https://graphmakeronline.com/blog/what-are-the-various-types-of-graphs/",
+      "image": "https://graphmakeronline.com/og-image.jpg"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.a
+        }
+      }))
+    }
+  ])} />
+</Layout>

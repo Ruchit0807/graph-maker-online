@@ -1,9 +1,13 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
 interface Props {
   initialTitle?: string;
 }
 
 const { initialTitle = "My Line Graph" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <div class="w-full bg-canvas text-ink border-b border-hairline transition-colors duration-150" id="line-chart-app">
@@ -26,25 +30,25 @@ const { initialTitle = "My Line Graph" } = Astro.props;
       <!-- Export Buttons -->
       <div class="flex items-center gap-2 flex-wrap">
         <button id="line-export-png" class="h-8 px-3 text-xs font-semibold rounded-sm bg-primary text-on-primary hover:bg-primary/90 transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer">
-          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="h-3.5 w-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
-          <span>Download PNG</span>
+          <span>{t('tool.downloadPng')}</span>
         </button>
         <button id="line-export-svg" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
-          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="h-3.5 w-3.5 text-mute" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
           </svg>
-          <span>Export SVG</span>
+          <span>{t('tool.exportSvg')}</span>
         </button>
         <button id="line-print" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas hover:bg-canvas-soft-2 transition-colors flex items-center gap-1.5 cursor-pointer">
-          <svg class="h-3.5 w-3.5 text-mute" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="h-3.5 w-3.5 text-mute" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
           </svg>
-          <span>Print</span>
+          <span>{t('tool.print')}</span>
         </button>
         <button id="line-sample-data" class="h-8 px-3 text-xs font-medium rounded-sm border border-hairline bg-canvas-soft hover:bg-canvas-soft-2 transition-colors flex items-center gap-1 text-violet cursor-pointer">
-          <span>Load Example</span>
+          <span>{t('tool.loadExample')}</span>
         </button>
       </div>
     </div>
@@ -59,16 +63,16 @@ const { initialTitle = "My Line Graph" } = Astro.props;
         <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs space-y-3">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Chart Headers &amp; Labels</h3>
           <div>
-            <label class="block text-[11px] font-medium text-mute mb-1">Chart Title</label>
+            <label for="line-title-input" class="block text-[11px] font-medium text-mute mb-1">{t('tool.chartTitle')}</label>
             <input type="text" id="line-title-input" value={initialTitle} class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Temperature Over Time" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-medium text-mute mb-1">X-Axis Label</label>
+              <label for="line-xaxis-input" class="block text-[11px] font-medium text-mute mb-1">{t('tool.xAxisLabel')}</label>
               <input type="text" id="line-xaxis-input" value="Time (Months)" class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Month" />
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-mute mb-1">Y-Axis Label</label>
+              <label for="line-yaxis-input" class="block text-[11px] font-medium text-mute mb-1">{t('tool.yAxisLabel')}</label>
               <input type="text" id="line-yaxis-input" value="Value (°C)" class="w-full h-8 px-2.5 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none" placeholder="e.g. Temperature" />
             </div>
           </div>
@@ -88,7 +92,7 @@ const { initialTitle = "My Line Graph" } = Astro.props;
                   <th class="p-2 text-[10px] font-medium text-mute uppercase w-8">#</th>
                   <th class="p-2 text-[10px] font-medium text-mute uppercase">X Value / Label</th>
                   <th class="p-2 text-[10px] font-medium text-mute uppercase w-28">Y Value</th>
-                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8"></th>
+                  <th class="p-2 text-[10px] font-medium text-mute uppercase w-8"><span class="sr-only">Actions</span></th>
                 </tr>
               </thead>
               <tbody id="line-table-body" class="divide-y divide-hairline">
@@ -116,7 +120,7 @@ const { initialTitle = "My Line Graph" } = Astro.props;
           
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-medium text-mute mb-1">Line Curve Type</label>
+              <label for="line-curve-type" class="block text-[11px] font-medium text-mute mb-1">Line Curve Type</label>
               <select id="line-curve-type" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
                 <option value="smooth">Smooth Spline Curve</option>
                 <option value="straight">Straight Segments</option>
@@ -124,7 +128,7 @@ const { initialTitle = "My Line Graph" } = Astro.props;
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-mute mb-1">Line Color</label>
+              <label for="line-color-select" class="block text-[11px] font-medium text-mute mb-1">Line Color</label>
               <select id="line-color-select" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
                 <option value="#7928ca">Violet (#7928ca)</option>
                 <option value="#0070f3">Electric Blue (#0070f3)</option>
@@ -138,7 +142,7 @@ const { initialTitle = "My Line Graph" } = Astro.props;
 
           <div class="grid grid-cols-3 gap-3">
             <div>
-              <label class="block text-[11px] font-medium text-mute mb-1">Stroke Width</label>
+              <label for="line-stroke-width" class="block text-[11px] font-medium text-mute mb-1">Stroke Width</label>
               <select id="line-stroke-width" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
                 <option value="2">2px Normal</option>
                 <option value="3" selected>3px Bold</option>
@@ -147,7 +151,7 @@ const { initialTitle = "My Line Graph" } = Astro.props;
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-mute mb-1">Fill Area</label>
+              <label for="line-fill-area" class="block text-[11px] font-medium text-mute mb-1">Fill Area</label>
               <select id="line-fill-area" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
                 <option value="gradient" selected>Soft Gradient</option>
                 <option value="none">No Fill (Line Only)</option>
@@ -155,7 +159,7 @@ const { initialTitle = "My Line Graph" } = Astro.props;
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-mute mb-1">Point Markers</label>
+              <label for="line-show-dots" class="block text-[11px] font-medium text-mute mb-1">Point Markers</label>
               <select id="line-show-dots" class="w-full h-8 px-2 text-xs bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none">
                 <option value="dots" selected>Circles</option>
                 <option value="values">Circles + Values</option>
@@ -205,6 +209,8 @@ const { initialTitle = "My Line Graph" } = Astro.props;
 </div>
 
 <script>
+  import { escapeXml, exportChartSvg, exportChartPng, printChart } from '../../scripts/chartUtils';
+
   interface LinePoint {
     xLabel: string;
     yVal: number;
@@ -246,14 +252,14 @@ const { initialTitle = "My Line Graph" } = Astro.props;
       tr.innerHTML = `
         <td class="p-2 font-mono text-[10px] text-mute">${idx + 1}</td>
         <td class="p-2">
-          <input type="text" value="${point.xLabel}" data-idx="${idx}" class="line-x-input w-full h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs" />
+          <input type="text" value="${escapeXml(point.xLabel)}" data-idx="${idx}" aria-label="Row ${idx + 1} X Label" class="line-x-input w-full h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs" />
         </td>
         <td class="p-2">
-          <input type="number" step="any" value="${point.yVal}" data-idx="${idx}" class="line-y-input w-28 h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs font-mono" />
+          <input type="number" step="any" value="${point.yVal}" data-idx="${idx}" aria-label="Row ${idx + 1} Y Value" class="line-y-input w-28 h-7 px-2 bg-canvas-soft border border-hairline rounded-sm focus:border-primary focus:outline-none text-xs font-mono" />
         </td>
         <td class="p-2 text-center">
-          <button data-idx="${idx}" class="line-delete-btn text-mute hover:text-error transition-colors p-1 cursor-pointer" title="Remove point">
-            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <button data-idx="${idx}" aria-label="Remove point ${idx + 1}" class="line-delete-btn text-mute hover:text-error transition-colors p-1 cursor-pointer" title="Remove point">
+            <svg class="h-3.5 w-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
             </svg>
           </button>
@@ -362,8 +368,8 @@ const { initialTitle = "My Line Graph" } = Astro.props;
       </defs>
       <style>
         .line-title { font-family: 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: currentColor; }
-        .line-axis-label { font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #888888; text-anchor: middle; }
-        .line-tick-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #888888; }
+        .line-axis-label { font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #757575; text-anchor: middle; }
+        .line-tick-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #757575; }
         .line-x-label { font-family: 'Inter', system-ui, sans-serif; font-size: 10.5px; fill: currentColor; }
         .line-dot-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; fill: currentColor; }
         .line-grid { stroke: #ebebeb; stroke-dasharray: 2 2; stroke-width: 1; }
@@ -476,19 +482,6 @@ const { initialTitle = "My Line Graph" } = Astro.props;
     svgElem.innerHTML = svgContent;
   }
 
-  function escapeXml(str: string) {
-    return str.replace(/[<>&'"]/g, (c) => {
-      switch (c) {
-        case '<': return '&lt;';
-        case '>': return '&gt;';
-        case '&': return '&amp;';
-        case '\'': return '&apos;';
-        case '"': return '&quot;';
-        default: return c;
-      }
-    });
-  }
-
   titleInput?.addEventListener('input', renderSVG);
   xaxisInput?.addEventListener('input', renderSVG);
   yaxisInput?.addEventListener('input', renderSVG);
@@ -528,47 +521,15 @@ const { initialTitle = "My Line Graph" } = Astro.props;
 
   // Export functions
   document.getElementById('line-export-svg')?.addEventListener('click', () => {
-    if (!svgElem) return;
-    const svgData = new XMLSerializer().serializeToString(svgElem);
-    const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'line-graph'}.svg`;
-    a.click();
-    URL.revokeObjectURL(url);
+    exportChartSvg(svgElem, titleInput?.value, 'line-graph', 'line');
   });
 
   document.getElementById('line-export-png')?.addEventListener('click', () => {
-    if (!svgElem) return;
-    const svgData = new XMLSerializer().serializeToString(svgElem);
-    const canvas = document.createElement('canvas');
-    const scale = 2;
-    canvas.width = 640 * scale;
-    canvas.height = 430 * scale;
-    const ctx = canvas.getContext('2d');
-    const img = new Image();
-    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(svgBlob);
-
-    img.onload = () => {
-      if (ctx) {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const pngUrl = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = pngUrl;
-        a.download = `${titleInput?.value.toLowerCase().replace(/\s+/g, '-') || 'line-graph'}.png`;
-        a.click();
-        URL.revokeObjectURL(url);
-      }
-    };
-    img.src = url;
+    exportChartPng(svgElem, titleInput?.value, 'line-graph', 'line', 640, 430);
   });
 
   document.getElementById('line-print')?.addEventListener('click', () => {
-    window.print();
+    printChart('line');
   });
 
   renderTable();

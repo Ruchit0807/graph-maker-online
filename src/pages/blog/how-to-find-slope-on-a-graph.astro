@@ -1,0 +1,485 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { blogPosts } from '../../data/blogPosts';
+
+const post = blogPosts.find((p) => p.slug === 'how-to-find-slope-on-a-graph')!;
+
+const faqs = [
+  {
+    q: "What is the formula to find slope on a graph?",
+    a: "The standard slope formula is m = (y₂ - y₁) / (x₂ - x₁), also expressed as m = Δy / Δx (change in y divided by change in x, or 'rise over run')."
+  },
+  {
+    q: "How do you find the slope of a line from two points?",
+    a: "Identify the coordinates of two points on the line, (x₁, y₁) and (x₂, y₂). Subtract the y-coordinates to get the vertical change (y₂ - y₁), subtract the x-coordinates to get the horizontal change (x₂ - x₁), then divide the vertical change by the horizontal change."
+  },
+  {
+    q: "What is the difference between a zero slope and an undefined slope?",
+    a: "A horizontal line has a zero slope (m = 0) because there is no vertical rise (Δy = 0). A vertical line has an undefined slope because there is no horizontal run (Δx = 0), and dividing by zero is mathematically undefined."
+  },
+  {
+    q: "Does the order of the points matter when using the slope formula?",
+    a: "No, as long as you maintain consistent order in both numerator and denominator: (y₂ - y₁) / (x₂ - x₁) gives the exact same result as (y₁ - y₂) / (x₁ - x₂). However, mixing the order like (y₂ - y₁) / (x₁ - x₂) will invert the sign of your answer."
+  },
+  {
+    q: "Can I calculate and visualize slope online automatically?",
+    a: "Yes! Graph Maker Online features an interactive coordinate plotter and regression engine. Simply drop two or more points on the grid to instantly see the calculated slope (m), y-intercept (b), and line of best fit."
+  }
+];
+---
+
+<Layout 
+  title={`${post.title} – Graph Maker Online`}
+  description={post.description}
+  keywords="how to find slope on a graph, find slope on graph, slope formula, rise over run, slope of a line, calculate slope, two point slope formula, slope intercept form"
+  ogType="article"
+  publishedTime={post.publishDate}
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="blog" />
+
+    <main class="flex-1 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/blog/" class="hover:text-ink transition-colors">Blog</a>
+        <span>/</span>
+        <span class="text-ink truncate max-w-xs sm:max-w-md">{post.title}</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="mb-12 border-b border-hairline pb-10">
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span class="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold bg-link-blue/10 text-link-blue border border-link-blue/20 font-mono">
+            {post.category}
+          </span>
+          <span class="text-xs text-mute font-mono">•</span>
+          <time datetime={post.publishDate} class="text-xs text-mute font-mono">{post.formattedDate}</time>
+          <span class="text-xs text-mute font-mono">•</span>
+          <span class="text-xs text-mute font-mono">{post.readTime}</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight text-ink">
+          How to Find Slope on a Graph: <span class="bg-gradient-to-r from-link-blue via-violet to-highlight-pink bg-clip-text text-transparent">The Step-by-Step Guide</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-body leading-relaxed mb-6">
+          Slope measures the steepness, direction, and constant rate of change of a line on a Cartesian coordinate plane. Whether you are solving an algebra homework problem, plotting a physics velocity graph, or performing linear trend analysis, here is how to calculate slope with absolute confidence.
+        </p>
+
+        <!-- Author Byline & CTA -->
+        <div class="flex items-center justify-between pt-4 border-t border-hairline/60">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-linear-to-tr from-link-blue to-violet flex items-center justify-center text-white font-bold text-sm shadow-xs">
+              GMO
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-ink">{post.author.name}</p>
+              <p class="text-[11px] text-mute">{post.author.role}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a 
+              href="/plotter/" 
+              class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs"
+            >
+              <span>Calculate Slope on Plotter</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Key Highlights / Quick Summary Box -->
+      <div class="mb-12 p-6 rounded-md border border-link-blue/30 bg-link-blue/5 dark:bg-link-blue/10 space-y-3">
+        <div class="flex items-center gap-2 text-link-blue font-semibold text-sm">
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Key Formulas &amp; Summary</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-body pt-1">
+          <div class="p-3 bg-canvas rounded border border-hairline space-y-1">
+            <span class="font-bold text-ink block font-mono text-xs text-link-blue">Slope Concept:</span>
+            <span>Slope <i>m</i> is the vertical change (&Delta;y) divided by the horizontal change (&Delta;x): <strong>Rise over Run</strong>.</span>
+          </div>
+          <div class="p-3 bg-canvas rounded border border-hairline space-y-1">
+            <span class="font-bold text-ink block font-mono text-xs text-violet">Two-Point Formula:</span>
+            <span><i>m = (y<sub>2</sub> - y<sub>1</sub>) / (x<sub>2</sub> - x<sub>1</sub>)</i> for any two points (x<sub>1</sub>, y<sub>1</sub>) and (x<sub>2</sub>, y<sub>2</sub>).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article Content Sections -->
+      <article class="space-y-12 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1: What is Slope? -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            1. What Does Slope Actually Mean?
+          </h2>
+          <p>
+            In mathematics and physical sciences, the <strong>slope</strong> of a line (traditionally designated by the lowercase letter <i>m</i>) describes two essential characteristics:
+          </p>
+          <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-mute">
+            <li><strong class="text-ink">Steepness (Magnitude):</strong> How sharply the line rises or drops relative to the horizontal axis. A slope of <i>m = 5</i> is much steeper than a slope of <i>m = 0.5</i>.</li>
+            <li><strong class="text-ink">Direction (Sign):</strong> Whether the line climbs upwards from left to right (positive slope) or falls downwards (negative slope).</li>
+          </ul>
+          <p>
+            In applied settings, slope is identical to the <strong>rate of change</strong>. For instance, on a distance-versus-time graph, the slope represents velocity (meters per second). On a cost-versus-production graph, the slope represents marginal cost per unit produced.
+          </p>
+        </section>
+
+        <!-- Section 2: The 4 Types of Slope -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            2. The 4 Types of Slope on a Graph
+          </h2>
+          <p>
+            Every straight line on a two-dimensional coordinate system falls into one of four distinct categories:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-ink text-sm flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-success"></span>
+                  Positive Slope (m &gt; 0)
+                </h3>
+                <span class="text-xs font-mono text-mute">Slants Upward ↗</span>
+              </div>
+              <p class="text-xs text-mute">
+                As <i>x</i> increases from left to right, <i>y</i> also increases. Indicates a direct positive correlation between variables.
+              </p>
+              <div class="text-[11px] font-mono text-body bg-canvas p-2 rounded border border-hairline">
+                Example: <i>y = 2x + 1 &rarr; m = +2</i>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-ink text-sm flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-error"></span>
+                  Negative Slope (m &lt; 0)
+                </h3>
+                <span class="text-xs font-mono text-mute">Slants Downward ↘</span>
+              </div>
+              <p class="text-xs text-mute">
+                As <i>x</i> increases from left to right, <i>y</i> decreases. Indicates an inverse or negative correlation.
+              </p>
+              <div class="text-[11px] font-mono text-body bg-canvas p-2 rounded border border-hairline">
+                Example: <i>y = -3x + 4 &rarr; m = -3</i>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-ink text-sm flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-warning"></span>
+                  Zero Slope (m = 0)
+                </h3>
+                <span class="text-xs font-mono text-mute">Horizontal &rarr;</span>
+              </div>
+              <p class="text-xs text-mute">
+                The line is perfectly flat. The value of <i>y</i> never changes regardless of <i>x</i>. Vertical rise &Delta;y is zero.
+              </p>
+              <div class="text-[11px] font-mono text-body bg-canvas p-2 rounded border border-hairline">
+                Example: <i>y = 5 &rarr; m = 0 / &Delta;x = 0</i>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-md border border-hairline bg-canvas-soft space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-ink text-sm flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-violet"></span>
+                  Undefined Slope
+                </h3>
+                <span class="text-xs font-mono text-mute">Vertical &uarr;</span>
+              </div>
+              <p class="text-xs text-mute">
+                The line is completely vertical. The horizontal run &Delta;x is zero. Since division by zero is impossible, slope is undefined.
+              </p>
+              <div class="text-[11px] font-mono text-body bg-canvas p-2 rounded border border-hairline">
+                Example: <i>x = 3 &rarr; m = &Delta;y / 0 = Undefined</i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Method 1 - Rise Over Run on a Grid -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            3. Method 1: The Visual "Rise Over Run" Method
+          </h2>
+          <p>
+            If you have a graph printed or displayed on grid paper with clearly visible axis ticks, the fastest intuitive method is counting grid units:
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded border-l-2 border-link-blue bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink text-sm">Step 1: Pick Two Exact Grid Intersections</h3>
+              <p class="text-xs text-mute">
+                Locate two distinct points where the line crosses clean grid intersections (integer coordinates). Avoid guessing points that lie halfway across a square.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-link-blue bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink text-sm">Step 2: Count the Vertical Rise (&Delta;y)</h3>
+              <p class="text-xs text-mute">
+                Start at the left point and count how many grid units you must travel vertically to reach the height of the right point. If you move <strong>up</strong>, the rise is positive. If you move <strong>down</strong>, the rise is negative.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-link-blue bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink text-sm">Step 3: Count the Horizontal Run (&Delta;x)</h3>
+              <p class="text-xs text-mute">
+                Count how many grid units you must travel horizontally (always moving left-to-right) to meet the right point. The run is always positive when moving left to right.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-link-blue bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink text-sm">Step 4: Divide Rise by Run</h3>
+              <p class="text-xs text-mute">
+                Divide your vertical count by your horizontal count: <code>m = Rise / Run</code>. Simplify the fraction if possible.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Method 2 - The Two-Point Formula -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            4. Method 2: The Two-Point Algebraic Slope Formula
+          </h2>
+          <p>
+            When coordinates have decimals, negative numbers, or are too far apart to count visually, use the exact algebraic formula:
+          </p>
+
+          <!-- Formula Callout Box -->
+          <div class="p-6 rounded-md bg-canvas-soft border border-hairline text-center space-y-3">
+            <span class="text-xs font-mono uppercase tracking-wider text-mute font-semibold">The Standard Slope Formula</span>
+            <div class="text-2xl sm:text-3xl font-extrabold font-mono text-link-blue">
+              m = (y<sub>2</sub> - y<sub>1</sub>) / (x<sub>2</sub> - x<sub>1</sub>)
+            </div>
+            <p class="text-xs text-mute max-w-md mx-auto">
+              Where (x<sub>1</sub>, y<sub>1</sub>) represents the first point and (x<sub>2</sub>, y<sub>2</sub>) represents the second point.
+            </p>
+          </div>
+
+          <!-- Step-by-Step Worked Example -->
+          <div class="p-6 rounded-md border border-hairline bg-canvas space-y-4">
+            <h3 class="font-bold text-ink text-base flex items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-mono bg-violet/10 text-violet rounded">Worked Example</span>
+              Finding Slope Between (2, 3) and (6, 11)
+            </h3>
+            
+            <div class="space-y-2 text-xs sm:text-sm font-mono">
+              <div class="flex items-center gap-2">
+                <span class="text-mute w-24">1. Assign points:</span>
+                <span>(x<sub>1</sub>, y<sub>1</sub>) = (2, 3) and (x<sub>2</sub>, y<sub>2</sub>) = (6, 11)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-mute w-24">2. Calculate &Delta;y:</span>
+                <span>y<sub>2</sub> - y<sub>1</sub> = 11 - 3 = <strong>8</strong> (Rise)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-mute w-24">3. Calculate &Delta;x:</span>
+                <span>x<sub>2</sub> - x<sub>1</sub> = 6 - 2 = <strong>4</strong> (Run)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-mute w-24">4. Divide:</span>
+                <span>m = 8 / 4 = <strong class="text-link-blue text-base">2</strong></span>
+              </div>
+            </div>
+
+            <p class="text-xs text-mute pt-2 border-t border-hairline">
+              <strong>Interpretation:</strong> For every 1 unit you move to the right along the X-axis, the line rises 2 units vertically along the Y-axis.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 5: Slope from Equations -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            5. Finding Slope from Linear Equations
+          </h2>
+          <p>
+            If you are given an equation instead of a drawn graph, you can find the slope in seconds by rearranging the equation into <strong>Slope-Intercept Form</strong>:
+          </p>
+
+          <div class="p-4 rounded bg-canvas-soft border border-hairline text-center space-y-1">
+            <span class="text-xs font-mono uppercase text-mute">Slope-Intercept Form</span>
+            <div class="text-xl font-bold font-mono text-violet">y = m · x + b</div>
+            <p class="text-xs text-mute">Where <strong>m</strong> is the slope and <strong>b</strong> is the y-intercept (the point where the line crosses the y-axis).</p>
+          </div>
+
+          <div class="space-y-3 pt-2 text-xs sm:text-sm">
+            <div class="p-4 rounded border border-hairline bg-canvas space-y-1">
+              <span class="font-bold text-ink">Example A: Direct inspection</span>
+              <p class="text-mute font-mono">y = -4x + 7 &rarr; Slope <strong>m = -4</strong>, Y-intercept <strong>b = 7</strong></p>
+            </div>
+            <div class="p-4 rounded border border-hairline bg-canvas space-y-1">
+              <span class="font-bold text-ink">Example B: Converting Standard Form (Ax + By = C)</span>
+              <p class="text-mute font-mono mb-1">2x + 3y = 12 &rarr; Subtract 2x: 3y = -2x + 12 &rarr; Divide by 3: y = (-2/3)x + 4</p>
+              <p class="text-ink font-semibold">Slope <strong>m = -2/3</strong>, Y-intercept <strong>b = 4</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: Common Traps & Mistakes -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            6. Top 4 Common Mistakes to Avoid
+          </h2>
+          
+          <div class="space-y-3 pt-2 text-xs sm:text-sm">
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">1. Reversing X and Y (Run over Rise)</h3>
+              <p class="text-mute">
+                The most frequent error is placing the horizontal change &Delta;x on top. Always remember: <strong>Y goes in the sky</strong> (the numerator), and <strong>X is on the ground</strong> (the denominator).
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">2. Inconsistent Subtraction Order</h3>
+              <p class="text-mute">
+                If you choose point 2 first in the numerator (y<sub>2</sub> - y<sub>1</sub>), you must also choose point 2 first in the denominator (x<sub>2</sub> - x<sub>1</sub>). Mixing them results in an erroneous opposite sign.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">3. Forgetting Negative Signs with Subtraction</h3>
+              <p class="text-mute">
+                When subtracting a negative coordinate, remember that subtracting a negative equals addition: <i>5 - (-3) = 5 + 3 = 8</i>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">4. Confusing Zero Slope with Undefined Slope</h3>
+              <p class="text-mute">
+                Horizontal lines have <i>m = 0</i> (zero divided by a number is 0). Vertical lines have undefined slope (a number divided by zero is impossible).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 7: FAQ -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-link-blue rounded-full"></span>
+            7. Frequently Asked Questions (FAQ)
+          </h2>
+          <div class="space-y-4">
+            {faqs.map((faq) => (
+              <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-1.5">
+                <h3 class="font-bold text-ink text-sm sm:text-base">{faq.q}</h3>
+                <p class="text-xs sm:text-sm text-mute leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+      </article>
+
+      <!-- Bottom Interactive Tools Banner -->
+      <section class="mt-14 p-8 rounded-md border border-hairline bg-linear-to-b from-canvas-soft to-canvas text-center space-y-4 shadow-sm">
+        <span class="inline-block text-[11px] font-mono uppercase tracking-widest text-link-blue font-semibold">Try It Live</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Calculate Slopes Online with Zero Math Errors</h2>
+        <p class="text-xs sm:text-sm text-mute max-w-xl mx-auto leading-relaxed">
+          Open Graph Maker Online's interactive coordinate plotter. Drop your coordinates on the Cartesian grid to automatically see slope, regression equations, and trendlines.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/plotter/" class="px-5 py-2.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs flex items-center gap-2">
+            <span>Launch Interactive Plotter</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a href="/scatter-plot-maker/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Scatter Plot &amp; Regression Tool
+          </a>
+          <a href="/learn/how-to-calculate-slope-and-regression/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            In-Depth Regression Tutorial
+          </a>
+        </div>
+      </section>
+
+      <!-- Related Learning Articles -->
+      <section class="mt-12 pt-8 border-t border-hairline">
+        <h3 class="text-base font-bold text-ink mb-4">Related Blog Posts &amp; Guides</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="/blog/how-to-find-slope-of-a-curve-on-a-graph/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-violet block mb-1">Calculus &amp; Curves</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-violet transition-colors leading-snug">
+              How to Find the Slope of a Curve on a Graph (Tangent Lines) &rarr;
+            </h4>
+          </a>
+          <a href="/blog/how-to-plot-graph-online/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-link-blue block mb-1">Tutorial</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-link-blue transition-colors leading-snug">
+              How to Plot Graph Online: The Complete Step-by-Step Guide &rarr;
+            </h4>
+          </a>
+          <a href="/learn/cartesian-coordinates-math-guide/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-cyan-deep block mb-1">Geometry</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-cyan-deep transition-colors leading-snug">
+              The Cartesian Coordinate System: History &amp; Math &rarr;
+            </h4>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD Structured Data: BlogPosting & FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": post.title,
+      "description": post.description,
+      "datePublished": post.publishDate,
+      "dateModified": post.publishDate,
+      "author": {
+        "@type": "Organization",
+        "name": post.author.name
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Graph Maker Online",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://graphmakeronline.com/icon.png"
+        }
+      },
+      "mainEntityOfPage": "https://graphmakeronline.com/blog/how-to-find-slope-on-a-graph/",
+      "image": "https://graphmakeronline.com/og-image.jpg"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.a
+        }
+      }))
+    }
+  ])} />
+</Layout>

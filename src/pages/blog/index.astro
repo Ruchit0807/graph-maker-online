@@ -1,0 +1,202 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { blogPosts } from '../../data/blogPosts';
+
+const featuredPost = blogPosts.find((p) => p.featured) || blogPosts[0];
+const regularPosts = blogPosts.filter((p) => p.slug !== featuredPost?.slug);
+
+const categories = [
+  'All Articles',
+  'Tutorial & Guides',
+  'Mathematics',
+  'Data Visualization',
+  'Engineering Grids'
+];
+---
+
+<Layout 
+  title="Blog & Insights – Graph Maker Online"
+  description="Explore the latest articles, tutorials, and step-by-step guides on online graph plotting, mathematical visualization, data presentation, and engineering grids."
+  keywords="graphing blog, how to plot graph online, math blog, data visualization articles, chart tutorials, coordinate geometry guides"
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="blog" />
+
+    <main class="flex-1 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+      <!-- Title Section -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-canvas border border-hairline shadow-xs mb-6 select-none text-link-blue">
+          <span class="h-2 w-2 rounded-full bg-link-blue animate-pulse"></span>
+          <span>Official Graph Maker Online Blog</span>
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6">
+          Graphing Insights &amp; <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">Tutorials</span>
+        </h1>
+        <p class="text-base sm:text-lg text-mute leading-relaxed">
+          Actionable guides, charting methodologies, mathematical proofs, and tips to help you plot, analyze, and present data with total precision.
+        </p>
+      </div>
+
+      <!-- Categories Filter Tags (Visual) -->
+      <div class="flex items-center justify-center gap-2 flex-wrap mb-12">
+        {categories.map((cat, idx) => (
+          <span class={`text-xs px-3.5 py-1.5 rounded-full font-mono transition-colors select-none ${
+            idx === 0 
+              ? 'bg-primary text-on-primary font-semibold' 
+              : 'border border-hairline bg-canvas hover:bg-canvas-soft text-mute hover:text-ink cursor-default'
+          }`}>
+            {cat}
+          </span>
+        ))}
+      </div>
+
+      <!-- Featured Article Hero Card -->
+      {featuredPost && (
+        <div class="mb-16">
+          <a 
+            href={`/blog/${featuredPost.slug}/`}
+            class="block p-6 sm:p-10 rounded-lg border border-hairline bg-canvas shadow-xs hover:border-hairline-strong transition-all group relative overflow-hidden"
+          >
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet via-highlight-pink to-link-blue"></div>
+            
+            <div class="flex flex-col lg:flex-row gap-8 items-start justify-between">
+              <div class="space-y-4 max-w-2xl">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold bg-violet-soft/30 dark:bg-violet-deep/30 text-violet border border-violet/20 font-mono uppercase tracking-wider">
+                    Featured Guide
+                  </span>
+                  <span class="text-xs text-mute font-mono">•</span>
+                  <span class="text-xs text-mute font-mono">{featuredPost.formattedDate}</span>
+                  <span class="text-xs text-mute font-mono">•</span>
+                  <span class="text-xs text-mute font-mono">{featuredPost.readTime}</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-ink group-hover:text-link-blue transition-colors leading-tight">
+                  {featuredPost.title}
+                </h2>
+
+                <p class="text-sm sm:text-base text-body leading-relaxed">
+                  {featuredPost.excerpt}
+                </p>
+
+                <div class="flex flex-wrap gap-2 pt-2">
+                  {featuredPost.tags.map((tag) => (
+                    <span class="text-[11px] font-mono text-mute bg-canvas-soft px-2.5 py-1 rounded border border-hairline">
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="w-full lg:w-auto shrink-0 flex flex-col justify-between items-start lg:items-end self-stretch pt-2">
+                <div class="hidden lg:flex flex-col items-end text-right">
+                  <span class="text-xs font-semibold text-ink">{featuredPost.author.name}</span>
+                  <span class="text-[11px] text-mute">{featuredPost.author.role}</span>
+                </div>
+
+                <div class="mt-4 lg:mt-auto inline-flex items-center gap-2 text-xs font-semibold text-link-blue group-hover:underline">
+                  <span>Read Full Article</span>
+                  <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      )}
+
+      <!-- Additional Articles Grid (if more exist) -->
+      {regularPosts.length > 0 && (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+          {regularPosts.map((post) => (
+            <a 
+              href={`/blog/${post.slug}/`}
+              class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs hover:border-hairline-strong transition-all flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-[10px] font-mono uppercase font-semibold text-mute tracking-wider">{post.category}</span>
+                  <span class="text-[10px] font-mono text-mute">{post.readTime}</span>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-3 group-hover:text-link-blue transition-colors leading-snug">
+                  {post.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-body leading-relaxed mb-6">
+                  {post.excerpt}
+                </p>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-violet group-hover:underline">
+                <span>Read Article</span>
+                <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <!-- Learning Center Bridge / Cross-Promotion -->
+      <div class="p-8 rounded-md border border-hairline bg-canvas-soft mb-16 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-violet font-semibold block mb-1">Looking for Course-Style Guides?</span>
+            <h3 class="text-xl font-bold text-ink">Explore our Educational Learning Center</h3>
+            <p class="text-xs sm:text-sm text-mute mt-1 max-w-xl">
+              From calculating slope &amp; regression to understanding area under the curve and logarithmic decade scaling, our mathematical guides cover it all.
+            </p>
+          </div>
+          <a 
+            href="/learn/" 
+            class="shrink-0 px-4 py-2 border border-hairline bg-canvas hover:bg-canvas-soft-2 text-ink text-xs font-semibold rounded-sm transition-colors text-center"
+          >
+            Visit Learning Hub →
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Graphing Tools Banner CTA -->
+      <div class="p-8 rounded-md border border-hairline bg-canvas-soft text-center space-y-4">
+        <h3 class="text-xl font-bold text-ink">Try Graph Maker Online Today</h3>
+        <p class="text-xs sm:text-sm text-mute max-w-xl mx-auto leading-relaxed">
+          Create XY coordinate graphs, plot mathematical equations, build pie and bar charts, or generate custom engineering millimeter paper without signing up.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/plotter/" class="px-4 py-2 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs">
+            Interactive Coordinate Plotter
+          </a>
+          <a href="/line-graph-maker/" class="px-4 py-2 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Line Graph Maker
+          </a>
+          <a href="/scatter-plot-maker/" class="px-4 py-2 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Scatter Plot Maker
+          </a>
+          <a href="/print-graph-paper/" class="px-4 py-2 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Printable Graph Paper
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Graph Maker Online Blog",
+    "url": "https://graphmakeronline.com/blog/",
+    "description": "Articles, tutorials, and practical guides on plotting graphs online, mathematics, and data visualization.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Graph Maker Online",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://graphmakeronline.com/icon.png"
+      }
+    }
+  })} />
+</Layout>

@@ -1,5 +1,10 @@
 ---
 import "../styles/global.css";
+import "@fontsource-variable/inter";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import { getLangFromUrl, getDirFromLang, getOgLocaleFromLang, getHrefLangUrls, getRouteFromUrl } from "../i18n/utils";
+import { ogLocales, type SupportedLanguage } from "../i18n/ui";
 
 interface Props {
 	title?: string;
@@ -7,35 +12,117 @@ interface Props {
 	ogImage?: string;
 	keywords?: string;
 	ogImageAlt?: string;
+	lang?: SupportedLanguage;
+	noindex?: boolean;
+	disableAds?: boolean;
+	includeAppSchema?: boolean;
+	includeWebSiteSchema?: boolean;
+	ogType?: 'website' | 'article';
+	publishedTime?: string;
 }
 
 const { 
 	title = "Graph Maker Online – Free Online Graph Paper, Plotter & Editor", 
 	description = "Graph Maker Online is a free online graph plotter and graph editor. Plot line graphs, xy coordinates, and mathematical functions on green graph paper, Cartesian grids, polar plots, and engineering graph paper. No signup needed — try the best free online graph maker now.",
-	ogImage = "https://graphmakeronline.com/og-image.png",
+	ogImage = "https://graphmakeronline.com/og-image.jpg",
 	keywords = "graph maker online, online graph paper, green graph paper, graph maker, online graph maker, free graph maker, graph maker free, circle graph maker, graph editor, online graph editor, online graph sketcher, graph sketch online, line graph maker, bar graph maker, graph plotter, printable graph paper, engineering graph paper, area under curve calculator, cartesian graph maker, online graph plotter, graph plotter online, xy graph plotter, graph plotter with points, plot line graph online, function graph plotter, coordinate graph plotter, free online graph plotter, online graphing tool, polar graph paper, log graph paper, math graphing tool",
-	ogImageAlt = "Graph Maker Online – Free interactive graphing paper, graph plotter, and online graph editor"
+	ogImageAlt = "Graph Maker Online – Free interactive graphing paper, graph plotter, and online graph editor",
+	lang: propLang,
+	noindex = false,
+	disableAds = false,
+	includeAppSchema = false,
+	includeWebSiteSchema,
+	ogType = 'website',
+	publishedTime
 } = Astro.props;
 
+const lang: SupportedLanguage = propLang || getLangFromUrl(Astro.url);
+const dir = getDirFromLang(lang);
+const ogLocale = getOgLocaleFromLang(lang);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const hrefLangList = noindex ? [] : getHrefLangUrls(Astro.url.pathname, Astro.site ? Astro.site.toString() : 'https://graphmakeronline.com');
+const shouldIncludeWebSiteSchema = !noindex && (includeWebSiteSchema ?? (getRouteFromUrl(Astro.url.pathname) === '/'));
+const structuredData = [
+	...(shouldIncludeWebSiteSchema ? [{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		"name": "Graph Maker Online",
+		"url": "https://graphmakeronline.com/",
+		"description": "Free online graph paper, coordinate plotter, function sketcher, and interactive chart generator."
+	}] : []),
+	...(!noindex && includeAppSchema ? [{
+		"@context": "https://schema.org",
+		"@type": "WebApplication",
+		"name": "Graph Maker Online",
+		"url": "https://graphmakeronline.com/",
+		"description": "Free graph maker online and graph plotter. Create graphs on green graph paper, Cartesian grids, polar plots, and engineering graph paper. Plot coordinates, draw functions, create pie and bar charts, calculate area under curves, and export printable graph paper — no signup required.",
+		"applicationCategory": "EducationalApplication",
+		"operatingSystem": "All",
+		"browserRequirements": "Requires a modern browser with JavaScript enabled",
+		"offers": {
+			"@type": "Offer",
+			"price": "0",
+			"priceCurrency": "USD"
+		},
+		"featureList": [
+			"Interactive Coordinate Plotter & Measurement Tool",
+			"Pie Chart & Donut Chart Maker",
+			"Bar Graph & Column Chart Maker",
+			"Line Graph & Trend Plotter",
+			"Scatter Plot & Linear Regression Maker",
+			"Histogram & Frequency Distribution Maker",
+			"Area Chart & Numerical Integration Tool",
+			"Green Laboratory Graph Paper",
+			"Cartesian Graph Maker",
+			"Polar Coordinate Graph Paper",
+			"Engineering Logarithmic Graph Paper (Log-Log & Semi-Log)",
+			"Function Graph Plotter (sin, cos, tan, log, etc.)",
+			"Definite Integral & Area Under Curve Calculator",
+			"Printable Graph Paper PDF Generator",
+			"CSV Data Import & Export",
+			"Freehand Pencil & Pen Drawing",
+			"Dark Mode & Light Mode"
+		],
+		"screenshot": "https://graphmakeronline.com/og-image.jpg",
+		"creator": {
+			"@type": "Organization",
+			"name": "Graph Maker Online",
+			"url": "https://graphmakeronline.com/"
+		}
+	}] : [])
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={dir}>
 	<head>
-		<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-YXZT9QGYR3"></script>
-		<script is:inline>
-			window.dataLayer = window.dataLayer || [];
-			function gtag(){dataLayer.push(arguments);}
-			gtag('js', new Date());
+		{!noindex && (
+			<>
+				<!-- Google tag (gtag.js) - Production hostnames only -->
+				<script is:inline>
+					(function() {
+						var host = window.location.hostname;
+						if (host !== 'graphmakeronline.com' && host !== 'www.graphmakeronline.com') return;
+						window.dataLayer = window.dataLayer || [];
+						window.gtag = function(){window.dataLayer.push(arguments);};
+						window.gtag('js', new Date());
+						window.gtag('config', 'G-YXZT9QGYR3');
+						var s = document.createElement('script');
+						s.async = true;
+						s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YXZT9QGYR3';
+						document.head.appendChild(s);
+					})();
+				</script>
+			</>
+		)}
 
-			gtag('config', 'G-YXZT9QGYR3');
-		</script>
-
-		<!-- Google AdSense -->
-		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4811234167473736"
-		     crossorigin="anonymous"></script>
+		{!disableAds && !noindex && (
+			<>
+				<!-- Google AdSense -->
+				<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4811234167473736"
+				     crossorigin="anonymous"></script>
+			</>
+		)}
 
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -54,11 +141,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="description" content={description} />
 		<meta name="keywords" content={keywords} />
 		<meta name="author" content="Graph Maker Online" />
-		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-		<link rel="canonical" href={canonicalURL} />
+		<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+		{!noindex && <link rel="canonical" href={canonicalURL} />}
+
+		<!-- Hreflang Alternate Links for Multilingual SEO -->
+		{hrefLangList.map(item => (
+			<link rel="alternate" hreflang={item.lang} href={item.href} />
+		))}
 
 		<!-- Open Graph / Facebook -->
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={ogType} />
+		{ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -67,7 +160,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={ogImageAlt} />
 		<meta property="og:site_name" content="Graph Maker Online" />
-		<meta property="og:locale" content="en_US" />
+		<meta property="og:locale" content={ogLocale} />
+		{hrefLangList.length > 0 && Object.values(ogLocales).filter(loc => loc !== ogLocale).map(loc => (
+			<meta property="og:locale:alternate" content={loc} />
+		))}
 
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
@@ -77,61 +173,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<meta name="twitter:image" content={ogImage} />
 		<meta name="twitter:image:alt" content={ogImageAlt} />
 
-		<!-- JSON-LD Structured Data: WebApplication & WebSite -->
-		<script type="application/ld+json" set:html={JSON.stringify([
-			{
-				"@context": "https://schema.org",
-				"@type": "WebSite",
-				"name": "Graph Maker Online",
-				"url": "https://graphmakeronline.com/",
-				"description": "Free online graph paper, coordinate plotter, function sketcher, and interactive chart generator."
-			},
-			{
-				"@context": "https://schema.org",
-				"@type": "WebApplication",
-				"name": "Graph Maker Online",
-				"url": "https://graphmakeronline.com/",
-				"description": "Free graph maker online and graph plotter. Create graphs on green graph paper, Cartesian grids, polar plots, and engineering graph paper. Plot coordinates, draw functions, create pie and bar charts, calculate area under curves, and export printable graph paper — no signup required.",
-				"applicationCategory": "EducationalApplication",
-				"operatingSystem": "All",
-				"browserRequirements": "Requires a modern browser with JavaScript enabled",
-				"offers": {
-					"@type": "Offer",
-					"price": "0",
-					"priceCurrency": "USD"
-				},
-				"featureList": [
-					"Interactive Coordinate Plotter & Measurement Tool",
-					"Pie Chart & Donut Chart Maker",
-					"Bar Graph & Column Chart Maker",
-					"Line Graph & Trend Plotter",
-					"Scatter Plot & Linear Regression Maker",
-					"Histogram & Frequency Distribution Maker",
-					"Area Chart & Numerical Integration Tool",
-					"Green Laboratory Graph Paper",
-					"Cartesian Graph Maker",
-					"Polar Coordinate Graph Paper",
-					"Engineering Logarithmic Graph Paper (Log-Log & Semi-Log)",
-					"Function Graph Plotter (sin, cos, tan, log, etc.)",
-					"Definite Integral & Area Under Curve Calculator",
-					"Printable Graph Paper PDF Generator",
-					"CSV Data Import & Export",
-					"Freehand Pencil & Pen Drawing",
-					"Dark Mode & Light Mode"
-				],
-				"screenshot": "https://graphmakeronline.com/og-image.png",
-				"creator": {
-					"@type": "Organization",
-					"name": "Graph Maker Online",
-					"url": "https://graphmakeronline.com/"
-				}
-			}
-		])} />
-
-		<!-- Fonts (Inter & JetBrains Mono) -->
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+		{structuredData.length > 0 && (
+			<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+		)}
 
 		<!-- Inline script to prevent theme flash (Default to light/bright mode) -->
 		<script is:inline>

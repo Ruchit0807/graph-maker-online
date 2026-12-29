@@ -1,0 +1,440 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { blogPosts } from '../../data/blogPosts';
+
+const post = blogPosts.find((p) => p.slug === 'can-ai-make-graphs')!;
+
+const faqs = [
+  {
+    q: "Can AI make graphs from raw data or text?",
+    a: "Yes. Modern generative AI models (like ChatGPT, Claude, and Gemini) can interpret tabular data or written descriptions and generate charting code (such as Python Matplotlib or JavaScript Chart.js), which is then rendered as an image or interactive chart."
+  },
+  {
+    q: "Why are AI image generators (like Midjourney or DALL-E) bad at making graphs?",
+    a: "Image diffusion models treat graphs as aesthetic pictures rather than mathematical coordinate systems. As a result, they hallucinate numbers, scramble axis labels, produce crooked grid lines, and create completely fabricated proportions."
+  },
+  {
+    q: "What is the biggest risk of using AI to generate graphs?",
+    a: "The biggest danger is numerical hallucination and false precision. AI models can subtly alter data points, misalign zero-baselines, or fit an inappropriate trendline without the user realizing the math is mathematically flawed."
+  },
+  {
+    q: "How can I combine AI with an online graph maker for the best results?",
+    a: "The most reliable workflow is a hybrid approach: ask an AI to clean, parse, or format your messy notes into clean comma-separated values (CSV) or coordinate pairs (X, Y). Then paste those coordinates into Graph Maker Online to plot with real-time interactivity, exact mathematical regression, and zero hallucination risk."
+  },
+  {
+    q: "Does Graph Maker Online require AI or signups to plot graphs?",
+    a: "No. Graph Maker Online runs directly in your browser using client-side mathematical algorithms. You get instant, 100% deterministic accuracy with no login, no data sent to third-party AI training servers, and no paywalls."
+  }
+];
+---
+
+<Layout 
+  title={`${post.title} – Graph Maker Online`}
+  description={post.description}
+  keywords="can ai make graphs, ai graph maker, can chatgpt make graphs, ai chart generator, artificial intelligence data visualization, plot graphs with ai, ai math graphs"
+  ogType="article"
+  publishedTime={post.publishDate}
+>
+  <div class="flex flex-col min-h-screen bg-canvas text-ink transition-colors duration-150">
+    <Header activeTab="blog" />
+
+    <main class="flex-1 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/blog/" class="hover:text-ink transition-colors">Blog</a>
+        <span>/</span>
+        <span class="text-ink truncate max-w-xs sm:max-w-md">{post.title}</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="mb-12 border-b border-hairline pb-10">
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span class="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold bg-violet-soft/30 dark:bg-violet-deep/30 text-violet border border-violet/20 font-mono">
+            {post.category}
+          </span>
+          <span class="text-xs text-mute font-mono">•</span>
+          <time datetime={post.publishDate} class="text-xs text-mute font-mono">{post.formattedDate}</time>
+          <span class="text-xs text-mute font-mono">•</span>
+          <span class="text-xs text-mute font-mono">{post.readTime}</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-6 leading-tight text-ink">
+          Can AI Make Graphs? <span class="bg-gradient-to-r from-violet via-highlight-pink to-link-blue bg-clip-text text-transparent">Capabilities, Limits &amp; The Best Tools</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-body leading-relaxed mb-6">
+          With the explosion of generative artificial intelligence, you can now ask an AI chatbot to write an essay, summarize a research paper, or write software code in seconds. But what happens when you ask AI to create a graph? Can AI handle coordinate geometry, statistical charts, and lab trendlines accurately? Here is what you need to know.
+        </p>
+
+        <!-- Author Byline & CTA -->
+        <div class="flex items-center justify-between pt-4 border-t border-hairline/60">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-linear-to-tr from-violet to-link-blue flex items-center justify-center text-white font-bold text-sm shadow-xs">
+              GMO
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-ink">{post.author.name}</p>
+              <p class="text-[11px] text-mute">{post.author.role}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a 
+              href="/plotter/" 
+              class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs"
+            >
+              <span>Accurate Online Plotter</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Key Takeaway Box -->
+      <div class="mb-12 p-6 rounded-md border border-violet/30 bg-violet-soft/10 dark:bg-violet-deep/10 space-y-3">
+        <div class="flex items-center gap-2 text-violet font-semibold text-sm">
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>The Bottom Line on AI Graphing</span>
+        </div>
+        <p class="text-xs sm:text-sm text-body leading-relaxed">
+          <strong>Yes, AI can make graphs</strong>—primarily by writing Python or JavaScript plotting scripts behind the scenes. However, AI often hallucinates numbers, distorts axis proportions, and produces non-interactive static images. The most reliable strategy is a <strong>hybrid workflow</strong>: use AI to clean and extract your data into tables, then plot the coordinates using a dedicated browser-based tool like <a href="/plotter/" class="text-link-blue underline font-semibold">Graph Maker Online</a> for verified mathematical precision.
+        </p>
+      </div>
+
+      <!-- Article Content Sections -->
+      <article class="space-y-12 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1: How AI Actually Makes Graphs -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            1. How Does AI Actually Make a Graph?
+          </h2>
+          <p>
+            When you type a prompt like <em>"Plot a scatter graph showing temperature versus reaction speed"</em>, the AI doesn't pick up a virtual pencil. Instead, it relies on one of three distinct mechanisms:
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="p-4 rounded border-l-2 border-link-blue bg-canvas-soft space-y-1">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-ink text-sm">Method A: Code Execution (The Smartest Approach)</h3>
+                <span class="text-[10px] font-mono text-link-blue font-semibold uppercase">ChatGPT Advanced Analysis / Claude</span>
+              </div>
+              <p class="text-xs text-mute leading-relaxed">
+                The LLM writes Python code using libraries like <code>matplotlib</code>, <code>seaborn</code>, or <code>plotly</code>, executes the code inside an isolated cloud sandbox, and returns the rendered output image. This method is mathematically sound as long as the underlying data is provided accurately.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-violet bg-canvas-soft space-y-1">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-ink text-sm">Method B: Web-Component / SVG Generation</h3>
+                <span class="text-[10px] font-mono text-violet font-semibold uppercase">Claude Artifacts / Web Bots</span>
+              </div>
+              <p class="text-xs text-mute leading-relaxed">
+                The AI outputs raw SVG markup or interactive React/HTML5 canvas code. This produces vector graphics directly in your browser, but complex coordinate math (like non-linear regression or area integration) can still suffer from logic bugs.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-ink text-sm">Method C: Pure Image Diffusion (The Worst Approach)</h3>
+                <span class="text-[10px] font-mono text-error font-semibold uppercase">Midjourney / DALL-E / Flux</span>
+              </div>
+              <p class="text-xs text-mute leading-relaxed">
+                If you ask an image generator to draw a graph, it will generate a visual that <em>looks</em> like a chart, but all the axis labels, tick numbers, and data points will be scrambled gibberish. Diffusion models have no concept of quantitative coordinates.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: What AI Does Well -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            2. What AI Does Exceptionally Well
+          </h2>
+          <p>
+            While AI has limitations, it offers incredible superpowers when preparing data for visualization:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-1.5">
+              <span class="text-xs font-mono font-bold text-link-blue uppercase">Superpower 1</span>
+              <h3 class="text-sm font-bold text-ink">Structuring Messy Raw Notes</h3>
+              <p class="text-xs text-mute">
+                Paste messy laboratory notes, PDF tables, or unformatted text, and ask AI: <em>"Convert this into a two-column (X, Y) table"</em>. It extracts coordinates in seconds.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-1.5">
+              <span class="text-xs font-mono font-bold text-violet uppercase">Superpower 2</span>
+              <h3 class="text-sm font-bold text-ink">Recommending Optimal Chart Types</h3>
+              <p class="text-xs text-mute">
+                Unsure whether to use a histogram, bar chart, or scatter plot? AI can analyze the distribution and data types to recommend the ideal visualization framework.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-1.5">
+              <span class="text-xs font-mono font-bold text-cyan-deep uppercase">Superpower 3</span>
+              <h3 class="text-sm font-bold text-ink">Generating Realistic Synthetic Datasets</h3>
+              <p class="text-xs text-mute">
+                Need mock data to test a graphing assignment? Ask AI to generate 50 points following a quadratic curve with random Gaussian noise for realistic homework practice.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-1.5">
+              <span class="text-xs font-mono font-bold text-highlight-pink uppercase">Superpower 4</span>
+              <h3 class="text-sm font-bold text-ink">Writing Automation Scripts</h3>
+              <p class="text-xs text-mute">
+                If you have thousands of CSV files to batch-process, AI can write reliable Python or bash scripts to automate repetitive plotting tasks.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: The 4 Dangerous Pitfalls -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            3. The 4 Dangerous Pitfalls of AI-Generated Graphs
+          </h2>
+          <p>
+            Before submitting an AI-generated graph in a university lab report, academic paper, or board meeting, watch out for these critical failure modes:
+          </p>
+
+          <div class="space-y-3 pt-2 text-xs sm:text-sm">
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">1. Data Hallucination &amp; Inaccuracy</h3>
+              <p class="text-mute">
+                Large language models are probabilistic text predictors, not calculation engines. If you don't provide strict data tables, AI will confidently invent plausible-sounding numbers and fit fictitious trendlines that have no basis in reality.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">2. Zero Real-Time Interactivity</h3>
+              <p class="text-mute">
+                When an AI generates a chart, it usually hands you a static image (PNG). You cannot click on a point to tweak its coordinate, drag points across grid lines, zoom into high-density clusters, or toggle regression trendlines dynamically.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">3. Distorted Scales &amp; Truncated Axes</h3>
+              <p class="text-mute">
+                AI automated plotting scripts often default to automated auto-scaling that truncates the Y-axis or distorts 1:1 aspect ratios, making small noise look like gigantic swings.
+              </p>
+            </div>
+
+            <div class="p-4 rounded border-l-2 border-error bg-canvas-soft space-y-1">
+              <h3 class="font-bold text-ink">4. No Real-World Laboratory Print Precision</h3>
+              <p class="text-mute">
+                AI cannot output physically calibrated millimeter grid paper formatted for home or university printers. If your teacher or professor requires green laboratory graph paper, AI cannot generate accurate physical millimeter divisions.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: The Ideal Hybrid Workflow -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            4. The Ideal Workflow: How to Use AI + Graph Maker Online
+          </h2>
+          <p>
+            Smart researchers and students don't choose between AI and graphing tools—they combine the strengths of both:
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-md border border-hairline bg-canvas space-y-2">
+              <span class="text-xs font-mono font-bold text-link-blue uppercase">Step 1: Use AI for Extraction &amp; Cleaning</span>
+              <p class="text-xs text-mute leading-relaxed">
+                Paste your unformatted lab notes or raw text into your favorite AI tool with this prompt:<br />
+                <code class="text-ink font-semibold block mt-1 bg-canvas-soft p-2 rounded border border-hairline">
+                  "Extract all data into a clean two-column CSV table: X (Independent variable), Y (Dependent variable)."
+                </code>
+              </p>
+            </div>
+
+            <div class="p-4 rounded-md border border-hairline bg-canvas space-y-2">
+              <span class="text-xs font-mono font-bold text-violet uppercase">Step 2: Paste Coordinates into Graph Maker Online</span>
+              <p class="text-xs text-mute leading-relaxed">
+                Open <a href="/plotter/" class="text-link-blue underline font-semibold">Graph Maker Online's Interactive Plotter</a> or <a href="/scatter-plot-maker/" class="text-link-blue underline font-semibold">Scatter Plot Maker</a>. Paste your clean CSV points into the data panel. The points will appear instantly with snap-to-grid precision.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-md border border-hairline bg-canvas space-y-2">
+              <span class="text-xs font-mono font-bold text-cyan-deep uppercase">Step 3: Analyze, Customize, &amp; Export</span>
+              <p class="text-xs text-mute leading-relaxed">
+                Toggle on the <strong>Linear Regression Trendline</strong> to get the exact verified slope (<i>m</i>), y-intercept (<i>b</i>), and Pearson <i>R²</i>. Pick custom marker styles, customize grid spacing, and download a publication-grade vector SVG or high-resolution PNG image for zero cost.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5: Comparison Table -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            5. AI Chatbots vs. Graph Maker Online Comparison
+          </h2>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse border border-hairline">
+              <thead class="bg-canvas-soft border-b border-hairline">
+                <tr>
+                  <th class="p-3 font-semibold text-ink">Feature</th>
+                  <th class="p-3 font-semibold text-violet">AI Chatbots (ChatGPT / Claude)</th>
+                  <th class="p-3 font-semibold text-link-blue">Graph Maker Online</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">
+                <tr>
+                  <td class="p-3 font-medium text-ink">Mathematical Accuracy</td>
+                  <td class="p-3 text-mute">Probabilistic (Risk of hallucinations)</td>
+                  <td class="p-3 text-success font-semibold">100% Deterministic &amp; Exact</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Real-Time Drag &amp; Drop</td>
+                  <td class="p-3 text-mute">&cross; No (Static image response)</td>
+                  <td class="p-3 text-success font-semibold">&check; Yes (Interactive canvas)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Account &amp; Login</td>
+                  <td class="p-3 text-error">Mandatory Signup</td>
+                  <td class="p-3 text-success font-semibold">Zero (No login required)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Printable Lab Paper</td>
+                  <td class="p-3 text-mute">&cross; Not supported</td>
+                  <td class="p-3 text-success font-semibold">&check; Millimeter &amp; Green Paper</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Vector SVG Export</td>
+                  <td class="p-3 text-mute">Requires prompting code output</td>
+                  <td class="p-3 text-success font-semibold">&check; One-Click Instant Download</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium text-ink">Data Privacy</td>
+                  <td class="p-3 text-mute">Data sent to cloud LLM servers</td>
+                  <td class="p-3 text-success font-semibold">Processed locally in browser</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 6: FAQ -->
+        <section class="p-6 sm:p-8 rounded-md border border-hairline bg-canvas shadow-xs space-y-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink flex items-center gap-2.5">
+            <span class="h-5 w-1 bg-violet rounded-full"></span>
+            6. Frequently Asked Questions (FAQ)
+          </h2>
+          <div class="space-y-4">
+            {faqs.map((faq) => (
+              <div class="p-4 rounded-md border border-hairline bg-canvas-soft space-y-1.5">
+                <h3 class="font-bold text-ink text-sm sm:text-base">{faq.q}</h3>
+                <p class="text-xs sm:text-sm text-mute leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+      </article>
+
+      <!-- Bottom Interactive Tools Banner -->
+      <section class="mt-14 p-8 rounded-md border border-hairline bg-linear-to-b from-canvas-soft to-canvas text-center space-y-4 shadow-sm">
+        <span class="inline-block text-[11px] font-mono uppercase tracking-widest text-violet font-semibold">100% Accurate Graphing</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Plot Verified Graphs Without AI Hallucinations</h2>
+        <p class="text-xs sm:text-sm text-mute max-w-xl mx-auto leading-relaxed">
+          Need mathematically flawless plots for lab reports or presentations? Try Graph Maker Online's suite of interactive charting and coordinate plotting tools.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/plotter/" class="px-5 py-2.5 bg-primary text-on-primary text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors shadow-xs flex items-center gap-2">
+            <span>Launch Interactive Plotter</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a href="/scatter-plot-maker/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Scatter Plot &amp; Trendlines
+          </a>
+          <a href="/print-graph-paper/" class="px-4 py-2.5 bg-canvas border border-hairline text-ink text-xs font-medium rounded-sm hover:bg-canvas-soft-2 transition-colors">
+            Printable Graph Paper
+          </a>
+        </div>
+      </section>
+
+      <!-- Related Learning Articles -->
+      <section class="mt-12 pt-8 border-t border-hairline">
+        <h3 class="text-base font-bold text-ink mb-4">Related Tutorials &amp; Reviews</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="/blog/where-can-i-find-a-good-graph-maker/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-link-blue block mb-1">Reviews &amp; Tools</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-link-blue transition-colors leading-snug">
+              Where Can I Find a Good Graph Maker? (Top Free Tools) &rarr;
+            </h4>
+          </a>
+          <a href="/blog/how-to-plot-graph-online/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-violet block mb-1">Tutorial</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-violet transition-colors leading-snug">
+              How to Plot Graph Online: The Complete Step-by-Step Guide &rarr;
+            </h4>
+          </a>
+          <a href="/blog/how-to-find-slope-on-a-graph/" class="p-4 rounded border border-hairline bg-canvas hover:border-hairline-strong transition-all group">
+            <span class="text-[10px] font-mono text-cyan-deep block mb-1">Mathematics</span>
+            <h4 class="text-xs font-bold text-ink group-hover:text-cyan-deep transition-colors leading-snug">
+              How to Find Slope on a Graph: Rise Over Run &rarr;
+            </h4>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </div>
+
+  <!-- JSON-LD Structured Data: BlogPosting & FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": post.title,
+      "description": post.description,
+      "datePublished": post.publishDate,
+      "dateModified": post.publishDate,
+      "author": {
+        "@type": "Organization",
+        "name": post.author.name
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Graph Maker Online",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://graphmakeronline.com/icon.png"
+        }
+      },
+      "mainEntityOfPage": "https://graphmakeronline.com/blog/can-ai-make-graphs/",
+      "image": "https://graphmakeronline.com/og-image.jpg"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.a
+        }
+      }))
+    }
+  ])} />
+</Layout>
